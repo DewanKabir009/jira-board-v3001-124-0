@@ -4,8 +4,8 @@
   "dashboardVersion": "v1.11.3",
   "siteUrl": "https://golfnow.atlassian.net",
   "jql": "fixVersion = \"v3001.124.0\" ORDER BY updated DESC",
-  "pulledAt": "2026-11-29T12:04:32.384Z",
-  "pulledAtDisplay": "Nov 29, 2026, 7:04 AM",
+  "pulledAt": "2026-11-29T12:07:53.848Z",
+  "pulledAtDisplay": "Nov 29, 2026, 7:07 AM",
   "total": 24,
   "issues": [
     {
@@ -1809,10 +1809,10 @@
     "queryDescription": "Jira board \"GN Core Platform\" sprint \"2026.8\"",
     "jql": "project = \"CORE\" AND Sprint = \"2026.8\"",
     "jiraFilterUrl": "https://golfnow.atlassian.net/jira/software/c/projects/CORE/boards/75",
-    "pulledAt": "2026-11-29T12:04:32.384Z",
-    "pulledAtDisplay": "Nov 29, 2026, 7:04 AM",
-    "total": 584,
-    "mainTotal": 554,
+    "pulledAt": "2026-11-29T12:07:53.848Z",
+    "pulledAtDisplay": "Nov 29, 2026, 7:07 AM",
+    "total": 585,
+    "mainTotal": 555,
     "subtaskTotal": 30,
     "issues": [
       {
@@ -8104,6 +8104,56 @@
           "type": "Epic",
           "status": "Backlog",
           "priority": "P1"
+        }
+      },
+      {
+        "key": "CORE-15015",
+        "url": "https://golfnow.atlassian.net/browse/CORE-15015",
+        "summary": "gn-svc-auth: Unified per-request API access logging (Firehose) in Identity NuGet packages",
+        "description": "Overview\n\nReplace the existing auth audit logging in the gn-svc-auth Identity client packages (Mongo AuthEventLog via the Auth API, plus ILogger-based AuthAuditLogger) with a single per-request API access log shipped to Amazon Data Firehose (api-access-logs pipeline: Firehose -> Enrich Lambda -> S3 Parquet -> Athena).\n\nAPIs may use a single scheme (e.g. ApplicationPrincipal only) or layered schemes (e.g. PlatformPrincipal caller + CustomerPrincipal end-user). Logging must produce exactly one record per request regardless of how many schemes participate.\n\nDesign\n\n- Auth handlers and policy handlers contribute to a per-request collector (IAccessLogFeature, in Identity.Common); one middleware (new GolfNow.Services.Auth.Identity.AccessLogging package) finalizes and emits the record.\n\n- Each scheme maps to a configurable layer (Caller / User). Defaults: ApplicationPrincipal, PlatformPrincipal, ApiClient = Caller; CustomerPrincipal = User.\n\n- Outcome resolved at end of request: a layer fails only if it has a failure and no success; NoResult is never a failure (supports optional customer auth and multi-scheme fallback); authorization denials attribute to their layer; unexplained 401/403 recorded as unattributed.\n\n- Fixed failure reason codes (no free-text exception messages).\n\n- New auth_schemes column summarising every scheme attempt.\n\n- credential_ref: access key id / signing key id for caller schemes; session id from the auth token for user layer when available, else null.\n\n- Emitter ported from POC: bounded queue, record packing for Firehose 5 KB billing, background loop, File sink for local dev, custom sinks, IAccessLogEnricher for team extra columns.\n\nScope\n\n- New contract in Identity.Common + new Identity.AccessLogging package (published via NuGet workflow).\n\n- Instrument ApplicationPrincipal, PlatformPrincipal, CustomerPrincipal, ApiClient handlers and authorization policy handlers.\n\n- Remove EventLoggingHelper, AuthAuditLogger, IAuthenticationServiceBase.LogAuthEvent, related options, and the Auth API logging endpoints (api/v1/Logging/authenticationEvents) and Mongo persistence. Mongo log is dropped.\n\n- Fix X-Forwarded-For source IP parsing bug.\n\n- Dogfood in Platform Auth / Auth WebApi with File sink in Aspire; update docs.\n\nAcceptance Criteria\n\n- Single-scheme and multi-scheme APIs emit exactly one access log line per request.\n\n- Outcome rules above covered by unit tests (fallback, optional auth, authz deny, unattributed).\n\n- No credentials or free-text failure messages in log records.\n\n- Old logging code and Auth API logging endpoints removed; build and tests pass.\n\n- New package published by the NuGet workflow; docs updated.\n\nOut of scope\n\n- Terraform/Glue changes (adding auth_schemes core column is tracked on the infra side).\n\nNote: Created with Claude assistance (Opus 5.5)",
+        "descriptionHtml": "<h3>Overview</h3><p>Replace the existing auth audit logging in the gn-svc-auth Identity client packages (Mongo <code>AuthEventLog</code> via the Auth API, plus ILogger-based <code>AuthAuditLogger</code>) with a single per-request API access log shipped to Amazon Data Firehose (api-access-logs pipeline: Firehose -&gt; Enrich Lambda -&gt; S3 Parquet -&gt; Athena).</p><p>APIs may use a single scheme (e.g. ApplicationPrincipal only) or layered schemes (e.g. PlatformPrincipal caller + CustomerPrincipal end-user). Logging must produce exactly <strong>one</strong> record per request regardless of how many schemes participate.</p><h3>Design</h3><ul><li><p>Auth handlers and policy handlers <em>contribute</em> to a per-request collector (<code>IAccessLogFeature</code>, in Identity.Common); one middleware (new <code>GolfNow.Services.Auth.Identity.AccessLogging</code> package) finalizes and emits the record.</p></li><li><p>Each scheme maps to a configurable layer (Caller / User). Defaults: ApplicationPrincipal, PlatformPrincipal, ApiClient = Caller; CustomerPrincipal = User.</p></li><li><p>Outcome resolved at end of request: a layer fails only if it has a failure and no success; NoResult is never a failure (supports optional customer auth and multi-scheme fallback); authorization denials attribute to their layer; unexplained 401/403 recorded as <code>unattributed</code>.</p></li><li><p>Fixed failure reason codes (no free-text exception messages).</p></li><li><p>New <code>auth_schemes</code> column summarising every scheme attempt.</p></li><li><p><code>credential_ref</code>: access key id / signing key id for caller schemes; session id from the auth token for user layer when available, else null.</p></li><li><p>Emitter ported from POC: bounded queue, record packing for Firehose 5 KB billing, background loop, File sink for local dev, custom sinks, <code>IAccessLogEnricher</code> for team extra columns.</p></li></ul><h3>Scope</h3><ul><li><p>New contract in Identity.Common + new Identity.AccessLogging package (published via NuGet workflow).</p></li><li><p>Instrument ApplicationPrincipal, PlatformPrincipal, CustomerPrincipal, ApiClient handlers and authorization policy handlers.</p></li><li><p><strong>Remove</strong> <code>EventLoggingHelper</code>, <code>AuthAuditLogger</code>, <code>IAuthenticationServiceBase.LogAuthEvent</code>, related options, and the Auth API logging endpoints (<code>api/v1/Logging/authenticationEvents</code>) and Mongo persistence. Mongo log is dropped.</p></li><li><p>Fix X-Forwarded-For source IP parsing bug.</p></li><li><p>Dogfood in Platform Auth / Auth WebApi with File sink in Aspire; update docs.</p></li></ul><h3>Acceptance Criteria</h3><ul><li><p>Single-scheme and multi-scheme APIs emit exactly one access log line per request.</p></li><li><p>Outcome rules above covered by unit tests (fallback, optional auth, authz deny, unattributed).</p></li><li><p>No credentials or free-text failure messages in log records.</p></li><li><p>Old logging code and Auth API logging endpoints removed; build and tests pass.</p></li><li><p>New package published by the NuGet workflow; docs updated.</p></li></ul><h3>Out of scope</h3><ul><li><p>Terraform/Glue changes (adding <code>auth_schemes</code> core column is tracked on the infra side).</p></li></ul><p>Note: Created with Claude assistance (Opus 5.5)</p>",
+        "descriptionImageCount": 0,
+        "descriptionVideoCount": 0,
+        "descriptionMediaCount": 0,
+        "commentCount": 0,
+        "comments": [],
+        "lastCommentUrl": "",
+        "lastCommentDisplay": "",
+        "lastCommentAuthor": "",
+        "testChecklist": null,
+        "type": "Story",
+        "isSubtask": false,
+        "status": "Pre Planning",
+        "priority": "None",
+        "assignee": "Daniel McNaughton",
+        "assigneeAccountId": "5a53cc00246f8c21033ff5a6",
+        "assigneeAvatarUrl": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/5a53cc00246f8c21033ff5a6/9d9bf25d-bfdb-4c2c-8a73-8182ef838b09/32",
+        "assignedDeveloper": "Unassigned",
+        "assignedDeveloperAccountId": "",
+        "assignedDeveloperAvatarUrl": "",
+        "updated": "2026-11-29T07:04:13.514-0500",
+        "updatedDisplay": "Nov 29, 2026, 7:04 AM",
+        "created": "2026-11-29T07:04:09.438-0500",
+        "createdDisplay": "Nov 29, 2026, 7:04 AM",
+        "components": [],
+        "fixVersions": [],
+        "sprints": [
+          {
+            "name": "2026.8"
+          }
+        ],
+        "sprintNames": [
+          "2026.8"
+        ],
+        "resolution": "",
+        "parent": {
+          "key": "CORE-14268",
+          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
+          "summary": "OpEx",
+          "description": "",
+          "type": "Epic",
+          "status": "Backlog",
+          "priority": "None"
         }
       },
       {
@@ -45672,13 +45722,13 @@
   "calendarMenu": {
     "schemaVersion": "hq-calendar/v1",
     "refreshSeconds": 300,
-    "pulledAt": "2026-11-29T12:01:19.832Z",
-    "pulledAtDisplay": "Nov 29, 2026, 7:01 AM",
+    "pulledAt": "2026-11-29T12:06:12.188Z",
+    "pulledAtDisplay": "Nov 29, 2026, 7:06 AM",
     "window": {
-      "start": "2026-10-15T12:01:19.832Z",
-      "end": "2027-05-28T12:01:19.832Z",
-      "startDisplay": "Oct 15, 2026, 8:01 AM",
-      "endDisplay": "May 28, 2027, 8:01 AM"
+      "start": "2026-10-15T12:06:12.188Z",
+      "end": "2027-05-28T12:06:12.188Z",
+      "startDisplay": "Oct 15, 2026, 8:06 AM",
+      "endDisplay": "May 28, 2027, 8:06 AM"
     },
     "defaultSourceId": "gn-releases",
     "duplicateSourceUrls": false,
@@ -45691,7 +45741,7 @@
         "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases",
         "description": "Default GN Releases Confluence Team Calendar.",
         "status": "loaded",
-        "pulledAt": "2026-11-29T12:01:25.017Z",
+        "pulledAt": "2026-11-29T12:06:13.706Z",
         "eventCount": 79,
         "events": [
           {
@@ -46069,40 +46119,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20260115T221727Z-1802707895@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "GN: v3001.131.0",
-            "start": "2026-11-17T00:00:00.000Z",
-            "end": "2026-11-18T00:00:00.000Z",
-            "startDate": "2026-11-17",
-            "endDate": "2026-11-18",
-            "startDisplay": "Nov 17, 2026",
-            "endDisplay": "Nov 18, 2026",
-            "allDay": true,
-            "type": "Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
-            "id": "20260217T182437Z--918076334@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "FinTech Release v7681.023.0",
-            "start": "2026-11-17T00:00:00.000Z",
-            "end": "2026-11-18T00:00:00.000Z",
-            "startDate": "2026-11-17",
-            "endDate": "2026-11-18",
-            "startDisplay": "Nov 17, 2026",
-            "endDisplay": "Nov 18, 2026",
-            "allDay": true,
-            "type": "Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20261026T193601Z-1177941235@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -46132,6 +46148,40 @@
             "endDisplay": "Nov 18, 2026",
             "allDay": true,
             "type": "Pro Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260115T221727Z-1802707895@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "GN: v3001.131.0",
+            "start": "2026-11-17T00:00:00.000Z",
+            "end": "2026-11-18T00:00:00.000Z",
+            "startDate": "2026-11-17",
+            "endDate": "2026-11-18",
+            "startDisplay": "Nov 17, 2026",
+            "endDisplay": "Nov 18, 2026",
+            "allDay": true,
+            "type": "Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260217T182437Z--918076334@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "FinTech Release v7681.023.0",
+            "start": "2026-11-17T00:00:00.000Z",
+            "end": "2026-11-18T00:00:00.000Z",
+            "startDate": "2026-11-17",
+            "endDate": "2026-11-18",
+            "startDisplay": "Nov 17, 2026",
+            "endDisplay": "Nov 18, 2026",
+            "allDay": true,
+            "type": "Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -46545,23 +46595,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20251222T203128Z--1877137642@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "Christmas - US Company Holiday",
-            "start": "2026-12-25T00:00:00.000Z",
-            "end": "2026-12-26T00:00:00.000Z",
-            "startDate": "2026-12-25",
-            "endDate": "2026-12-26",
-            "startDisplay": "Dec 25, 2026",
-            "endDisplay": "Dec 26, 2026",
-            "allDay": true,
-            "type": "Holiday (US)",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20251222T203257Z-1019084408@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -46574,6 +46607,23 @@
             "endDisplay": "Dec 26, 2026",
             "allDay": true,
             "type": "Holiday (UK)",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20251222T203128Z--1877137642@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "Christmas - US Company Holiday",
+            "start": "2026-12-25T00:00:00.000Z",
+            "end": "2026-12-26T00:00:00.000Z",
+            "startDate": "2026-12-25",
+            "endDate": "2026-12-26",
+            "startDisplay": "Dec 25, 2026",
+            "endDisplay": "Dec 26, 2026",
+            "allDay": true,
+            "type": "Holiday (US)",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -46613,23 +46663,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20260824T123047Z--1465725421@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "GN: v3001.133.0",
-            "start": "2027-01-06T00:00:00.000Z",
-            "end": "2027-01-07T00:00:00.000Z",
-            "startDate": "2027-01-06",
-            "endDate": "2027-01-07",
-            "startDisplay": "Jan 6, 2027",
-            "endDisplay": "Jan 7, 2027",
-            "allDay": true,
-            "type": "Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20260827T134311Z--1073635477@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -46642,6 +46675,23 @@
             "endDisplay": "Jan 7, 2027",
             "allDay": true,
             "type": "Pro Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260824T123047Z--1465725421@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "GN: v3001.133.0",
+            "start": "2027-01-06T00:00:00.000Z",
+            "end": "2027-01-07T00:00:00.000Z",
+            "startDate": "2027-01-06",
+            "endDate": "2027-01-07",
+            "startDisplay": "Jan 6, 2027",
+            "endDisplay": "Jan 7, 2027",
+            "allDay": true,
+            "type": "Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47043,10 +47093,10 @@
     ]
   },
   "pullDiff": {
-    "previousPulledAt": "2026-11-29T11:58:51.117Z",
-    "previousPulledAtDisplay": "Nov 29, 2026, 6:58 AM",
-    "currentPulledAt": "2026-11-29T12:04:32.384Z",
-    "currentPulledAtDisplay": "Nov 29, 2026, 7:04 AM",
+    "previousPulledAt": "2026-11-29T12:04:32.384Z",
+    "previousPulledAtDisplay": "Nov 29, 2026, 7:04 AM",
+    "currentPulledAt": "2026-11-29T12:07:53.848Z",
+    "currentPulledAtDisplay": "Nov 29, 2026, 7:07 AM",
     "isBaseline": false,
     "added": [],
     "removed": [],
@@ -47054,6 +47104,17 @@
     "statusChanges": []
   },
   "pullHistory": [
+    {
+      "previousPulledAt": "2026-11-29T12:04:32.384Z",
+      "previousPulledAtDisplay": "Nov 29, 2026, 7:04 AM",
+      "currentPulledAt": "2026-11-29T12:07:53.848Z",
+      "currentPulledAtDisplay": "Nov 29, 2026, 7:07 AM",
+      "isBaseline": false,
+      "added": [],
+      "removed": [],
+      "updated": [],
+      "statusChanges": []
+    },
     {
       "previousPulledAt": "2026-11-29T11:58:51.117Z",
       "previousPulledAtDisplay": "Nov 29, 2026, 6:58 AM",
@@ -48885,17 +48946,6 @@
       "previousPulledAtDisplay": "Nov 28, 2026, 5:08 PM",
       "currentPulledAt": "2026-11-28T22:12:46.816Z",
       "currentPulledAtDisplay": "Nov 28, 2026, 5:12 PM",
-      "isBaseline": false,
-      "added": [],
-      "removed": [],
-      "updated": [],
-      "statusChanges": []
-    },
-    {
-      "previousPulledAt": "2026-11-28T22:04:02.879Z",
-      "previousPulledAtDisplay": "Nov 28, 2026, 5:04 PM",
-      "currentPulledAt": "2026-11-28T22:08:45.752Z",
-      "currentPulledAtDisplay": "Nov 28, 2026, 5:08 PM",
       "isBaseline": false,
       "added": [],
       "removed": [],
