@@ -4,8 +4,8 @@
   "dashboardVersion": "v1.11.3",
   "siteUrl": "https://golfnow.atlassian.net",
   "jql": "fixVersion = \"v3001.124.0\" ORDER BY updated DESC",
-  "pulledAt": "2026-11-30T15:24:59.771Z",
-  "pulledAtDisplay": "Nov 30, 2026, 10:24 AM",
+  "pulledAt": "2026-11-30T15:28:40.886Z",
+  "pulledAtDisplay": "Nov 30, 2026, 10:28 AM",
   "total": 24,
   "issues": [
     {
@@ -1809,8 +1809,8 @@
     "queryDescription": "Jira board \"GN Core Platform\" sprint \"2026.8\"",
     "jql": "project = \"CORE\" AND Sprint = \"2026.8\"",
     "jiraFilterUrl": "https://golfnow.atlassian.net/jira/software/c/projects/CORE/boards/75",
-    "pulledAt": "2026-11-30T15:24:59.771Z",
-    "pulledAtDisplay": "Nov 30, 2026, 10:24 AM",
+    "pulledAt": "2026-11-30T15:28:40.886Z",
+    "pulledAtDisplay": "Nov 30, 2026, 10:28 AM",
     "total": 586,
     "mainTotal": 556,
     "subtaskTotal": 30,
@@ -8107,6 +8107,91 @@
         }
       },
       {
+        "key": "CORE-14720",
+        "url": "https://golfnow.atlassian.net/browse/CORE-14720",
+        "summary": "GNC | Show custom transaction-fee refundability in Course Reservation Edit",
+        "description": "Goal\n\nAdd the custom transaction-fee refundability information to GNC Course Reservation Edit so course operators can see what is refundable before processing a refund, and show custom transaction fees as their own distinct checkout line item rather than merged into the standard Convenience Fee total.\n\n---\nProblem\n\nCourse Reservation Edit does not yet define how custom transaction fees should appear or whether an operator can refund them with refundable greens fees. Separately, a custom fee like the Tafet Fee needs to appear as its own named line (\"Tafet Fee\", key COURSECOUNTYTRNFEE) rather than being silently summed into the existing \"Convenience Fee\" total.\n\n---\nAcceptance Criteria\n\n- Show custom transaction-fee refundability in the reservation charge details.\n\n- Reuse the existing non-refundable greens/cart display pattern where appropriate.\n\n- Custom fees (e.g. Tafet Fee) appear as their own distinct line item with their own DisplayText and Key, not merged into the standard Convenience Fee line.\n\n- Support the Product decision on presentation:\n\n- separate custom-fee line item, or\n\n- combined transaction-fee line showing the refundable/non-refundable portion.\n\n- Support the Product decision on operator refund capability for custom transaction fees.\n\n- Existing GolfNow transaction-fee and greens/cart refund behavior remains unchanged until explicitly included.\n\n---\nConfidence Boundaries\n\n- Presentation and operator-refund policy are pending stakeholder confirmation.\n\n- Depends on CORE-14772 landing first (custom fee needs its own TransactionType/Key before it can display distinctly).\n\n---\nRelated Tickets\n\n- CORE-14710 — GNC non-refundable transaction-fee display and warning.\n\n- CORE-14772 — Distinct TransactionType for Tafet Fee tax classification, prerequisite for the distinct line item.\n\n- CORE-13901 — Customizable transaction fees.",
+        "descriptionHtml": "<h3>Goal</h3><p>Add the custom transaction-fee refundability information to GNC Course Reservation Edit so course operators can see what is refundable before processing a refund, and show custom transaction fees as their own distinct checkout line item rather than merged into the standard Convenience Fee total.</p><hr><h3>Problem</h3><p>Course Reservation Edit does not yet define how custom transaction fees should appear or whether an operator can refund them with refundable greens fees. Separately, a custom fee like the Tafet Fee needs to appear as its own named line (&quot;Tafet Fee&quot;, key <code>COURSECOUNTYTRNFEE</code>) rather than being silently summed into the existing &quot;Convenience Fee&quot; total.</p><hr><h3>Acceptance Criteria</h3><ul><li><p>Show custom transaction-fee refundability in the reservation charge details.</p></li><li><p>Reuse the existing non-refundable greens/cart display pattern where appropriate.</p></li><li><p>Custom fees (e.g. Tafet Fee) appear as their own distinct line item with their own DisplayText and Key, not merged into the standard Convenience Fee line.</p></li><li><p>Support the Product decision on presentation:</p></li></ul><p>      - separate custom-fee line item, or</p><p>      - combined transaction-fee line showing the refundable/non-refundable portion.</p><ul><li><p>Support the Product decision on operator refund capability for custom transaction fees.</p></li><li><p>Existing GolfNow transaction-fee and greens/cart refund behavior remains unchanged until explicitly included.</p></li></ul><hr><h3>Confidence Boundaries</h3><ul><li><p>Presentation and operator-refund policy are pending stakeholder confirmation.</p></li><li><p>Depends on <a href=\"https://golfnow.atlassian.net/browse/CORE-14772\" target=\"_blank\" rel=\"noopener\">CORE-14772</a> landing first (custom fee needs its own TransactionType/Key before it can display distinctly).</p></li></ul><hr><h3>Related Tickets</h3><ul><li><p><a href=\"https://golfnow.atlassian.net/browse/CORE-14710\" target=\"_blank\" rel=\"noopener\">CORE-14710</a> — GNC non-refundable transaction-fee display and warning.</p></li><li><p><a href=\"https://golfnow.atlassian.net/browse/CORE-14772\" target=\"_blank\" rel=\"noopener\">CORE-14772</a> — Distinct TransactionType for Tafet Fee tax classification, prerequisite for the distinct line item.</p></li><li><p><a href=\"https://golfnow.atlassian.net/browse/CORE-13901\" target=\"_blank\" rel=\"noopener\">CORE-13901</a> — Customizable transaction fees.</p></li></ul>",
+        "descriptionImageCount": 0,
+        "descriptionVideoCount": 0,
+        "descriptionMediaCount": 0,
+        "commentCount": 2,
+        "comments": [
+          {
+            "id": "1240223",
+            "url": "https://golfnow.atlassian.net/browse/CORE-14720?focusedCommentId=1240223",
+            "author": "Alex Wulff",
+            "authorAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
+            "authorAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
+            "created": "2026-11-04T11:14:20.716-0500",
+            "createdDisplay": "Nov 4, 2026, 11:14 AM",
+            "updated": "2026-11-04T11:14:20.716-0500",
+            "updatedDisplay": "",
+            "hasMedia": false,
+            "mediaCount": 0,
+            "body": "This ticket is going to be slightly adjusted in both A/C and scope.  After discussing with Josh, we feel that the best direction to take this work in is as follows:\n\n- UI updates should be made to show only fees not allocated to the facility / course.  We do not wish to display nor allow refund to fees that have an allocation to the facility or course (more on this below).  These fees should display as their own line item, not combined into a total for “Convenience Fee”, and should display the key of the fee for ease of identification.  Along with the description / name of the fee, the amount and the amount refundable should display.\n\n- When the user selects any refund, it is crucial that no fees with allocation to the facility or course be included in the refund operation.  This may require a series of modifications throughout the call from GNC to API 2.1 / Reservation Service.  During this refund operation, it is important to not simply limit refundability to GN-Allocated fees; in the future third-parties may exist which could have fees refunded.  While it is not a requirement to devise a configuration system for these cases, it is important to provide an architecture that is flexible enough to allow expansion and customization.\n\nThis work will likely be re-pointed when resumed in the next sprint.",
+            "bodyHtml": "<p>This ticket is going to be slightly adjusted in both A/C and scope.  After discussing with Josh, we feel that the best direction to take this work in is as follows:</p><ol><li><p>UI updates should be made to show only fees not allocated to the facility / course.  We do not wish to display nor allow refund to fees that have an allocation to the facility or course (more on this below).  These fees should display as their own line item, not combined into a total for “Convenience Fee”, and should display the key of the fee for ease of identification.  Along with the description / name of the fee, the amount and the amount refundable should display.</p></li><li><p>When the user selects any refund, it is crucial that no fees with allocation to the facility or course be included in the refund operation.  This may require a series of modifications throughout the call from GNC to API 2.1 / Reservation Service.  During this refund operation, it is important to not simply limit refundability to GN-Allocated fees; in the future third-parties may exist which could have fees refunded.  While it is not a requirement to devise a configuration system for these cases, it is important to provide an architecture that is flexible enough to allow expansion and customization.</p></li></ol><p>This work will likely be re-pointed when resumed in the next sprint.</p>"
+          },
+          {
+            "id": "1251490",
+            "url": "https://golfnow.atlassian.net/browse/CORE-14720?focusedCommentId=1251490",
+            "author": "Alex Wulff",
+            "authorAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
+            "authorAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
+            "created": "2026-11-30T10:25:52.877-0500",
+            "createdDisplay": "Nov 30, 2026, 10:25 AM",
+            "updated": "2026-11-30T10:25:52.877-0500",
+            "updatedDisplay": "",
+            "hasMedia": false,
+            "mediaCount": 0,
+            "body": "QA testing summary: Course Reservation Edit fee refundability\n\nCovers CORE-14879 (GNC) and CORE-14880 (CRM procedures), PR gn-main#2446. Environment: dev (CRM on VDBMP). Test data found .\n\nRule under test. The modal shows a fee (one line, with its tax) and refunds it on Full Refund or Cancel & Refund only when the fee and its tax are:\n\n- wholly allocated to the golf course (no split with GolfNow, no product vendor, no untraced money);\n\n- flagged refundable;\n\n- paid by Credit, Gift Card, PayPal Direct, Apple Pay or a saved payment method (not Account Balance or promotions);\n\n- not already fully refunded.\n\nPartial Cancel / Refund refunds greens only. Charity is never shown or refunded.\n\nDeploy order: CORE-14880 patches  then Reservation Service  then GNC .\n\nTest reservations (dev)\n\nReservation\n\nCourse\n\nCase\n\nExpected in the modal\n\n428067830\n\n54 Camelback - Padre (DEV)\n\nTRNFEE $2.99 + tax $0.22, all course; NYC fee course but not flagged refundable\n\nConvenience Fee $2.99, Tax $0.22, Total $3.21. NYC fee hidden.\n\n428067831\n\n54\n\nSame as above; keep as the control\n\nSame TRNFEE line\n\n428067998, 428068120\n\n54\n\nSplit fees (course + GolfNow)\n\nGreens-only refund\n\n428068296\n\n54\n\nUntraced TRNFEE\n\n428068290\n\n60 Walters Golf (DEV)\n\nTRNFEE on Account Balance\n\nRefund succeeds, greens only\n\n428068268\n\n121 Kokopelli (DEV)\n\nTRNFEE on Gift Card, untraced\n\n428065839\n\n-\n\nTRNFEE split across Account Balance and Credit debits\n\nKey checks\n\nDB: patches apply; the fee procedure returns one row per charge and source, with no duplicates ($5.98/$5.98 on 428068120, never $11.96), amounts that add up to the charge, credits netted, and untraced money not refundable; rollback and re-apply work.Full Refund on 428067830: confirm text \"This includes $2.99 of refundable fees, plus their tax.\"; TRNFEE and SALESTAXTF credits written, all to the course; NYC fee untouched.One-cent check: record the SALESTAXTF credit next to the stored $0.22 (RS rounds the tax).Hidden cases above: no fee lines, refund succeeds with greens only, no fee credits written.Partial Cancel / Refund: greens only; an amount above the course greens share is rejected.Cancel and Cancel & Refund run without errors; the Reservation/Edit page behaves as before.Data gaps in dev.\n\n- No refundable NYC fee exists. Course 54's active NYC configuration (FeeConfigurationId 4152712) sends 100% to GolfNow, and older course NYC fees are flagged not refundable. To test an NYC line, either point the configuration at a refundable golf course revenue type and book a new Credit reservation, or (test DB only) set DistributionDetail.IsRefundable = 1 for NYC charge 273027528 on 428067831.\n\n- No Tourism, Cancellation Protection or Weather Protection fees were charged in the last 60 days (existing WP/CPF are untraced). No course fee was paid by Apple Pay, PayPal Direct or a saved payment method. These are covered by unit tests: 27 GNC policy tests and 44 Reservation Service tests.\n\nFull test notes: plans/CORE-14720-CourseReservationEdit-QA-Testing-Notes.md.",
+            "bodyHtml": "<h3>QA testing summary: Course Reservation Edit fee refundability</h3><p>Covers CORE-14879 (GNC) and CORE-14880 (CRM procedures), PR <a href=\"https://github.com/GolfNowEng/gn-main/pull/2446\" target=\"_blank\" rel=\"noopener\">gn-main#2446</a>. Environment: dev (CRM on VDBMP). Test data found .</p><div class=\"description-note\"><p><strong>Rule under test.</strong> The modal shows a fee (one line, with its tax) and refunds it on Full Refund or Cancel &amp; Refund <strong>only when</strong> the fee and its tax are:</p><ul><li><p>wholly allocated to the golf course (no split with GolfNow, no product vendor, no untraced money);</p></li><li><p>flagged refundable;</p></li><li><p>paid by Credit, Gift Card, PayPal Direct, Apple Pay or a saved payment method (not Account Balance or promotions);</p></li><li><p>not already fully refunded.</p></li></ul><p>Partial Cancel / Refund refunds greens only. Charity is never shown or refunded.</p></div><p><strong>Deploy order:</strong> CORE-14880 patches  then Reservation Service  then GNC .</p><h3>Test reservations (dev)</h3><div class=\"description-table-wrap\"><table><tr><th><p>Reservation</p></th><th><p>Course</p></th><th><p>Case</p></th><th><p>Expected in the modal</p></th></tr><tr><td><p>428067830</p></td><td><p>54 Camelback - Padre (DEV)</p></td><td><p>TRNFEE $2.99 + tax $0.22, all course; NYC fee course but not flagged refundable</p></td><td><p> Convenience Fee $2.99, Tax $0.22, Total $3.21. NYC fee hidden.</p></td></tr><tr><td><p>428067831</p></td><td><p>54</p></td><td><p>Same as above; keep as the control</p></td><td><p> Same TRNFEE line</p></td></tr><tr><td><p>428067998, 428068120</p></td><td><p>54</p></td><td><p>Split fees (course + GolfNow)</p></td><td><p> Greens-only refund</p></td></tr><tr><td><p>428068296</p></td><td><p>54</p></td><td><p>Untraced TRNFEE</p></td><td></td></tr><tr><td><p>428068290</p></td><td><p>60 Walters Golf (DEV)</p></td><td><p>TRNFEE on Account Balance</p></td><td><p> Refund succeeds, greens only</p></td></tr><tr><td><p>428068268</p></td><td><p>121 Kokopelli (DEV)</p></td><td><p>TRNFEE on Gift Card, untraced</p></td><td></td></tr><tr><td><p>428065839</p></td><td><p>-</p></td><td><p>TRNFEE split across Account Balance and Credit debits</p></td><td></td></tr></table></div><h3>Key checks</h3>DB: patches apply; the fee procedure returns one row per charge and source, with no duplicates ($5.98/$5.98 on 428068120, never $11.96), amounts that add up to the charge, credits netted, and untraced money not refundable; rollback and re-apply work.Full Refund on 428067830: confirm text &quot;This includes $2.99 of refundable fees, plus their tax.&quot;; TRNFEE and SALESTAXTF credits written, all to the course; NYC fee untouched.One-cent check: record the SALESTAXTF credit next to the stored $0.22 (RS rounds the tax).Hidden cases above: no fee lines, refund succeeds with greens only, no fee credits written.Partial Cancel / Refund: greens only; an amount above the course greens share is rejected.Cancel and Cancel &amp; Refund run without errors; the Reservation/Edit page behaves as before.<div class=\"description-note\"><p><strong>Data gaps in dev.</strong></p><ul><li><p><strong>No refundable NYC fee exists.</strong> Course 54's active NYC configuration (FeeConfigurationId 4152712) sends 100% to GolfNow, and older course NYC fees are flagged not refundable. To test an NYC line, either point the configuration at a refundable golf course revenue type and book a new Credit reservation, or (test DB only) set <code>DistributionDetail.IsRefundable = 1</code> for NYC charge 273027528 on 428067831.</p></li><li><p>No Tourism, Cancellation Protection or Weather Protection fees were charged in the last 60 days (existing WP/CPF are untraced). No course fee was paid by Apple Pay, PayPal Direct or a saved payment method. These are covered by unit tests: 27 GNC policy tests and 44 Reservation Service tests.</p></li></ul></div><p>Full test notes: <code>plans/CORE-14720-CourseReservationEdit-QA-Testing-Notes.md</code>.</p>"
+          }
+        ],
+        "lastCommentUrl": "https://golfnow.atlassian.net/browse/CORE-14720?focusedCommentId=1251490",
+        "lastCommentDisplay": "Nov 30, 2026, 10:25 AM",
+        "lastCommentAuthor": "Alex Wulff",
+        "testChecklist": null,
+        "type": "Developer Task",
+        "isSubtask": false,
+        "status": "Development",
+        "priority": "P1",
+        "assignee": "Alex Wulff",
+        "assigneeAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
+        "assigneeAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
+        "assignedDeveloper": "Alex Wulff",
+        "assignedDeveloperAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
+        "assignedDeveloperAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
+        "updated": "2026-11-30T10:25:52.877-0500",
+        "updatedDisplay": "Nov 30, 2026, 10:25 AM",
+        "created": "2026-08-24T18:13:55.447-0400",
+        "createdDisplay": "Aug 24, 2026, 6:13 PM",
+        "components": [
+          "GolfNowCentral"
+        ],
+        "fixVersions": [
+          "v3001.132.0"
+        ],
+        "sprints": [
+          {
+            "name": "2026.8"
+          }
+        ],
+        "sprintNames": [
+          "2026.8"
+        ],
+        "resolution": "",
+        "parent": {
+          "key": "CORE-13901",
+          "url": "https://golfnow.atlassian.net/browse/CORE-13901",
+          "summary": "Customizable transaction fees",
+          "description": "",
+          "type": "Epic",
+          "status": "Backlog",
+          "priority": "P1"
+        }
+      },
+      {
         "key": "CORE-14967",
         "url": "https://golfnow.atlassian.net/browse/CORE-14967",
         "summary": "Commerce transactions are not storing credit card data when $0 due online",
@@ -8372,76 +8457,6 @@
           "type": "Epic",
           "status": "Backlog",
           "priority": "None"
-        }
-      },
-      {
-        "key": "CORE-14720",
-        "url": "https://golfnow.atlassian.net/browse/CORE-14720",
-        "summary": "GNC | Show custom transaction-fee refundability in Course Reservation Edit",
-        "description": "Goal\n\nAdd the custom transaction-fee refundability information to GNC Course Reservation Edit so course operators can see what is refundable before processing a refund, and show custom transaction fees as their own distinct checkout line item rather than merged into the standard Convenience Fee total.\n\n---\nProblem\n\nCourse Reservation Edit does not yet define how custom transaction fees should appear or whether an operator can refund them with refundable greens fees. Separately, a custom fee like the Tafet Fee needs to appear as its own named line (\"Tafet Fee\", key COURSECOUNTYTRNFEE) rather than being silently summed into the existing \"Convenience Fee\" total.\n\n---\nAcceptance Criteria\n\n- Show custom transaction-fee refundability in the reservation charge details.\n\n- Reuse the existing non-refundable greens/cart display pattern where appropriate.\n\n- Custom fees (e.g. Tafet Fee) appear as their own distinct line item with their own DisplayText and Key, not merged into the standard Convenience Fee line.\n\n- Support the Product decision on presentation:\n\n- separate custom-fee line item, or\n\n- combined transaction-fee line showing the refundable/non-refundable portion.\n\n- Support the Product decision on operator refund capability for custom transaction fees.\n\n- Existing GolfNow transaction-fee and greens/cart refund behavior remains unchanged until explicitly included.\n\n---\nConfidence Boundaries\n\n- Presentation and operator-refund policy are pending stakeholder confirmation.\n\n- Depends on CORE-14772 landing first (custom fee needs its own TransactionType/Key before it can display distinctly).\n\n---\nRelated Tickets\n\n- CORE-14710 — GNC non-refundable transaction-fee display and warning.\n\n- CORE-14772 — Distinct TransactionType for Tafet Fee tax classification, prerequisite for the distinct line item.\n\n- CORE-13901 — Customizable transaction fees.",
-        "descriptionHtml": "<h3>Goal</h3><p>Add the custom transaction-fee refundability information to GNC Course Reservation Edit so course operators can see what is refundable before processing a refund, and show custom transaction fees as their own distinct checkout line item rather than merged into the standard Convenience Fee total.</p><hr><h3>Problem</h3><p>Course Reservation Edit does not yet define how custom transaction fees should appear or whether an operator can refund them with refundable greens fees. Separately, a custom fee like the Tafet Fee needs to appear as its own named line (&quot;Tafet Fee&quot;, key <code>COURSECOUNTYTRNFEE</code>) rather than being silently summed into the existing &quot;Convenience Fee&quot; total.</p><hr><h3>Acceptance Criteria</h3><ul><li><p>Show custom transaction-fee refundability in the reservation charge details.</p></li><li><p>Reuse the existing non-refundable greens/cart display pattern where appropriate.</p></li><li><p>Custom fees (e.g. Tafet Fee) appear as their own distinct line item with their own DisplayText and Key, not merged into the standard Convenience Fee line.</p></li><li><p>Support the Product decision on presentation:</p></li></ul><p>      - separate custom-fee line item, or</p><p>      - combined transaction-fee line showing the refundable/non-refundable portion.</p><ul><li><p>Support the Product decision on operator refund capability for custom transaction fees.</p></li><li><p>Existing GolfNow transaction-fee and greens/cart refund behavior remains unchanged until explicitly included.</p></li></ul><hr><h3>Confidence Boundaries</h3><ul><li><p>Presentation and operator-refund policy are pending stakeholder confirmation.</p></li><li><p>Depends on <a href=\"https://golfnow.atlassian.net/browse/CORE-14772\" target=\"_blank\" rel=\"noopener\">CORE-14772</a> landing first (custom fee needs its own TransactionType/Key before it can display distinctly).</p></li></ul><hr><h3>Related Tickets</h3><ul><li><p><a href=\"https://golfnow.atlassian.net/browse/CORE-14710\" target=\"_blank\" rel=\"noopener\">CORE-14710</a> — GNC non-refundable transaction-fee display and warning.</p></li><li><p><a href=\"https://golfnow.atlassian.net/browse/CORE-14772\" target=\"_blank\" rel=\"noopener\">CORE-14772</a> — Distinct TransactionType for Tafet Fee tax classification, prerequisite for the distinct line item.</p></li><li><p><a href=\"https://golfnow.atlassian.net/browse/CORE-13901\" target=\"_blank\" rel=\"noopener\">CORE-13901</a> — Customizable transaction fees.</p></li></ul>",
-        "descriptionImageCount": 0,
-        "descriptionVideoCount": 0,
-        "descriptionMediaCount": 0,
-        "commentCount": 1,
-        "comments": [
-          {
-            "id": "1240223",
-            "url": "https://golfnow.atlassian.net/browse/CORE-14720?focusedCommentId=1240223",
-            "author": "Alex Wulff",
-            "authorAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
-            "authorAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
-            "created": "2026-11-04T11:14:20.716-0500",
-            "createdDisplay": "Nov 4, 2026, 11:14 AM",
-            "updated": "2026-11-04T11:14:20.716-0500",
-            "updatedDisplay": "",
-            "hasMedia": false,
-            "mediaCount": 0,
-            "body": "This ticket is going to be slightly adjusted in both A/C and scope.  After discussing with Josh, we feel that the best direction to take this work in is as follows:\n\n- UI updates should be made to show only fees not allocated to the facility / course.  We do not wish to display nor allow refund to fees that have an allocation to the facility or course (more on this below).  These fees should display as their own line item, not combined into a total for “Convenience Fee”, and should display the key of the fee for ease of identification.  Along with the description / name of the fee, the amount and the amount refundable should display.\n\n- When the user selects any refund, it is crucial that no fees with allocation to the facility or course be included in the refund operation.  This may require a series of modifications throughout the call from GNC to API 2.1 / Reservation Service.  During this refund operation, it is important to not simply limit refundability to GN-Allocated fees; in the future third-parties may exist which could have fees refunded.  While it is not a requirement to devise a configuration system for these cases, it is important to provide an architecture that is flexible enough to allow expansion and customization.\n\nThis work will likely be re-pointed when resumed in the next sprint.",
-            "bodyHtml": "<p>This ticket is going to be slightly adjusted in both A/C and scope.  After discussing with Josh, we feel that the best direction to take this work in is as follows:</p><ol><li><p>UI updates should be made to show only fees not allocated to the facility / course.  We do not wish to display nor allow refund to fees that have an allocation to the facility or course (more on this below).  These fees should display as their own line item, not combined into a total for “Convenience Fee”, and should display the key of the fee for ease of identification.  Along with the description / name of the fee, the amount and the amount refundable should display.</p></li><li><p>When the user selects any refund, it is crucial that no fees with allocation to the facility or course be included in the refund operation.  This may require a series of modifications throughout the call from GNC to API 2.1 / Reservation Service.  During this refund operation, it is important to not simply limit refundability to GN-Allocated fees; in the future third-parties may exist which could have fees refunded.  While it is not a requirement to devise a configuration system for these cases, it is important to provide an architecture that is flexible enough to allow expansion and customization.</p></li></ol><p>This work will likely be re-pointed when resumed in the next sprint.</p>"
-          }
-        ],
-        "lastCommentUrl": "https://golfnow.atlassian.net/browse/CORE-14720?focusedCommentId=1240223",
-        "lastCommentDisplay": "Nov 4, 2026, 11:14 AM",
-        "lastCommentAuthor": "Alex Wulff",
-        "testChecklist": null,
-        "type": "Developer Task",
-        "isSubtask": false,
-        "status": "Development",
-        "priority": "P1",
-        "assignee": "Alex Wulff",
-        "assigneeAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
-        "assigneeAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
-        "assignedDeveloper": "Alex Wulff",
-        "assignedDeveloperAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
-        "assignedDeveloperAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
-        "updated": "2026-11-25T16:17:23.151-0500",
-        "updatedDisplay": "Nov 25, 2026, 4:17 PM",
-        "created": "2026-08-24T18:13:55.447-0400",
-        "createdDisplay": "Aug 24, 2026, 6:13 PM",
-        "components": [
-          "GolfNowCentral"
-        ],
-        "fixVersions": [
-          "v3001.132.0"
-        ],
-        "sprints": [
-          {
-            "name": "2026.8"
-          }
-        ],
-        "sprintNames": [
-          "2026.8"
-        ],
-        "resolution": "",
-        "parent": {
-          "key": "CORE-13901",
-          "url": "https://golfnow.atlassian.net/browse/CORE-13901",
-          "summary": "Customizable transaction fees",
-          "description": "",
-          "type": "Epic",
-          "status": "Backlog",
-          "priority": "P1"
         }
       },
       {
@@ -45818,13 +45833,13 @@
   "calendarMenu": {
     "schemaVersion": "hq-calendar/v1",
     "refreshSeconds": 300,
-    "pulledAt": "2026-11-30T15:21:59.310Z",
-    "pulledAtDisplay": "Nov 30, 2026, 10:21 AM",
+    "pulledAt": "2026-11-30T15:26:22.149Z",
+    "pulledAtDisplay": "Nov 30, 2026, 10:26 AM",
     "window": {
-      "start": "2026-10-16T15:21:59.310Z",
-      "end": "2027-05-29T15:21:59.310Z",
-      "startDisplay": "Oct 16, 2026, 11:21 AM",
-      "endDisplay": "May 29, 2027, 11:21 AM"
+      "start": "2026-10-16T15:26:22.149Z",
+      "end": "2027-05-29T15:26:22.149Z",
+      "startDisplay": "Oct 16, 2026, 11:26 AM",
+      "endDisplay": "May 29, 2027, 11:26 AM"
     },
     "defaultSourceId": "gn-releases",
     "duplicateSourceUrls": false,
@@ -45837,7 +45852,7 @@
         "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases",
         "description": "Default GN Releases Confluence Team Calendar.",
         "status": "loaded",
-        "pulledAt": "2026-11-30T15:22:02.202Z",
+        "pulledAt": "2026-11-30T15:26:24.609Z",
         "eventCount": 79,
         "events": [
           {
@@ -46215,40 +46230,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20261026T193601Z-1177941235@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "TN001 - v100.62",
-            "start": "2026-11-17T00:00:00.000Z",
-            "end": "2026-11-18T00:00:00.000Z",
-            "startDate": "2026-11-17",
-            "endDate": "2026-11-18",
-            "startDisplay": "Nov 17, 2026",
-            "endDisplay": "Nov 18, 2026",
-            "allDay": true,
-            "type": "Pro Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
-            "id": "20260827T134239Z--1637603159@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "TN000 - v100.62",
-            "start": "2026-11-17T00:00:00.000Z",
-            "end": "2026-11-18T00:00:00.000Z",
-            "startDate": "2026-11-17",
-            "endDate": "2026-11-18",
-            "startDisplay": "Nov 17, 2026",
-            "endDisplay": "Nov 18, 2026",
-            "allDay": true,
-            "type": "Pro Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20260115T221727Z-1802707895@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -46278,6 +46259,40 @@
             "endDisplay": "Nov 18, 2026",
             "allDay": true,
             "type": "Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20261026T193601Z-1177941235@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "TN001 - v100.62",
+            "start": "2026-11-17T00:00:00.000Z",
+            "end": "2026-11-18T00:00:00.000Z",
+            "startDate": "2026-11-17",
+            "endDate": "2026-11-18",
+            "startDisplay": "Nov 17, 2026",
+            "endDisplay": "Nov 18, 2026",
+            "allDay": true,
+            "type": "Pro Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260827T134239Z--1637603159@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "TN000 - v100.62",
+            "start": "2026-11-17T00:00:00.000Z",
+            "end": "2026-11-18T00:00:00.000Z",
+            "startDate": "2026-11-17",
+            "endDate": "2026-11-18",
+            "startDisplay": "Nov 17, 2026",
+            "endDisplay": "Nov 18, 2026",
+            "allDay": true,
+            "type": "Pro Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -46691,23 +46706,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20251222T203257Z-1019084408@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "Christmas - UK Company Holiday",
-            "start": "2026-12-25T00:00:00.000Z",
-            "end": "2026-12-26T00:00:00.000Z",
-            "startDate": "2026-12-25",
-            "endDate": "2026-12-26",
-            "startDisplay": "Dec 25, 2026",
-            "endDisplay": "Dec 26, 2026",
-            "allDay": true,
-            "type": "Holiday (UK)",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20251222T203128Z--1877137642@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -46720,6 +46718,23 @@
             "endDisplay": "Dec 26, 2026",
             "allDay": true,
             "type": "Holiday (US)",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20251222T203257Z-1019084408@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "Christmas - UK Company Holiday",
+            "start": "2026-12-25T00:00:00.000Z",
+            "end": "2026-12-26T00:00:00.000Z",
+            "startDate": "2026-12-25",
+            "endDate": "2026-12-26",
+            "startDisplay": "Dec 25, 2026",
+            "endDisplay": "Dec 26, 2026",
+            "allDay": true,
+            "type": "Holiday (UK)",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -46759,23 +46774,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20260827T134311Z--1073635477@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "v100.64",
-            "start": "2027-01-06T00:00:00.000Z",
-            "end": "2027-01-07T00:00:00.000Z",
-            "startDate": "2027-01-06",
-            "endDate": "2027-01-07",
-            "startDisplay": "Jan 6, 2027",
-            "endDisplay": "Jan 7, 2027",
-            "allDay": true,
-            "type": "Pro Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20260824T123047Z--1465725421@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -46788,6 +46786,23 @@
             "endDisplay": "Jan 7, 2027",
             "allDay": true,
             "type": "Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260827T134311Z--1073635477@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "v100.64",
+            "start": "2027-01-06T00:00:00.000Z",
+            "end": "2027-01-07T00:00:00.000Z",
+            "startDate": "2027-01-06",
+            "endDate": "2027-01-07",
+            "startDisplay": "Jan 6, 2027",
+            "endDisplay": "Jan 7, 2027",
+            "allDay": true,
+            "type": "Pro Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47189,10 +47204,10 @@
     ]
   },
   "pullDiff": {
-    "previousPulledAt": "2026-11-30T15:18:20.816Z",
-    "previousPulledAtDisplay": "Nov 30, 2026, 10:18 AM",
-    "currentPulledAt": "2026-11-30T15:24:59.771Z",
-    "currentPulledAtDisplay": "Nov 30, 2026, 10:24 AM",
+    "previousPulledAt": "2026-11-30T15:24:59.771Z",
+    "previousPulledAtDisplay": "Nov 30, 2026, 10:24 AM",
+    "currentPulledAt": "2026-11-30T15:28:40.886Z",
+    "currentPulledAtDisplay": "Nov 30, 2026, 10:28 AM",
     "isBaseline": false,
     "added": [],
     "removed": [],
@@ -47200,6 +47215,17 @@
     "statusChanges": []
   },
   "pullHistory": [
+    {
+      "previousPulledAt": "2026-11-30T15:24:59.771Z",
+      "previousPulledAtDisplay": "Nov 30, 2026, 10:24 AM",
+      "currentPulledAt": "2026-11-30T15:28:40.886Z",
+      "currentPulledAtDisplay": "Nov 30, 2026, 10:28 AM",
+      "isBaseline": false,
+      "added": [],
+      "removed": [],
+      "updated": [],
+      "statusChanges": []
+    },
     {
       "previousPulledAt": "2026-11-30T15:18:20.816Z",
       "previousPulledAtDisplay": "Nov 30, 2026, 10:18 AM",
@@ -49031,17 +49057,6 @@
       "previousPulledAtDisplay": "Nov 29, 2026, 8:09 PM",
       "currentPulledAt": "2026-11-30T01:13:04.559Z",
       "currentPulledAtDisplay": "Nov 29, 2026, 8:13 PM",
-      "isBaseline": false,
-      "added": [],
-      "removed": [],
-      "updated": [],
-      "statusChanges": []
-    },
-    {
-      "previousPulledAt": "2026-11-30T01:04:16.376Z",
-      "previousPulledAtDisplay": "Nov 29, 2026, 8:04 PM",
-      "currentPulledAt": "2026-11-30T01:09:07.200Z",
-      "currentPulledAtDisplay": "Nov 29, 2026, 8:09 PM",
       "isBaseline": false,
       "added": [],
       "removed": [],
