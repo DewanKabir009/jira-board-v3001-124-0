@@ -4,8 +4,8 @@
   "dashboardVersion": "v1.11.3",
   "siteUrl": "https://golfnow.atlassian.net",
   "jql": "fixVersion = \"v3001.124.0\" ORDER BY updated DESC",
-  "pulledAt": "2026-11-29T23:58:02.562Z",
-  "pulledAtDisplay": "Nov 29, 2026, 6:58 PM",
+  "pulledAt": "2026-11-30T00:04:07.799Z",
+  "pulledAtDisplay": "Nov 29, 2026, 7:04 PM",
   "total": 24,
   "issues": [
     {
@@ -1809,8 +1809,8 @@
     "queryDescription": "Jira board \"GN Core Platform\" sprint \"2026.8\"",
     "jql": "project = \"CORE\" AND Sprint = \"2026.8\"",
     "jiraFilterUrl": "https://golfnow.atlassian.net/jira/software/c/projects/CORE/boards/75",
-    "pulledAt": "2026-11-29T23:58:02.562Z",
-    "pulledAtDisplay": "Nov 29, 2026, 6:58 PM",
+    "pulledAt": "2026-11-30T00:04:07.799Z",
+    "pulledAtDisplay": "Nov 29, 2026, 7:04 PM",
     "total": 586,
     "mainTotal": 556,
     "subtaskTotal": 30,
@@ -45788,13 +45788,13 @@
   "calendarMenu": {
     "schemaVersion": "hq-calendar/v1",
     "refreshSeconds": 300,
-    "pulledAt": "2026-11-29T23:56:22.414Z",
-    "pulledAtDisplay": "Nov 29, 2026, 6:56 PM",
+    "pulledAt": "2026-11-30T00:01:28.631Z",
+    "pulledAtDisplay": "Nov 29, 2026, 7:01 PM",
     "window": {
-      "start": "2026-10-15T23:56:22.414Z",
-      "end": "2027-05-28T23:56:22.414Z",
-      "startDisplay": "Oct 15, 2026, 7:56 PM",
-      "endDisplay": "May 28, 2027, 7:56 PM"
+      "start": "2026-10-16T00:01:28.630Z",
+      "end": "2027-05-29T00:01:28.630Z",
+      "startDisplay": "Oct 15, 2026, 8:01 PM",
+      "endDisplay": "May 28, 2027, 8:01 PM"
     },
     "defaultSourceId": "gn-releases",
     "duplicateSourceUrls": false,
@@ -45807,7 +45807,7 @@
         "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases",
         "description": "Default GN Releases Confluence Team Calendar.",
         "status": "loaded",
-        "pulledAt": "2026-11-29T23:56:24.199Z",
+        "pulledAt": "2026-11-30T00:01:31.790Z",
         "eventCount": 79,
         "events": [
           {
@@ -46661,23 +46661,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20251222T203257Z-1019084408@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "Christmas - UK Company Holiday",
-            "start": "2026-12-25T00:00:00.000Z",
-            "end": "2026-12-26T00:00:00.000Z",
-            "startDate": "2026-12-25",
-            "endDate": "2026-12-26",
-            "startDisplay": "Dec 25, 2026",
-            "endDisplay": "Dec 26, 2026",
-            "allDay": true,
-            "type": "Holiday (UK)",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20251222T203128Z--1877137642@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -46690,6 +46673,23 @@
             "endDisplay": "Dec 26, 2026",
             "allDay": true,
             "type": "Holiday (US)",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20251222T203257Z-1019084408@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "Christmas - UK Company Holiday",
+            "start": "2026-12-25T00:00:00.000Z",
+            "end": "2026-12-26T00:00:00.000Z",
+            "startDate": "2026-12-25",
+            "endDate": "2026-12-26",
+            "startDisplay": "Dec 25, 2026",
+            "endDisplay": "Dec 26, 2026",
+            "allDay": true,
+            "type": "Holiday (UK)",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47159,10 +47159,10 @@
     ]
   },
   "pullDiff": {
-    "previousPulledAt": "2026-11-29T23:53:54.120Z",
-    "previousPulledAtDisplay": "Nov 29, 2026, 6:53 PM",
-    "currentPulledAt": "2026-11-29T23:58:02.562Z",
-    "currentPulledAtDisplay": "Nov 29, 2026, 6:58 PM",
+    "previousPulledAt": "2026-11-29T23:58:02.562Z",
+    "previousPulledAtDisplay": "Nov 29, 2026, 6:58 PM",
+    "currentPulledAt": "2026-11-30T00:04:07.799Z",
+    "currentPulledAtDisplay": "Nov 29, 2026, 7:04 PM",
     "isBaseline": false,
     "added": [],
     "removed": [],
@@ -47170,6 +47170,17 @@
     "statusChanges": []
   },
   "pullHistory": [
+    {
+      "previousPulledAt": "2026-11-29T23:58:02.562Z",
+      "previousPulledAtDisplay": "Nov 29, 2026, 6:58 PM",
+      "currentPulledAt": "2026-11-30T00:04:07.799Z",
+      "currentPulledAtDisplay": "Nov 29, 2026, 7:04 PM",
+      "isBaseline": false,
+      "added": [],
+      "removed": [],
+      "updated": [],
+      "statusChanges": []
+    },
     {
       "previousPulledAt": "2026-11-29T23:53:54.120Z",
       "previousPulledAtDisplay": "Nov 29, 2026, 6:53 PM",
@@ -49001,17 +49012,6 @@
       "previousPulledAtDisplay": "Nov 29, 2026, 4:57 AM",
       "currentPulledAt": "2026-11-29T10:03:15.243Z",
       "currentPulledAtDisplay": "Nov 29, 2026, 5:03 AM",
-      "isBaseline": false,
-      "added": [],
-      "removed": [],
-      "updated": [],
-      "statusChanges": []
-    },
-    {
-      "previousPulledAt": "2026-11-29T09:53:41.493Z",
-      "previousPulledAtDisplay": "Nov 29, 2026, 4:53 AM",
-      "currentPulledAt": "2026-11-29T09:57:39.670Z",
-      "currentPulledAtDisplay": "Nov 29, 2026, 4:57 AM",
       "isBaseline": false,
       "added": [],
       "removed": [],
