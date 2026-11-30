@@ -4,8 +4,8 @@
   "dashboardVersion": "v1.11.3",
   "siteUrl": "https://golfnow.atlassian.net",
   "jql": "fixVersion = \"v3001.124.0\" ORDER BY updated DESC",
-  "pulledAt": "2026-11-30T15:35:05.721Z",
-  "pulledAtDisplay": "Nov 30, 2026, 10:35 AM",
+  "pulledAt": "2026-11-30T15:39:34.578Z",
+  "pulledAtDisplay": "Nov 30, 2026, 10:39 AM",
   "total": 24,
   "issues": [
     {
@@ -1809,8 +1809,8 @@
     "queryDescription": "Jira board \"GN Core Platform\" sprint \"2026.8\"",
     "jql": "project = \"CORE\" AND Sprint = \"2026.8\"",
     "jiraFilterUrl": "https://golfnow.atlassian.net/jira/software/c/projects/CORE/boards/75",
-    "pulledAt": "2026-11-30T15:35:05.721Z",
-    "pulledAtDisplay": "Nov 30, 2026, 10:35 AM",
+    "pulledAt": "2026-11-30T15:39:34.578Z",
+    "pulledAtDisplay": "Nov 30, 2026, 10:39 AM",
     "total": 586,
     "mainTotal": 556,
     "subtaskTotal": 30,
@@ -8140,12 +8140,12 @@
             "authorAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
             "created": "2026-11-30T10:25:52.877-0500",
             "createdDisplay": "Nov 30, 2026, 10:25 AM",
-            "updated": "2026-11-30T10:29:07.975-0500",
-            "updatedDisplay": "Nov 30, 2026, 10:29 AM",
+            "updated": "2026-11-30T10:35:51.988-0500",
+            "updatedDisplay": "Nov 30, 2026, 10:35 AM",
             "hasMedia": false,
             "mediaCount": 0,
-            "body": "QA testing summary: Course Reservation Edit fee refundability\n\nCovers CORE-14879 (GNC) and CORE-14880 (CRM procedures), PR gn-main#2446. Environment: dev (CRM on VDBMP). Test data found .\n\nRule under test. The modal shows a fee (one line, with its tax) and refunds it on Full Refund or Cancel & Refund only when the fee and its tax are:\n\n- wholly allocated to the golf course (no split with GolfNow, no product vendor, no untraced money);\n\n- flagged refundable;\n\n- paid by Credit, Gift Card, PayPal Direct, Apple Pay or a saved payment method (not Account Balance or promotions);\n\n- not already fully refunded.\n\nPartial Cancel / Refund refunds greens only. Charity is never shown or refunded.\n\nDeploy order: CORE-14880 patches  then Reservation Service  then GNC .\n\nTest reservations (dev)\n\nReservation\n\nCourse\n\nCase\n\nExpected in the modal\n\n428067830\n\n54 Camelback - Padre (DEV)\n\nTRNFEE $2.99 + tax $0.22, all course; NYC fee course but not flagged refundable\n\nConvenience Fee $2.99, Tax $0.22, Total $3.21. NYC fee hidden.\n\n428067831\n\n54\n\nSame as above; keep as the control\n\nSame TRNFEE line\n\n428067998, 428068120\n\n54\n\nSplit fees (course + GolfNow)\n\nGreens-only refund\n\n428068296\n\n54\n\nUntraced TRNFEE\n\n428068290\n\n60 Walters Golf (DEV)\n\nTRNFEE on Account Balance\n\nRefund succeeds, greens only\n\n428068268\n\n121 Kokopelli (DEV)\n\nTRNFEE on Gift Card, untraced\n\n428065839\n\n-\n\nTRNFEE split across Account Balance and Credit debits\n\nKey checks\n\nDB: patches apply; the fee procedure returns one row per charge and source, with no duplicates ($5.98/$5.98 on 428068120, never $11.96), amounts that add up to the charge, credits netted, and untraced money not refundable; rollback and re-apply work.Full Refund on 428067830: confirm text \"This includes $2.99 of refundable fees, plus their tax.\"; TRNFEE and SALESTAXTF credits written, all to the course; NYC fee untouched.One-cent check: record the SALESTAXTF credit next to the stored $0.22 (RS rounds the tax).Hidden cases above: no fee lines, refund succeeds with greens only, no fee credits written.Partial Cancel / Refund: greens only; an amount above the course greens share is rejected.Cancel and Cancel & Refund run without errors; the Reservation/Edit page behaves as before.Data gaps in dev.\n\n- No refundable NYC fee exists. Course 54's active NYC configuration (FeeConfigurationId 4152712) sends 100% to GolfNow, and older course NYC fees are flagged not refundable. To test an NYC line, either point the configuration at a refundable golf course revenue type and book a new Credit reservation, or (test DB only) set DistributionDetail.IsRefundable = 1 for NYC charge 273027528 on 428067831.\n\n- No Tourism, Cancellation Protection or Weather Protection fees were charged in the last 60 days (existing WP/CPF are untraced). No course fee was paid by Apple Pay, PayPal Direct or a saved payment method. These are covered by unit tests: 27 GNC policy tests and 44 Reservation Service tests.\n\nFull test notes:  .",
-            "bodyHtml": "<h3>QA testing summary: Course Reservation Edit fee refundability</h3><p>Covers CORE-14879 (GNC) and CORE-14880 (CRM procedures), PR <a href=\"https://github.com/GolfNowEng/gn-main/pull/2446\" target=\"_blank\" rel=\"noopener\">gn-main#2446</a>. Environment: dev (CRM on VDBMP). Test data found .</p><div class=\"description-note\"><p><strong>Rule under test.</strong> The modal shows a fee (one line, with its tax) and refunds it on Full Refund or Cancel &amp; Refund <strong>only when</strong> the fee and its tax are:</p><ul><li><p>wholly allocated to the golf course (no split with GolfNow, no product vendor, no untraced money);</p></li><li><p>flagged refundable;</p></li><li><p>paid by Credit, Gift Card, PayPal Direct, Apple Pay or a saved payment method (not Account Balance or promotions);</p></li><li><p>not already fully refunded.</p></li></ul><p>Partial Cancel / Refund refunds greens only. Charity is never shown or refunded.</p></div><p><strong>Deploy order:</strong> CORE-14880 patches  then Reservation Service  then GNC .</p><h3>Test reservations (dev)</h3><div class=\"description-table-wrap\"><table><tr><th><p>Reservation</p></th><th><p>Course</p></th><th><p>Case</p></th><th><p>Expected in the modal</p></th></tr><tr><td><p>428067830</p></td><td><p>54 Camelback - Padre (DEV)</p></td><td><p>TRNFEE $2.99 + tax $0.22, all course; NYC fee course but not flagged refundable</p></td><td><p> Convenience Fee $2.99, Tax $0.22, Total $3.21. NYC fee hidden.</p></td></tr><tr><td><p>428067831</p></td><td><p>54</p></td><td><p>Same as above; keep as the control</p></td><td><p> Same TRNFEE line</p></td></tr><tr><td><p>428067998, 428068120</p></td><td><p>54</p></td><td><p>Split fees (course + GolfNow)</p></td><td><p> Greens-only refund</p></td></tr><tr><td><p>428068296</p></td><td><p>54</p></td><td><p>Untraced TRNFEE</p></td><td></td></tr><tr><td><p>428068290</p></td><td><p>60 Walters Golf (DEV)</p></td><td><p>TRNFEE on Account Balance</p></td><td><p> Refund succeeds, greens only</p></td></tr><tr><td><p>428068268</p></td><td><p>121 Kokopelli (DEV)</p></td><td><p>TRNFEE on Gift Card, untraced</p></td><td></td></tr><tr><td><p>428065839</p></td><td><p>-</p></td><td><p>TRNFEE split across Account Balance and Credit debits</p></td><td></td></tr></table></div><h3>Key checks</h3>DB: patches apply; the fee procedure returns one row per charge and source, with no duplicates ($5.98/$5.98 on 428068120, never $11.96), amounts that add up to the charge, credits netted, and untraced money not refundable; rollback and re-apply work.Full Refund on 428067830: confirm text &quot;This includes $2.99 of refundable fees, plus their tax.&quot;; TRNFEE and SALESTAXTF credits written, all to the course; NYC fee untouched.One-cent check: record the SALESTAXTF credit next to the stored $0.22 (RS rounds the tax).Hidden cases above: no fee lines, refund succeeds with greens only, no fee credits written.Partial Cancel / Refund: greens only; an amount above the course greens share is rejected.Cancel and Cancel &amp; Refund run without errors; the Reservation/Edit page behaves as before.<div class=\"description-note\"><p><strong>Data gaps in dev.</strong></p><ul><li><p><strong>No refundable NYC fee exists.</strong> Course 54's active NYC configuration (FeeConfigurationId 4152712) sends 100% to GolfNow, and older course NYC fees are flagged not refundable. To test an NYC line, either point the configuration at a refundable golf course revenue type and book a new Credit reservation, or (test DB only) set <code>DistributionDetail.IsRefundable = 1</code> for NYC charge 273027528 on 428067831.</p></li><li><p>No Tourism, Cancellation Protection or Weather Protection fees were charged in the last 60 days (existing WP/CPF are untraced). No course fee was paid by Apple Pay, PayPal Direct or a saved payment method. These are covered by unit tests: 27 GNC policy tests and 44 Reservation Service tests.</p></li></ul></div><p>Full test notes:  .</p>"
+            "body": "QA testing summary: Course Reservation Edit fee refundability\n\nCovers CORE-14879 (GNC) and CORE-14880 (CRM procedures), PR gn-main#2446. Environment: dev (CRM on VDBMP). Test data re-checked .\n\nRule under test. The modal shows a fee (one line, with its tax) and refunds it on Full Refund or Cancel & Refund only when the fee and its tax are:\n\n- wholly allocated to the golf course (no split with GolfNow, no product vendor, no untraced money);\n\n- flagged refundable;\n\n- paid by Credit, Gift Card, PayPal Direct, Apple Pay or a saved payment method (not Account Balance or promotions);\n\n- not already fully refunded.\n\nPartial Cancel / Refund refunds greens only. Charity is never shown or refunded. Full Refund and Cancel & Refund stay available when only a refundable fee is left. If the fee lookup fails, refunds without fees still go ahead.\n\nDeploy order: CORE-14880 .05  then Reservation Service  then GNC  then CORE-14880 .01 . The current .01 no longer returns Key, which older GNC still reads.\n\nDev state: .05 is applied. .01 on VDBMP is an older version. Re-apply it from the branch once GNC is deployed, before the DB checks.\n\nTest reservations (dev, none refunded as of )\n\nReservation\n\nCourse\n\nCase\n\nExpected in the modal\n\n428067830\n\n54 Camelback - Padre (DEV)\n\nTRNFEE $2.99 + tax $0.22, all course; NYC fee course but not flagged refundable\n\nConvenience Fee $2.99, Tax $0.22, Total $3.21. NYC fee hidden.\n\n428067831\n\n54\n\nSame as above; control, then used for the fee-only and Cancel & Refund checks\n\nSame TRNFEE line\n\n428067998, 428068120\n\n54\n\nSplit fees (course + GolfNow)\n\nGreens-only refund\n\n428068295\n\n54\n\nUntraced TRNFEE on Credit\n\n428066882\n\n54\n\nUntraced TRNFEE on Apple Pay\n\n428065839\n\n54\n\nTRNFEE split across Account Balance and Credit debits\n\nRefund succeeds, greens only\n\n428067910\n\n-\n\nTRNFEE already fully refunded\n\nKey checks\n\nDB: patches apply; the fee procedure returns one row per charge and source, with no duplicates ($5.98/$5.98 on 428068120, never $11.96), amounts that add up to the charge, credits netted, untraced money not refundable, and no Key column; rollback and re-apply work.Full Refund on 428067830: confirm text \"This includes $2.99 of refundable fees, plus their tax.\"; TRNFEE and SALESTAXTF credits written, all to the course; NYC fee untouched.One-cent check: record the SALESTAXTF credit next to the stored $0.22 (RS rounds the tax).Hidden cases above: no fee lines, refund succeeds with greens only, no fee credits written.Partial Cancel / Refund: greens only; an amount above the course greens share is rejected.Only a fee left (428067831 after refunding its greens): Refund and Cancel & Refund are still offered; partial options are hidden.Cancel and Cancel & Refund run without errors; the Reservation/Edit page behaves as before.Data gaps in dev.\n\n- No refundable NYC fee exists. Course 54's active NYC configuration (FeeConfigurationId 4152712) sends 100% to GolfNow, and older course NYC fees are flagged not refundable. To test an NYC line, either point the configuration at a refundable golf course revenue type and book a new Credit reservation, or (test DB only) set DistributionDetail.IsRefundable = 1 for NYC charge 273027528 on 428067831.\n\n- No unrefunded fee on Account Balance or Gift Card alone. The earlier cases (428068290, 428068268, 428068296) were fully refunded on 24 and 25 November. Book a new Account Balance reservation at Walters Golf (DEV), course 60, to test it.\n\n- No Tourism, Cancellation Protection or Weather Protection fees were charged in the last 60 days (existing WP/CPF are untraced). No course-allocated fee was paid by Gift Card, Apple Pay, PayPal Direct or a saved payment method. These are covered by unit tests: 27 GNC policy tests and 47 Reservation Service tests.\n\nFull test notes are kept in CORE-14720-CourseReservationEdit-QA-Testing-Notes.md; ask Alex Wulff for a copy.",
+            "bodyHtml": "<h3>QA testing summary: Course Reservation Edit fee refundability</h3><p>Covers CORE-14879 (GNC) and CORE-14880 (CRM procedures), PR <a href=\"https://github.com/GolfNowEng/gn-main/pull/2446\" target=\"_blank\" rel=\"noopener\">gn-main#2446</a>. Environment: dev (CRM on VDBMP). Test data re-checked .</p><div class=\"description-note\"><p><strong>Rule under test.</strong> The modal shows a fee (one line, with its tax) and refunds it on Full Refund or Cancel &amp; Refund <strong>only when</strong> the fee and its tax are:</p><ul><li><p>wholly allocated to the golf course (no split with GolfNow, no product vendor, no untraced money);</p></li><li><p>flagged refundable;</p></li><li><p>paid by Credit, Gift Card, PayPal Direct, Apple Pay or a saved payment method (not Account Balance or promotions);</p></li><li><p>not already fully refunded.</p></li></ul><p>Partial Cancel / Refund refunds greens only. Charity is never shown or refunded. Full Refund and Cancel &amp; Refund stay available when only a refundable fee is left. If the fee lookup fails, refunds without fees still go ahead.</p></div><p><strong>Deploy order:</strong> CORE-14880 <code>.05</code>  then Reservation Service  then GNC  then CORE-14880 <code>.01</code> . The current <code>.01</code> no longer returns <code>Key</code>, which older GNC still reads.</p><div class=\"description-note\"><p><strong>Dev state:</strong> <code>.05</code> is applied. <code>.01</code> on VDBMP is an older version. Re-apply it from the branch once GNC is deployed, before the DB checks.</p></div><h3>Test reservations (dev, none refunded as of )</h3><div class=\"description-table-wrap\"><table><tr><th><p>Reservation</p></th><th><p>Course</p></th><th><p>Case</p></th><th><p>Expected in the modal</p></th></tr><tr><td><p>428067830</p></td><td><p>54 Camelback - Padre (DEV)</p></td><td><p>TRNFEE $2.99 + tax $0.22, all course; NYC fee course but not flagged refundable</p></td><td><p> Convenience Fee $2.99, Tax $0.22, Total $3.21. NYC fee hidden.</p></td></tr><tr><td><p>428067831</p></td><td><p>54</p></td><td><p>Same as above; control, then used for the fee-only and Cancel &amp; Refund checks</p></td><td><p> Same TRNFEE line</p></td></tr><tr><td><p>428067998, 428068120</p></td><td><p>54</p></td><td><p>Split fees (course + GolfNow)</p></td><td><p> Greens-only refund</p></td></tr><tr><td><p>428068295</p></td><td><p>54</p></td><td><p>Untraced TRNFEE on Credit</p></td><td></td></tr><tr><td><p>428066882</p></td><td><p>54</p></td><td><p>Untraced TRNFEE on Apple Pay</p></td><td></td></tr><tr><td><p>428065839</p></td><td><p>54</p></td><td><p>TRNFEE split across Account Balance and Credit debits</p></td><td><p> Refund succeeds, greens only</p></td></tr><tr><td><p>428067910</p></td><td><p>-</p></td><td><p>TRNFEE already fully refunded</p></td><td></td></tr></table></div><h3>Key checks</h3>DB: patches apply; the fee procedure returns one row per charge and source, with no duplicates ($5.98/$5.98 on 428068120, never $11.96), amounts that add up to the charge, credits netted, untraced money not refundable, and no <code>Key</code> column; rollback and re-apply work.Full Refund on 428067830: confirm text &quot;This includes $2.99 of refundable fees, plus their tax.&quot;; TRNFEE and SALESTAXTF credits written, all to the course; NYC fee untouched.One-cent check: record the SALESTAXTF credit next to the stored $0.22 (RS rounds the tax).Hidden cases above: no fee lines, refund succeeds with greens only, no fee credits written.Partial Cancel / Refund: greens only; an amount above the course greens share is rejected.Only a fee left (428067831 after refunding its greens): Refund and Cancel &amp; Refund are still offered; partial options are hidden.Cancel and Cancel &amp; Refund run without errors; the Reservation/Edit page behaves as before.<div class=\"description-note\"><p><strong>Data gaps in dev.</strong></p><ul><li><p><strong>No refundable NYC fee exists.</strong> Course 54's active NYC configuration (FeeConfigurationId 4152712) sends 100% to GolfNow, and older course NYC fees are flagged not refundable. To test an NYC line, either point the configuration at a refundable golf course revenue type and book a new Credit reservation, or (test DB only) set <code>DistributionDetail.IsRefundable = 1</code> for NYC charge 273027528 on 428067831.</p></li><li><p><strong>No unrefunded fee on Account Balance or Gift Card alone.</strong> The earlier cases (428068290, 428068268, 428068296) were fully refunded on 24 and 25 November. Book a new Account Balance reservation at Walters Golf (DEV), course 60, to test it.</p></li><li><p>No Tourism, Cancellation Protection or Weather Protection fees were charged in the last 60 days (existing WP/CPF are untraced). No course-allocated fee was paid by Gift Card, Apple Pay, PayPal Direct or a saved payment method. These are covered by unit tests: 27 GNC policy tests and 47 Reservation Service tests.</p></li></ul></div><p>Full test notes are kept in <code>CORE-14720-CourseReservationEdit-QA-Testing-Notes.md</code>; ask Alex Wulff for a copy.</p>"
           }
         ],
         "lastCommentUrl": "https://golfnow.atlassian.net/browse/CORE-14720?focusedCommentId=1251490",
@@ -8162,8 +8162,8 @@
         "assignedDeveloper": "Alex Wulff",
         "assignedDeveloperAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
         "assignedDeveloperAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
-        "updated": "2026-11-30T10:29:08.251-0500",
-        "updatedDisplay": "Nov 30, 2026, 10:29 AM",
+        "updated": "2026-11-30T10:35:52.020-0500",
+        "updatedDisplay": "Nov 30, 2026, 10:35 AM",
         "created": "2026-08-24T18:13:55.447-0400",
         "createdDisplay": "Aug 24, 2026, 6:13 PM",
         "components": [
@@ -45833,13 +45833,13 @@
   "calendarMenu": {
     "schemaVersion": "hq-calendar/v1",
     "refreshSeconds": 300,
-    "pulledAt": "2026-11-30T15:32:03.288Z",
-    "pulledAtDisplay": "Nov 30, 2026, 10:32 AM",
+    "pulledAt": "2026-11-30T15:36:30.500Z",
+    "pulledAtDisplay": "Nov 30, 2026, 10:36 AM",
     "window": {
-      "start": "2026-10-16T15:32:03.288Z",
-      "end": "2027-05-29T15:32:03.288Z",
-      "startDisplay": "Oct 16, 2026, 11:32 AM",
-      "endDisplay": "May 29, 2027, 11:32 AM"
+      "start": "2026-10-16T15:36:30.499Z",
+      "end": "2027-05-29T15:36:30.499Z",
+      "startDisplay": "Oct 16, 2026, 11:36 AM",
+      "endDisplay": "May 29, 2027, 11:36 AM"
     },
     "defaultSourceId": "gn-releases",
     "duplicateSourceUrls": false,
@@ -45852,7 +45852,7 @@
         "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases",
         "description": "Default GN Releases Confluence Team Calendar.",
         "status": "loaded",
-        "pulledAt": "2026-11-30T15:32:06.183Z",
+        "pulledAt": "2026-11-30T15:36:33.331Z",
         "eventCount": 79,
         "events": [
           {
@@ -46230,40 +46230,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20260115T221727Z-1802707895@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "GN: v3001.131.0",
-            "start": "2026-11-17T00:00:00.000Z",
-            "end": "2026-11-18T00:00:00.000Z",
-            "startDate": "2026-11-17",
-            "endDate": "2026-11-18",
-            "startDisplay": "Nov 17, 2026",
-            "endDisplay": "Nov 18, 2026",
-            "allDay": true,
-            "type": "Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
-            "id": "20260217T182437Z--918076334@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "FinTech Release v7681.023.0",
-            "start": "2026-11-17T00:00:00.000Z",
-            "end": "2026-11-18T00:00:00.000Z",
-            "startDate": "2026-11-17",
-            "endDate": "2026-11-18",
-            "startDisplay": "Nov 17, 2026",
-            "endDisplay": "Nov 18, 2026",
-            "allDay": true,
-            "type": "Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20261026T193601Z-1177941235@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -46293,6 +46259,40 @@
             "endDisplay": "Nov 18, 2026",
             "allDay": true,
             "type": "Pro Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260115T221727Z-1802707895@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "GN: v3001.131.0",
+            "start": "2026-11-17T00:00:00.000Z",
+            "end": "2026-11-18T00:00:00.000Z",
+            "startDate": "2026-11-17",
+            "endDate": "2026-11-18",
+            "startDisplay": "Nov 17, 2026",
+            "endDisplay": "Nov 18, 2026",
+            "allDay": true,
+            "type": "Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260217T182437Z--918076334@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "FinTech Release v7681.023.0",
+            "start": "2026-11-17T00:00:00.000Z",
+            "end": "2026-11-18T00:00:00.000Z",
+            "startDate": "2026-11-17",
+            "endDate": "2026-11-18",
+            "startDisplay": "Nov 17, 2026",
+            "endDisplay": "Nov 18, 2026",
+            "allDay": true,
+            "type": "Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -46774,23 +46774,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20260824T123047Z--1465725421@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "GN: v3001.133.0",
-            "start": "2027-01-06T00:00:00.000Z",
-            "end": "2027-01-07T00:00:00.000Z",
-            "startDate": "2027-01-06",
-            "endDate": "2027-01-07",
-            "startDisplay": "Jan 6, 2027",
-            "endDisplay": "Jan 7, 2027",
-            "allDay": true,
-            "type": "Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20260827T134311Z--1073635477@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -46803,6 +46786,23 @@
             "endDisplay": "Jan 7, 2027",
             "allDay": true,
             "type": "Pro Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260824T123047Z--1465725421@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "GN: v3001.133.0",
+            "start": "2027-01-06T00:00:00.000Z",
+            "end": "2027-01-07T00:00:00.000Z",
+            "startDate": "2027-01-06",
+            "endDate": "2027-01-07",
+            "startDisplay": "Jan 6, 2027",
+            "endDisplay": "Jan 7, 2027",
+            "allDay": true,
+            "type": "Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47204,10 +47204,10 @@
     ]
   },
   "pullDiff": {
-    "previousPulledAt": "2026-11-30T15:28:40.886Z",
-    "previousPulledAtDisplay": "Nov 30, 2026, 10:28 AM",
-    "currentPulledAt": "2026-11-30T15:35:05.721Z",
-    "currentPulledAtDisplay": "Nov 30, 2026, 10:35 AM",
+    "previousPulledAt": "2026-11-30T15:35:05.721Z",
+    "previousPulledAtDisplay": "Nov 30, 2026, 10:35 AM",
+    "currentPulledAt": "2026-11-30T15:39:34.578Z",
+    "currentPulledAtDisplay": "Nov 30, 2026, 10:39 AM",
     "isBaseline": false,
     "added": [],
     "removed": [],
@@ -47215,6 +47215,17 @@
     "statusChanges": []
   },
   "pullHistory": [
+    {
+      "previousPulledAt": "2026-11-30T15:35:05.721Z",
+      "previousPulledAtDisplay": "Nov 30, 2026, 10:35 AM",
+      "currentPulledAt": "2026-11-30T15:39:34.578Z",
+      "currentPulledAtDisplay": "Nov 30, 2026, 10:39 AM",
+      "isBaseline": false,
+      "added": [],
+      "removed": [],
+      "updated": [],
+      "statusChanges": []
+    },
     {
       "previousPulledAt": "2026-11-30T15:28:40.886Z",
       "previousPulledAtDisplay": "Nov 30, 2026, 10:28 AM",
@@ -49046,17 +49057,6 @@
       "previousPulledAtDisplay": "Nov 29, 2026, 8:18 PM",
       "currentPulledAt": "2026-11-30T01:23:00.430Z",
       "currentPulledAtDisplay": "Nov 29, 2026, 8:23 PM",
-      "isBaseline": false,
-      "added": [],
-      "removed": [],
-      "updated": [],
-      "statusChanges": []
-    },
-    {
-      "previousPulledAt": "2026-11-30T01:13:04.559Z",
-      "previousPulledAtDisplay": "Nov 29, 2026, 8:13 PM",
-      "currentPulledAt": "2026-11-30T01:18:04.627Z",
-      "currentPulledAtDisplay": "Nov 29, 2026, 8:18 PM",
       "isBaseline": false,
       "added": [],
       "removed": [],
