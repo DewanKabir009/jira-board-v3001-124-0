@@ -4,8 +4,8 @@
   "dashboardVersion": "v1.11.3",
   "siteUrl": "https://golfnow.atlassian.net",
   "jql": "fixVersion = \"v3001.124.0\" ORDER BY updated DESC",
-  "pulledAt": "2026-12-01T15:34:20.189Z",
-  "pulledAtDisplay": "Dec 1, 2026, 10:34 AM",
+  "pulledAt": "2026-12-01T15:39:26.664Z",
+  "pulledAtDisplay": "Dec 1, 2026, 10:39 AM",
   "total": 24,
   "issues": [
     {
@@ -1809,8 +1809,8 @@
     "queryDescription": "Jira board \"GN Core Platform\" sprint \"2026.8\"",
     "jql": "project = \"CORE\" AND Sprint = \"2026.8\"",
     "jiraFilterUrl": "https://golfnow.atlassian.net/jira/software/c/projects/CORE/boards/75",
-    "pulledAt": "2026-12-01T15:34:20.189Z",
-    "pulledAtDisplay": "Dec 1, 2026, 10:34 AM",
+    "pulledAt": "2026-12-01T15:39:26.664Z",
+    "pulledAtDisplay": "Dec 1, 2026, 10:39 AM",
     "total": 590,
     "mainTotal": 560,
     "subtaskTotal": 30,
@@ -8107,6 +8107,152 @@
         }
       },
       {
+        "key": "CORE-14878",
+        "url": "https://golfnow.atlassian.net/browse/CORE-14878",
+        "summary": "Cancel Assist Cases Not Being Created as Expected",
+        "description": "Partner Cares has reported multiple instances of Cancel Assist cases not being created in Salesforce as expected at Tierra Verde (FID 1315). The ask is to determine why this is happening and resolve it if possible.\n\nMissing Cancel Assist Reservations:\n\nhttps://golfnowcentral.com/Reservation/Edit/429318491\n\nhttps://golfnowcentral.com/Reservation/Edit/430222478\n\nhttps://golfnowcentral.com/Reservation/Edit/428159745\n\nhttps://golfnowcentral.com/Reservation/Edit/430858726 (most recent - 10/3)\n\nhttps://golfnowcentral.com/Reservation/Edit/430566394\n\nThe cancellations are all full cancellations (no partials) and are being cancelled both inside and outside of 24 hours prior to the play date. The reservations span across various OwnerIDs, rate sets, and course/trade. No errors have been found in the database yet.",
+        "descriptionHtml": "<p>Partner Cares has reported multiple instances of Cancel Assist cases not being created in Salesforce as expected at Tierra Verde (FID 1315). The ask is to determine why this is happening and resolve it if possible.</p><p><strong>Missing Cancel Assist Reservations:</strong></p><p><a href=\"https://golfnowcentral.com/Reservation/Edit/429318491\" target=\"_blank\" rel=\"noopener\">https://golfnowcentral.com/Reservation/Edit/429318491</a></p><p><a href=\"https://golfnowcentral.com/Reservation/Edit/430222478\" target=\"_blank\" rel=\"noopener\">https://golfnowcentral.com/Reservation/Edit/430222478</a></p><p><a href=\"https://golfnowcentral.com/Reservation/Edit/428159745\" target=\"_blank\" rel=\"noopener\">https://golfnowcentral.com/Reservation/Edit/428159745</a> </p><p><a href=\"https://golfnowcentral.com/Reservation/Edit/430858726\" target=\"_blank\" rel=\"noopener\">https://golfnowcentral.com/Reservation/Edit/430858726</a> (most recent - 10/3)</p><p><a href=\"https://golfnowcentral.com/Reservation/Edit/430566394\" target=\"_blank\" rel=\"noopener\">https://golfnowcentral.com/Reservation/Edit/430566394</a>  </p><p>The cancellations are all full cancellations (no partials) and are being cancelled both inside and outside of 24 hours prior to the play date. The reservations span across various OwnerIDs, rate sets, and course/trade. No errors have been found in the database yet.</p>",
+        "descriptionImageCount": 0,
+        "descriptionVideoCount": 0,
+        "descriptionMediaCount": 0,
+        "commentCount": 0,
+        "comments": [],
+        "lastCommentUrl": "",
+        "lastCommentDisplay": "",
+        "lastCommentAuthor": "",
+        "testChecklist": null,
+        "type": "Research",
+        "isSubtask": false,
+        "status": "Planning",
+        "priority": "P2",
+        "assignee": "Alex Wulff",
+        "assigneeAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
+        "assigneeAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
+        "assignedDeveloper": "Unassigned",
+        "assignedDeveloperAccountId": "",
+        "assignedDeveloperAvatarUrl": "",
+        "updated": "2026-12-01T10:34:58.892-0500",
+        "updatedDisplay": "Dec 1, 2026, 10:34 AM",
+        "created": "2026-10-20T17:24:27.881-0400",
+        "createdDisplay": "Oct 20, 2026, 5:24 PM",
+        "components": [],
+        "fixVersions": [],
+        "sprints": [
+          {
+            "name": "2026.8"
+          }
+        ],
+        "sprintNames": [
+          "2026.8"
+        ],
+        "resolution": "",
+        "parent": {
+          "key": "CORE-14268",
+          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
+          "summary": "OpEx",
+          "description": "",
+          "type": "Epic",
+          "status": "Backlog",
+          "priority": "None"
+        }
+      },
+      {
+        "key": "CORE-14997",
+        "url": "https://golfnow.atlassian.net/browse/CORE-14997",
+        "summary": "Update Pro Agenda endpoint used for Cancellations",
+        "description": "https://golfnow.atlassian.net/wiki/spaces/GC/pages/11767087159/Cancel+Booking+Method+Rules+and+Responses",
+        "descriptionHtml": "<p><a href=\"https://golfnow.atlassian.net/wiki/spaces/GC/pages/11767087159/Cancel+Booking+Method+Rules+and+Responses\" target=\"_blank\" rel=\"noopener\">https://golfnow.atlassian.net/wiki/spaces/GC/pages/11767087159/Cancel+Booking+Method+Rules+and+Responses</a></p>",
+        "descriptionImageCount": 0,
+        "descriptionVideoCount": 0,
+        "descriptionMediaCount": 0,
+        "commentCount": 3,
+        "comments": [
+          {
+            "id": "1249903",
+            "url": "https://golfnow.atlassian.net/browse/CORE-14997?focusedCommentId=1249903",
+            "author": "Alex Wulff",
+            "authorAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
+            "authorAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
+            "created": "2026-11-24T12:54:35.762-0500",
+            "createdDisplay": "Nov 24, 2026, 12:54 PM",
+            "updated": "2026-11-24T12:55:48.724-0500",
+            "updatedDisplay": "Nov 24, 2026, 12:55 PM",
+            "hasMedia": false,
+            "mediaCount": 0,
+            "body": "QA Test Plan – CORE-14997: PROA cancel booking endpoint\n\nFull plan: plans/CORE-14997-test-plan.md\nG1 reference: Cancel Booking: Method, Rules, and Responses\nEnvironment: G1 staging (thirdparty.tn000.stg.golfnowone.dev), PROA test facility\n\nWhat changed\n\n- Cancelling a Hot Deal or Due At Course reservation now calls POST v2/locations/{account}/bookings/{id}/cancel (no body) instead of DELETE ...?deleteEvent=true.\n\n- G1 sets the booking to cancelled: no refund and the event is not deleted, but the slot becomes available again.\n\n- G1 errors (409 / 403 / 404 / 400) now give a clear message. Every error fails the cancel, 404 included.\n\n- Not changed: prepaid cancellation (Refund Order) and the rollback after a failed reservation (still DELETE).\n\nOpen questions (answered during QA)\n\n#\n\nQuestion\n\nCase\n\nRisk if wrong\n\nQ2\n\nDoes G1 accept a POST with no body and no Content-Type?\n\nC1\n\n411 / 415; fallback is to send Content-Length: 0 or {}\n\nQ3\n\nDoes GolfNow's partner token get past HotDealPartnerOnly?\n\nC3\n\nHot Deal cancel fails with 403\n\nQ5\n\nDoes G1 call /internal/coursecancellation on our own cancel?\n\nC13\n\nDouble cancel in GolfNow\n\nSetup\n\n- Deploy the rebuilt GolfNow.Framework.TeeSheets.dll into the Reservation service bin. A stale DLL keeps the old behaviour.\n\n- Record the facility, its account name and its PROA_SPACE_ID.\n\n- Check results with GET /v2/locations/{account}/bookings/{id} (status) and in GNPro (order notes, emails).\n\n- Use a test customer email you can read.\n\n1. Customer cancellation (changed path)\n\nID\n\nScenario\n\nExpected\n\nResult\n\nC1\n\nDue At Course, unpaid\n\nPOST /cancel, 204; G1 cancelled; cancellation email; GolfNow shows cancelled\n\nC2\n\nDue At Course, split payment\n\nAs C1; record what happens to the online part\n\nC3\n\nHot Deal\n\n204, G1 cancelled (403 → Q3)\n\nC4\n\nSlot is available again\n\nThe time shows in GolfNow and G1 Search\n\nC5\n\nSecond cancel of the same booking\n\n204; no second email or note\n\nC6\n\nPast booking\n\nG1 returns 204; record whether GolfNow blocks it first\n\nC7\n\nPaid at course, then cancelled\n\n204; payment kept; note \"payment retained\"; no refund (CORE-14942)\n\nC8\n\nPending at course (order open)\n\n409 CannotCancelPendingBooking → \"course is taking payment\"; reservation stays active; no full body in log\n\nC9\n\nUnpaid (order voided/refunded)\n\n409 CannotCancelUnpaidBooking → mapped message\n\nC10\n\nBooking not found\n\n404 → mapped message; not marked cancelled\n\nC10a\n\nBooking made outside GolfNow\n\n403 BookingSourceMismatch → mapped message\n\nC10b\n\nUnmapped error / 500\n\nGeneric message with truncated body; cancel fails\n\nC11\n\nBad confirmation number\n\nFails before any G1 call\n\nC12\n\nExpired token\n\nOne 401, re-authenticates, retries, 204\n\nC13\n\nNo GolfNow callback\n\nNo /internal/coursecancellation in the logs (Q5)\n\n2. Prepaid cancellation (must not change)\n\nID\n\nScenario\n\nExpected\n\nResult\n\nR1\n\nFully prepaid (4-part confirmation)\n\nStill Refund Order with cancelEventBooking: true; no /cancel call\n\n3. Rollback after a failed reservation (must not change)\n\nID\n\nScenario\n\nExpected\n\nResult\n\nF1\n\nOrder fails after the booking is created\n\nDELETE ...?deleteEvent=true (not /cancel); booking and event gone; no customer email\n\nF2\n\nOrder created, later check fails\n\nRefund, then delete; if both fail, the exception lists account, bookingId and orderId\n\nF3\n\nBooking response has no bookingId\n\nNo cleanup call\n\nF4\n\n401 during cleanup\n\nToken refreshed once and the call retried\n\n4. Regression\n\nID\n\nCheck\n\nResult\n\nG1\n\nPROA search and availability unchanged\n\nG2\n\nBooking (Hot Deal, Due At Course split/full, prepaid) and confirmation formats unchanged\n\nG3\n\nOther tee sheets' cancellation unaffected\n\nAutomated\n\n✅ PROATeeSheetTests: 353 passed, 0 failed\n\nIn the pull request, I have added the raw plan.  It is provided here for reference / use ( )",
+            "bodyHtml": "<h3>QA Test Plan – CORE-14997: PROA cancel booking endpoint</h3><p><strong>Full plan:</strong> <code>plans/CORE-14997-test-plan.md</code>\n<strong>G1 reference:</strong> <a href=\"https://golfnow.atlassian.net/wiki/spaces/GC/pages/11767087159/Cancel+Booking+Method+Rules+and+Responses\" target=\"_blank\" rel=\"noopener\">Cancel Booking: Method, Rules, and Responses</a>\n<strong>Environment:</strong> G1 staging (<code>thirdparty.tn000.stg.golfnowone.dev</code>), PROA test facility</p><h3>What changed</h3><ul><li><p>Cancelling a <strong>Hot Deal</strong> or <strong>Due At Course</strong> reservation now calls <code>POST v2/locations/{account}/bookings/{id}/cancel</code> (no body) instead of <code>DELETE ...?deleteEvent=true</code>.</p></li><li><p>G1 sets the booking to <strong>cancelled</strong>: <strong>no refund</strong> and the <strong>event is not deleted</strong>, but the slot becomes available again.</p></li><li><p>G1 errors (409 / 403 / 404 / 400) now give a clear message. <strong>Every error fails the cancel, 404 included.</strong></p></li><li><p><strong>Not changed:</strong> prepaid cancellation (Refund Order) and the rollback after a failed reservation (still DELETE).</p></li></ul><h3>Open questions (answered during QA)</h3><div class=\"description-table-wrap\"><table><tr><th><p>#</p></th><th><p>Question</p></th><th><p>Case</p></th><th><p>Risk if wrong</p></th></tr><tr><td><p>Q2</p></td><td><p>Does G1 accept a POST with no body and no <code>Content-Type</code>?</p></td><td><p>C1</p></td><td><p>411 / 415; fallback is to send <code>Content-Length: 0</code> or <code>{}</code></p></td></tr><tr><td><p>Q3</p></td><td><p>Does GolfNow's partner token get past <code>HotDealPartnerOnly</code>?</p></td><td><p>C3</p></td><td><p>Hot Deal cancel fails with 403</p></td></tr><tr><td><p>Q5</p></td><td><p>Does G1 call <code>/internal/coursecancellation</code> on our own cancel?</p></td><td><p>C13</p></td><td><p>Double cancel in GolfNow</p></td></tr></table></div><h3>Setup</h3><ul><li><p>Deploy the rebuilt <code>GolfNow.Framework.TeeSheets.dll</code> <strong>into the Reservation service bin</strong>. A stale DLL keeps the old behaviour.</p></li><li><p>Record the facility, its account name and its <code>PROA_SPACE_ID</code>.</p></li><li><p>Check results with <code>GET /v2/locations/{account}/bookings/{id}</code> (<code>status</code>) and in GNPro (order notes, emails).</p></li><li><p>Use a test customer email you can read.</p></li></ul><h3>1. Customer cancellation (changed path)</h3><div class=\"description-table-wrap\"><table><tr><th><p>ID</p></th><th><p>Scenario</p></th><th><p>Expected</p></th><th><p>Result</p></th></tr><tr><td><p>C1</p></td><td><p>Due At Course, unpaid</p></td><td><p>POST <code>/cancel</code>, 204; G1 <code>cancelled</code>; cancellation email; GolfNow shows cancelled</p></td><td></td></tr><tr><td><p>C2</p></td><td><p>Due At Course, split payment</p></td><td><p>As C1; record what happens to the online part</p></td><td></td></tr><tr><td><p>C3</p></td><td><p>Hot Deal</p></td><td><p>204, G1 <code>cancelled</code> (403 → Q3)</p></td><td></td></tr><tr><td><p>C4</p></td><td><p>Slot is available again</p></td><td><p>The time shows in GolfNow and G1 Search</p></td><td></td></tr><tr><td><p>C5</p></td><td><p>Second cancel of the same booking</p></td><td><p>204; no second email or note</p></td><td></td></tr><tr><td><p>C6</p></td><td><p>Past booking</p></td><td><p>G1 returns 204; record whether GolfNow blocks it first</p></td><td></td></tr><tr><td><p>C7</p></td><td><p>Paid at course, then cancelled</p></td><td><p>204; payment kept; note &quot;payment retained&quot;; no refund (CORE-14942)</p></td><td></td></tr><tr><td><p>C8</p></td><td><p>Pending at course (order open)</p></td><td><p>409 <code>CannotCancelPendingBooking</code> → &quot;course is taking payment&quot;; reservation stays active; no full body in log</p></td><td></td></tr><tr><td><p>C9</p></td><td><p>Unpaid (order voided/refunded)</p></td><td><p>409 <code>CannotCancelUnpaidBooking</code> → mapped message</p></td><td></td></tr><tr><td><p>C10</p></td><td><p>Booking not found</p></td><td><p>404 → mapped message; <strong>not</strong> marked cancelled</p></td><td></td></tr><tr><td><p>C10a</p></td><td><p>Booking made outside GolfNow</p></td><td><p>403 <code>BookingSourceMismatch</code> → mapped message</p></td><td></td></tr><tr><td><p>C10b</p></td><td><p>Unmapped error / 500</p></td><td><p>Generic message with truncated body; cancel fails</p></td><td></td></tr><tr><td><p>C11</p></td><td><p>Bad confirmation number</p></td><td><p>Fails before any G1 call</p></td><td></td></tr><tr><td><p>C12</p></td><td><p>Expired token</p></td><td><p>One 401, re-authenticates, retries, 204</p></td><td></td></tr><tr><td><p>C13</p></td><td><p>No GolfNow callback</p></td><td><p>No <code>/internal/coursecancellation</code> in the logs (Q5)</p></td><td></td></tr></table></div><h3>2. Prepaid cancellation (must not change)</h3><div class=\"description-table-wrap\"><table><tr><th><p>ID</p></th><th><p>Scenario</p></th><th><p>Expected</p></th><th><p>Result</p></th></tr><tr><td><p>R1</p></td><td><p>Fully prepaid (4-part confirmation)</p></td><td><p>Still Refund Order with <code>cancelEventBooking: true</code>; <strong>no</strong> <code>/cancel</code> call</p></td><td></td></tr></table></div><h3>3. Rollback after a failed reservation (must not change)</h3><div class=\"description-table-wrap\"><table><tr><th><p>ID</p></th><th><p>Scenario</p></th><th><p>Expected</p></th><th><p>Result</p></th></tr><tr><td><p>F1</p></td><td><p>Order fails after the booking is created</p></td><td><p><code>DELETE ...?deleteEvent=true</code> (<strong>not</strong> <code>/cancel</code>); booking and event gone; no customer email</p></td><td></td></tr><tr><td><p>F2</p></td><td><p>Order created, later check fails</p></td><td><p>Refund, then delete; if both fail, the exception lists account, bookingId and orderId</p></td><td></td></tr><tr><td><p>F3</p></td><td><p>Booking response has no <code>bookingId</code></p></td><td><p>No cleanup call</p></td><td></td></tr><tr><td><p>F4</p></td><td><p>401 during cleanup</p></td><td><p>Token refreshed once and the call retried</p></td><td></td></tr></table></div><h3>4. Regression</h3><div class=\"description-table-wrap\"><table><tr><th><p>ID</p></th><th><p>Check</p></th><th><p>Result</p></th></tr><tr><td><p>G1</p></td><td><p>PROA search and availability unchanged</p></td><td></td></tr><tr><td><p>G2</p></td><td><p>Booking (Hot Deal, Due At Course split/full, prepaid) and confirmation formats unchanged</p></td><td></td></tr><tr><td><p>G3</p></td><td><p>Other tee sheets' cancellation unaffected</p></td><td></td></tr></table></div><h3>Automated</h3><p>✅ <code>PROATeeSheetTests</code>: 353 passed, 0 failed</p><p>In the pull request, I have added the raw plan.  It is provided here for reference / use ( )</p>"
+          },
+          {
+            "id": "1251631",
+            "url": "https://golfnow.atlassian.net/browse/CORE-14997?focusedCommentId=1251631",
+            "author": "Alex Wulff",
+            "authorAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
+            "authorAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
+            "created": "2026-11-30T12:47:21.589-0500",
+            "createdDisplay": "Nov 30, 2026, 12:47 PM",
+            "updated": "2026-11-30T12:47:21.589-0500",
+            "updatedDisplay": "",
+            "hasMedia": false,
+            "mediaCount": 0,
+            "body": "I'm seeing some issues with this work that could be better handled with the work in progress for CORE-14942/14998. I am abandoning the PR here in favor of adding these changes to that work.",
+            "bodyHtml": "<p>I'm seeing some issues with this work that could be better handled with the work in progress for <a href=\"https://golfnow.atlassian.net/browse/CORE-14942\" target=\"_blank\" rel=\"noopener\">CORE-14942/14998</a>. I am abandoning the PR <a href=\"https://github.com/GolfNowEng/gn-main/pull/2448\" target=\"_blank\" rel=\"noopener\">here</a> in favor of adding these changes to that work.</p>"
+          },
+          {
+            "id": "1252059",
+            "url": "https://golfnow.atlassian.net/browse/CORE-14997?focusedCommentId=1252059",
+            "author": "Alex Wulff",
+            "authorAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
+            "authorAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
+            "created": "2026-12-01T10:33:58.988-0500",
+            "createdDisplay": "Dec 1, 2026, 10:33 AM",
+            "updated": "2026-12-01T10:33:58.988-0500",
+            "updatedDisplay": "",
+            "hasMedia": false,
+            "mediaCount": 0,
+            "body": "Consolidated into https://golfnow.atlassian.net/browse/CORE-14942.  The work is already changed on that branch (sha 2a273add).",
+            "bodyHtml": "<p>Consolidated into <a href=\"https://golfnow.atlassian.net/browse/CORE-14942\" target=\"_blank\" rel=\"noopener\">https://golfnow.atlassian.net/browse/CORE-14942</a>.  The work is already changed on that branch (sha 2a273add).</p>"
+          }
+        ],
+        "lastCommentUrl": "https://golfnow.atlassian.net/browse/CORE-14997?focusedCommentId=1252059",
+        "lastCommentDisplay": "Dec 1, 2026, 10:33 AM",
+        "lastCommentAuthor": "Alex Wulff",
+        "testChecklist": null,
+        "type": "Story",
+        "isSubtask": false,
+        "status": "Closed",
+        "priority": "P1",
+        "assignee": "Unassigned",
+        "assigneeAccountId": "",
+        "assigneeAvatarUrl": "",
+        "assignedDeveloper": "Alex Wulff",
+        "assignedDeveloperAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
+        "assignedDeveloperAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
+        "updated": "2026-12-01T10:34:00.812-0500",
+        "updatedDisplay": "Dec 1, 2026, 10:34 AM",
+        "created": "2026-11-19T08:54:19.779-0500",
+        "createdDisplay": "Nov 19, 2026, 8:54 AM",
+        "components": [],
+        "fixVersions": [],
+        "sprints": [
+          {
+            "name": "2026.8"
+          }
+        ],
+        "sprintNames": [
+          "2026.8"
+        ],
+        "resolution": "Consolidated",
+        "parent": {
+          "key": "CORE-14268",
+          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
+          "summary": "OpEx",
+          "description": "",
+          "type": "Epic",
+          "status": "Backlog",
+          "priority": "None"
+        }
+      },
+      {
         "key": "CORE-14821",
         "url": "https://golfnow.atlassian.net/browse/CORE-14821",
         "summary": "GNC | Fee Configuration: ID search, facility-wide scope, and save failure after revenue allocation changes",
@@ -8640,137 +8786,6 @@
         "fixVersions": [
           "v3001.132.0"
         ],
-        "sprints": [
-          {
-            "name": "2026.8"
-          }
-        ],
-        "sprintNames": [
-          "2026.8"
-        ],
-        "resolution": "",
-        "parent": {
-          "key": "CORE-14268",
-          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
-          "summary": "OpEx",
-          "description": "",
-          "type": "Epic",
-          "status": "Backlog",
-          "priority": "None"
-        }
-      },
-      {
-        "key": "CORE-14997",
-        "url": "https://golfnow.atlassian.net/browse/CORE-14997",
-        "summary": "Update Pro Agenda endpoint used for Cancellations",
-        "description": "https://golfnow.atlassian.net/wiki/spaces/GC/pages/11767087159/Cancel+Booking+Method+Rules+and+Responses",
-        "descriptionHtml": "<p><a href=\"https://golfnow.atlassian.net/wiki/spaces/GC/pages/11767087159/Cancel+Booking+Method+Rules+and+Responses\" target=\"_blank\" rel=\"noopener\">https://golfnow.atlassian.net/wiki/spaces/GC/pages/11767087159/Cancel+Booking+Method+Rules+and+Responses</a></p>",
-        "descriptionImageCount": 0,
-        "descriptionVideoCount": 0,
-        "descriptionMediaCount": 0,
-        "commentCount": 2,
-        "comments": [
-          {
-            "id": "1249903",
-            "url": "https://golfnow.atlassian.net/browse/CORE-14997?focusedCommentId=1249903",
-            "author": "Alex Wulff",
-            "authorAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
-            "authorAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
-            "created": "2026-11-24T12:54:35.762-0500",
-            "createdDisplay": "Nov 24, 2026, 12:54 PM",
-            "updated": "2026-11-24T12:55:48.724-0500",
-            "updatedDisplay": "Nov 24, 2026, 12:55 PM",
-            "hasMedia": false,
-            "mediaCount": 0,
-            "body": "QA Test Plan – CORE-14997: PROA cancel booking endpoint\n\nFull plan: plans/CORE-14997-test-plan.md\nG1 reference: Cancel Booking: Method, Rules, and Responses\nEnvironment: G1 staging (thirdparty.tn000.stg.golfnowone.dev), PROA test facility\n\nWhat changed\n\n- Cancelling a Hot Deal or Due At Course reservation now calls POST v2/locations/{account}/bookings/{id}/cancel (no body) instead of DELETE ...?deleteEvent=true.\n\n- G1 sets the booking to cancelled: no refund and the event is not deleted, but the slot becomes available again.\n\n- G1 errors (409 / 403 / 404 / 400) now give a clear message. Every error fails the cancel, 404 included.\n\n- Not changed: prepaid cancellation (Refund Order) and the rollback after a failed reservation (still DELETE).\n\nOpen questions (answered during QA)\n\n#\n\nQuestion\n\nCase\n\nRisk if wrong\n\nQ2\n\nDoes G1 accept a POST with no body and no Content-Type?\n\nC1\n\n411 / 415; fallback is to send Content-Length: 0 or {}\n\nQ3\n\nDoes GolfNow's partner token get past HotDealPartnerOnly?\n\nC3\n\nHot Deal cancel fails with 403\n\nQ5\n\nDoes G1 call /internal/coursecancellation on our own cancel?\n\nC13\n\nDouble cancel in GolfNow\n\nSetup\n\n- Deploy the rebuilt GolfNow.Framework.TeeSheets.dll into the Reservation service bin. A stale DLL keeps the old behaviour.\n\n- Record the facility, its account name and its PROA_SPACE_ID.\n\n- Check results with GET /v2/locations/{account}/bookings/{id} (status) and in GNPro (order notes, emails).\n\n- Use a test customer email you can read.\n\n1. Customer cancellation (changed path)\n\nID\n\nScenario\n\nExpected\n\nResult\n\nC1\n\nDue At Course, unpaid\n\nPOST /cancel, 204; G1 cancelled; cancellation email; GolfNow shows cancelled\n\nC2\n\nDue At Course, split payment\n\nAs C1; record what happens to the online part\n\nC3\n\nHot Deal\n\n204, G1 cancelled (403 → Q3)\n\nC4\n\nSlot is available again\n\nThe time shows in GolfNow and G1 Search\n\nC5\n\nSecond cancel of the same booking\n\n204; no second email or note\n\nC6\n\nPast booking\n\nG1 returns 204; record whether GolfNow blocks it first\n\nC7\n\nPaid at course, then cancelled\n\n204; payment kept; note \"payment retained\"; no refund (CORE-14942)\n\nC8\n\nPending at course (order open)\n\n409 CannotCancelPendingBooking → \"course is taking payment\"; reservation stays active; no full body in log\n\nC9\n\nUnpaid (order voided/refunded)\n\n409 CannotCancelUnpaidBooking → mapped message\n\nC10\n\nBooking not found\n\n404 → mapped message; not marked cancelled\n\nC10a\n\nBooking made outside GolfNow\n\n403 BookingSourceMismatch → mapped message\n\nC10b\n\nUnmapped error / 500\n\nGeneric message with truncated body; cancel fails\n\nC11\n\nBad confirmation number\n\nFails before any G1 call\n\nC12\n\nExpired token\n\nOne 401, re-authenticates, retries, 204\n\nC13\n\nNo GolfNow callback\n\nNo /internal/coursecancellation in the logs (Q5)\n\n2. Prepaid cancellation (must not change)\n\nID\n\nScenario\n\nExpected\n\nResult\n\nR1\n\nFully prepaid (4-part confirmation)\n\nStill Refund Order with cancelEventBooking: true; no /cancel call\n\n3. Rollback after a failed reservation (must not change)\n\nID\n\nScenario\n\nExpected\n\nResult\n\nF1\n\nOrder fails after the booking is created\n\nDELETE ...?deleteEvent=true (not /cancel); booking and event gone; no customer email\n\nF2\n\nOrder created, later check fails\n\nRefund, then delete; if both fail, the exception lists account, bookingId and orderId\n\nF3\n\nBooking response has no bookingId\n\nNo cleanup call\n\nF4\n\n401 during cleanup\n\nToken refreshed once and the call retried\n\n4. Regression\n\nID\n\nCheck\n\nResult\n\nG1\n\nPROA search and availability unchanged\n\nG2\n\nBooking (Hot Deal, Due At Course split/full, prepaid) and confirmation formats unchanged\n\nG3\n\nOther tee sheets' cancellation unaffected\n\nAutomated\n\n✅ PROATeeSheetTests: 353 passed, 0 failed\n\nIn the pull request, I have added the raw plan.  It is provided here for reference / use ( )",
-            "bodyHtml": "<h3>QA Test Plan – CORE-14997: PROA cancel booking endpoint</h3><p><strong>Full plan:</strong> <code>plans/CORE-14997-test-plan.md</code>\n<strong>G1 reference:</strong> <a href=\"https://golfnow.atlassian.net/wiki/spaces/GC/pages/11767087159/Cancel+Booking+Method+Rules+and+Responses\" target=\"_blank\" rel=\"noopener\">Cancel Booking: Method, Rules, and Responses</a>\n<strong>Environment:</strong> G1 staging (<code>thirdparty.tn000.stg.golfnowone.dev</code>), PROA test facility</p><h3>What changed</h3><ul><li><p>Cancelling a <strong>Hot Deal</strong> or <strong>Due At Course</strong> reservation now calls <code>POST v2/locations/{account}/bookings/{id}/cancel</code> (no body) instead of <code>DELETE ...?deleteEvent=true</code>.</p></li><li><p>G1 sets the booking to <strong>cancelled</strong>: <strong>no refund</strong> and the <strong>event is not deleted</strong>, but the slot becomes available again.</p></li><li><p>G1 errors (409 / 403 / 404 / 400) now give a clear message. <strong>Every error fails the cancel, 404 included.</strong></p></li><li><p><strong>Not changed:</strong> prepaid cancellation (Refund Order) and the rollback after a failed reservation (still DELETE).</p></li></ul><h3>Open questions (answered during QA)</h3><div class=\"description-table-wrap\"><table><tr><th><p>#</p></th><th><p>Question</p></th><th><p>Case</p></th><th><p>Risk if wrong</p></th></tr><tr><td><p>Q2</p></td><td><p>Does G1 accept a POST with no body and no <code>Content-Type</code>?</p></td><td><p>C1</p></td><td><p>411 / 415; fallback is to send <code>Content-Length: 0</code> or <code>{}</code></p></td></tr><tr><td><p>Q3</p></td><td><p>Does GolfNow's partner token get past <code>HotDealPartnerOnly</code>?</p></td><td><p>C3</p></td><td><p>Hot Deal cancel fails with 403</p></td></tr><tr><td><p>Q5</p></td><td><p>Does G1 call <code>/internal/coursecancellation</code> on our own cancel?</p></td><td><p>C13</p></td><td><p>Double cancel in GolfNow</p></td></tr></table></div><h3>Setup</h3><ul><li><p>Deploy the rebuilt <code>GolfNow.Framework.TeeSheets.dll</code> <strong>into the Reservation service bin</strong>. A stale DLL keeps the old behaviour.</p></li><li><p>Record the facility, its account name and its <code>PROA_SPACE_ID</code>.</p></li><li><p>Check results with <code>GET /v2/locations/{account}/bookings/{id}</code> (<code>status</code>) and in GNPro (order notes, emails).</p></li><li><p>Use a test customer email you can read.</p></li></ul><h3>1. Customer cancellation (changed path)</h3><div class=\"description-table-wrap\"><table><tr><th><p>ID</p></th><th><p>Scenario</p></th><th><p>Expected</p></th><th><p>Result</p></th></tr><tr><td><p>C1</p></td><td><p>Due At Course, unpaid</p></td><td><p>POST <code>/cancel</code>, 204; G1 <code>cancelled</code>; cancellation email; GolfNow shows cancelled</p></td><td></td></tr><tr><td><p>C2</p></td><td><p>Due At Course, split payment</p></td><td><p>As C1; record what happens to the online part</p></td><td></td></tr><tr><td><p>C3</p></td><td><p>Hot Deal</p></td><td><p>204, G1 <code>cancelled</code> (403 → Q3)</p></td><td></td></tr><tr><td><p>C4</p></td><td><p>Slot is available again</p></td><td><p>The time shows in GolfNow and G1 Search</p></td><td></td></tr><tr><td><p>C5</p></td><td><p>Second cancel of the same booking</p></td><td><p>204; no second email or note</p></td><td></td></tr><tr><td><p>C6</p></td><td><p>Past booking</p></td><td><p>G1 returns 204; record whether GolfNow blocks it first</p></td><td></td></tr><tr><td><p>C7</p></td><td><p>Paid at course, then cancelled</p></td><td><p>204; payment kept; note &quot;payment retained&quot;; no refund (CORE-14942)</p></td><td></td></tr><tr><td><p>C8</p></td><td><p>Pending at course (order open)</p></td><td><p>409 <code>CannotCancelPendingBooking</code> → &quot;course is taking payment&quot;; reservation stays active; no full body in log</p></td><td></td></tr><tr><td><p>C9</p></td><td><p>Unpaid (order voided/refunded)</p></td><td><p>409 <code>CannotCancelUnpaidBooking</code> → mapped message</p></td><td></td></tr><tr><td><p>C10</p></td><td><p>Booking not found</p></td><td><p>404 → mapped message; <strong>not</strong> marked cancelled</p></td><td></td></tr><tr><td><p>C10a</p></td><td><p>Booking made outside GolfNow</p></td><td><p>403 <code>BookingSourceMismatch</code> → mapped message</p></td><td></td></tr><tr><td><p>C10b</p></td><td><p>Unmapped error / 500</p></td><td><p>Generic message with truncated body; cancel fails</p></td><td></td></tr><tr><td><p>C11</p></td><td><p>Bad confirmation number</p></td><td><p>Fails before any G1 call</p></td><td></td></tr><tr><td><p>C12</p></td><td><p>Expired token</p></td><td><p>One 401, re-authenticates, retries, 204</p></td><td></td></tr><tr><td><p>C13</p></td><td><p>No GolfNow callback</p></td><td><p>No <code>/internal/coursecancellation</code> in the logs (Q5)</p></td><td></td></tr></table></div><h3>2. Prepaid cancellation (must not change)</h3><div class=\"description-table-wrap\"><table><tr><th><p>ID</p></th><th><p>Scenario</p></th><th><p>Expected</p></th><th><p>Result</p></th></tr><tr><td><p>R1</p></td><td><p>Fully prepaid (4-part confirmation)</p></td><td><p>Still Refund Order with <code>cancelEventBooking: true</code>; <strong>no</strong> <code>/cancel</code> call</p></td><td></td></tr></table></div><h3>3. Rollback after a failed reservation (must not change)</h3><div class=\"description-table-wrap\"><table><tr><th><p>ID</p></th><th><p>Scenario</p></th><th><p>Expected</p></th><th><p>Result</p></th></tr><tr><td><p>F1</p></td><td><p>Order fails after the booking is created</p></td><td><p><code>DELETE ...?deleteEvent=true</code> (<strong>not</strong> <code>/cancel</code>); booking and event gone; no customer email</p></td><td></td></tr><tr><td><p>F2</p></td><td><p>Order created, later check fails</p></td><td><p>Refund, then delete; if both fail, the exception lists account, bookingId and orderId</p></td><td></td></tr><tr><td><p>F3</p></td><td><p>Booking response has no <code>bookingId</code></p></td><td><p>No cleanup call</p></td><td></td></tr><tr><td><p>F4</p></td><td><p>401 during cleanup</p></td><td><p>Token refreshed once and the call retried</p></td><td></td></tr></table></div><h3>4. Regression</h3><div class=\"description-table-wrap\"><table><tr><th><p>ID</p></th><th><p>Check</p></th><th><p>Result</p></th></tr><tr><td><p>G1</p></td><td><p>PROA search and availability unchanged</p></td><td></td></tr><tr><td><p>G2</p></td><td><p>Booking (Hot Deal, Due At Course split/full, prepaid) and confirmation formats unchanged</p></td><td></td></tr><tr><td><p>G3</p></td><td><p>Other tee sheets' cancellation unaffected</p></td><td></td></tr></table></div><h3>Automated</h3><p>✅ <code>PROATeeSheetTests</code>: 353 passed, 0 failed</p><p>In the pull request, I have added the raw plan.  It is provided here for reference / use ( )</p>"
-          },
-          {
-            "id": "1251631",
-            "url": "https://golfnow.atlassian.net/browse/CORE-14997?focusedCommentId=1251631",
-            "author": "Alex Wulff",
-            "authorAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
-            "authorAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
-            "created": "2026-11-30T12:47:21.589-0500",
-            "createdDisplay": "Nov 30, 2026, 12:47 PM",
-            "updated": "2026-11-30T12:47:21.589-0500",
-            "updatedDisplay": "",
-            "hasMedia": false,
-            "mediaCount": 0,
-            "body": "I'm seeing some issues with this work that could be better handled with the work in progress for CORE-14942/14998. I am abandoning the PR here in favor of adding these changes to that work.",
-            "bodyHtml": "<p>I'm seeing some issues with this work that could be better handled with the work in progress for <a href=\"https://golfnow.atlassian.net/browse/CORE-14942\" target=\"_blank\" rel=\"noopener\">CORE-14942/14998</a>. I am abandoning the PR <a href=\"https://github.com/GolfNowEng/gn-main/pull/2448\" target=\"_blank\" rel=\"noopener\">here</a> in favor of adding these changes to that work.</p>"
-          }
-        ],
-        "lastCommentUrl": "https://golfnow.atlassian.net/browse/CORE-14997?focusedCommentId=1251631",
-        "lastCommentDisplay": "Nov 30, 2026, 12:47 PM",
-        "lastCommentAuthor": "Alex Wulff",
-        "testChecklist": null,
-        "type": "Story",
-        "isSubtask": false,
-        "status": "Development",
-        "priority": "P1",
-        "assignee": "Alex Wulff",
-        "assigneeAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
-        "assigneeAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
-        "assignedDeveloper": "Alex Wulff",
-        "assignedDeveloperAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
-        "assignedDeveloperAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
-        "updated": "2026-11-30T12:47:21.589-0500",
-        "updatedDisplay": "Nov 30, 2026, 12:47 PM",
-        "created": "2026-11-19T08:54:19.779-0500",
-        "createdDisplay": "Nov 19, 2026, 8:54 AM",
-        "components": [],
-        "fixVersions": [],
-        "sprints": [
-          {
-            "name": "2026.8"
-          }
-        ],
-        "sprintNames": [
-          "2026.8"
-        ],
-        "resolution": "",
-        "parent": {
-          "key": "CORE-14268",
-          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
-          "summary": "OpEx",
-          "description": "",
-          "type": "Epic",
-          "status": "Backlog",
-          "priority": "None"
-        }
-      },
-      {
-        "key": "CORE-14878",
-        "url": "https://golfnow.atlassian.net/browse/CORE-14878",
-        "summary": "Cancel Assist Cases Not Being Created as Expected",
-        "description": "Partner Cares has reported multiple instances of Cancel Assist cases not being created in Salesforce as expected at Tierra Verde (FID 1315). The ask is to determine why this is happening and resolve it if possible.\n\nMissing Cancel Assist Reservations:\n\nhttps://golfnowcentral.com/Reservation/Edit/429318491\n\nhttps://golfnowcentral.com/Reservation/Edit/430222478\n\nhttps://golfnowcentral.com/Reservation/Edit/428159745\n\nhttps://golfnowcentral.com/Reservation/Edit/430858726 (most recent - 10/3)\n\nhttps://golfnowcentral.com/Reservation/Edit/430566394\n\nThe cancellations are all full cancellations (no partials) and are being cancelled both inside and outside of 24 hours prior to the play date. The reservations span across various OwnerIDs, rate sets, and course/trade. No errors have been found in the database yet.",
-        "descriptionHtml": "<p>Partner Cares has reported multiple instances of Cancel Assist cases not being created in Salesforce as expected at Tierra Verde (FID 1315). The ask is to determine why this is happening and resolve it if possible.</p><p><strong>Missing Cancel Assist Reservations:</strong></p><p><a href=\"https://golfnowcentral.com/Reservation/Edit/429318491\" target=\"_blank\" rel=\"noopener\">https://golfnowcentral.com/Reservation/Edit/429318491</a></p><p><a href=\"https://golfnowcentral.com/Reservation/Edit/430222478\" target=\"_blank\" rel=\"noopener\">https://golfnowcentral.com/Reservation/Edit/430222478</a></p><p><a href=\"https://golfnowcentral.com/Reservation/Edit/428159745\" target=\"_blank\" rel=\"noopener\">https://golfnowcentral.com/Reservation/Edit/428159745</a> </p><p><a href=\"https://golfnowcentral.com/Reservation/Edit/430858726\" target=\"_blank\" rel=\"noopener\">https://golfnowcentral.com/Reservation/Edit/430858726</a> (most recent - 10/3)</p><p><a href=\"https://golfnowcentral.com/Reservation/Edit/430566394\" target=\"_blank\" rel=\"noopener\">https://golfnowcentral.com/Reservation/Edit/430566394</a>  </p><p>The cancellations are all full cancellations (no partials) and are being cancelled both inside and outside of 24 hours prior to the play date. The reservations span across various OwnerIDs, rate sets, and course/trade. No errors have been found in the database yet.</p>",
-        "descriptionImageCount": 0,
-        "descriptionVideoCount": 0,
-        "descriptionMediaCount": 0,
-        "commentCount": 0,
-        "comments": [],
-        "lastCommentUrl": "",
-        "lastCommentDisplay": "",
-        "lastCommentAuthor": "",
-        "testChecklist": null,
-        "type": "Research",
-        "isSubtask": false,
-        "status": "Planning",
-        "priority": "P2",
-        "assignee": "Corrie Moncada",
-        "assigneeAccountId": "6278785f0e2c490069024297",
-        "assigneeAvatarUrl": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/6278785f0e2c490069024297/9a824d75-70de-4965-81ef-ce64794798ce/32",
-        "assignedDeveloper": "Unassigned",
-        "assignedDeveloperAccountId": "",
-        "assignedDeveloperAvatarUrl": "",
-        "updated": "2026-11-30T11:57:56.192-0500",
-        "updatedDisplay": "Nov 30, 2026, 11:57 AM",
-        "created": "2026-10-20T17:24:27.881-0400",
-        "createdDisplay": "Oct 20, 2026, 5:24 PM",
-        "components": [],
-        "fixVersions": [],
         "sprints": [
           {
             "name": "2026.8"
@@ -46048,13 +46063,13 @@
   "calendarMenu": {
     "schemaVersion": "hq-calendar/v1",
     "refreshSeconds": 300,
-    "pulledAt": "2026-12-01T15:31:39.013Z",
-    "pulledAtDisplay": "Dec 1, 2026, 10:31 AM",
+    "pulledAt": "2026-12-01T15:37:16.367Z",
+    "pulledAtDisplay": "Dec 1, 2026, 10:37 AM",
     "window": {
-      "start": "2026-10-17T15:31:39.013Z",
-      "end": "2027-05-30T15:31:39.013Z",
-      "startDisplay": "Oct 17, 2026, 11:31 AM",
-      "endDisplay": "May 30, 2027, 11:31 AM"
+      "start": "2026-10-17T15:37:16.367Z",
+      "end": "2027-05-30T15:37:16.367Z",
+      "startDisplay": "Oct 17, 2026, 11:37 AM",
+      "endDisplay": "May 30, 2027, 11:37 AM"
     },
     "defaultSourceId": "gn-releases",
     "duplicateSourceUrls": false,
@@ -46067,7 +46082,7 @@
         "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases",
         "description": "Default GN Releases Confluence Team Calendar.",
         "status": "loaded",
-        "pulledAt": "2026-12-01T15:31:42.898Z",
+        "pulledAt": "2026-12-01T15:37:19.355Z",
         "eventCount": 80,
         "events": [
           {
@@ -46938,23 +46953,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20251222T203257Z-1019084408@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "Christmas - UK Company Holiday",
-            "start": "2026-12-25T00:00:00.000Z",
-            "end": "2026-12-26T00:00:00.000Z",
-            "startDate": "2026-12-25",
-            "endDate": "2026-12-26",
-            "startDisplay": "Dec 25, 2026",
-            "endDisplay": "Dec 26, 2026",
-            "allDay": true,
-            "type": "Holiday (UK)",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20251222T203128Z--1877137642@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -46967,6 +46965,23 @@
             "endDisplay": "Dec 26, 2026",
             "allDay": true,
             "type": "Holiday (US)",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20251222T203257Z-1019084408@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "Christmas - UK Company Holiday",
+            "start": "2026-12-25T00:00:00.000Z",
+            "end": "2026-12-26T00:00:00.000Z",
+            "startDate": "2026-12-25",
+            "endDate": "2026-12-26",
+            "startDisplay": "Dec 25, 2026",
+            "endDisplay": "Dec 26, 2026",
+            "allDay": true,
+            "type": "Holiday (UK)",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47436,10 +47451,10 @@
     ]
   },
   "pullDiff": {
-    "previousPulledAt": "2026-12-01T15:29:24.632Z",
-    "previousPulledAtDisplay": "Dec 1, 2026, 10:29 AM",
-    "currentPulledAt": "2026-12-01T15:34:20.189Z",
-    "currentPulledAtDisplay": "Dec 1, 2026, 10:34 AM",
+    "previousPulledAt": "2026-12-01T15:34:20.189Z",
+    "previousPulledAtDisplay": "Dec 1, 2026, 10:34 AM",
+    "currentPulledAt": "2026-12-01T15:39:26.664Z",
+    "currentPulledAtDisplay": "Dec 1, 2026, 10:39 AM",
     "isBaseline": false,
     "added": [],
     "removed": [],
@@ -47447,6 +47462,17 @@
     "statusChanges": []
   },
   "pullHistory": [
+    {
+      "previousPulledAt": "2026-12-01T15:34:20.189Z",
+      "previousPulledAtDisplay": "Dec 1, 2026, 10:34 AM",
+      "currentPulledAt": "2026-12-01T15:39:26.664Z",
+      "currentPulledAtDisplay": "Dec 1, 2026, 10:39 AM",
+      "isBaseline": false,
+      "added": [],
+      "removed": [],
+      "updated": [],
+      "statusChanges": []
+    },
     {
       "previousPulledAt": "2026-12-01T15:29:24.632Z",
       "previousPulledAtDisplay": "Dec 1, 2026, 10:29 AM",
@@ -49278,17 +49304,6 @@
       "previousPulledAtDisplay": "Nov 30, 2026, 8:28 PM",
       "currentPulledAt": "2026-12-01T01:34:01.939Z",
       "currentPulledAtDisplay": "Nov 30, 2026, 8:34 PM",
-      "isBaseline": false,
-      "added": [],
-      "removed": [],
-      "updated": [],
-      "statusChanges": []
-    },
-    {
-      "previousPulledAt": "2026-12-01T01:24:22.511Z",
-      "previousPulledAtDisplay": "Nov 30, 2026, 8:24 PM",
-      "currentPulledAt": "2026-12-01T01:28:02.931Z",
-      "currentPulledAtDisplay": "Nov 30, 2026, 8:28 PM",
       "isBaseline": false,
       "added": [],
       "removed": [],
