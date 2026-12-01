@@ -4,8 +4,8 @@
   "dashboardVersion": "v1.11.3",
   "siteUrl": "https://golfnow.atlassian.net",
   "jql": "fixVersion = \"v3001.124.0\" ORDER BY updated DESC",
-  "pulledAt": "2026-12-01T15:24:30.900Z",
-  "pulledAtDisplay": "Dec 1, 2026, 10:24 AM",
+  "pulledAt": "2026-12-01T15:29:24.632Z",
+  "pulledAtDisplay": "Dec 1, 2026, 10:29 AM",
   "total": 24,
   "issues": [
     {
@@ -1809,8 +1809,8 @@
     "queryDescription": "Jira board \"GN Core Platform\" sprint \"2026.8\"",
     "jql": "project = \"CORE\" AND Sprint = \"2026.8\"",
     "jiraFilterUrl": "https://golfnow.atlassian.net/jira/software/c/projects/CORE/boards/75",
-    "pulledAt": "2026-12-01T15:24:30.900Z",
-    "pulledAtDisplay": "Dec 1, 2026, 10:24 AM",
+    "pulledAt": "2026-12-01T15:29:24.632Z",
+    "pulledAtDisplay": "Dec 1, 2026, 10:29 AM",
     "total": 590,
     "mainTotal": 560,
     "subtaskTotal": 30,
@@ -8107,6 +8107,56 @@
         }
       },
       {
+        "key": "CORE-15025",
+        "url": "https://golfnow.atlassian.net/browse/CORE-15025",
+        "summary": "Trade AutoLoad | Trade AL days out must always match Course AL days out",
+        "description": "Goal\n\nFor Trade AutoLoad periods, give GNC a \"Days Out Course Sync\" option so Trade days out always matches how many days out the chosen Course rate set has inventory, including after the course changes its own window.\n\nThis must work for Course rate sets that use AutoLoads and for Course rate sets that use Tee Sheet Pricing (TSP), which have no AutoLoad.\n\n---\nProblem\n\nAt many facilities Trade inventory is posted fewer days out than the course's own inventory (example: Trade at 7 days, Course at 14).\n\nCourses can change their window on their own, so a one-time correction drifts out of alignment again.\n\nTSP is a major way courses post inventory without using AutoLoads, so matching only AutoLoad days out would miss those courses.\n\n---\nBusiness Impact\n\n- Sales approved 958 facilities to have Trade matched to Course (Brad Rogers list, Nov 2026).\n\n- Trade times are not posted for the full window the course sells, so trade supply is lost.\n\n- Sales agreements already cover this alignment (per Dan Burquist).\n\n- Requested by Dan Burquist (SVP Sales) via Chris Lipsit as part of phase I.\n\n---\nUI Requirement\n\nScreen: Edit AutoLoad Period for a Trade rate set. Left side of the mockup is today, right side is the new behavior.\n\nNew control\n\n- Add a \"Days Out Course Sync\" checkbox on the right side of the screen, under Auto Extend.\n\n- Only add this to Auto Loads on Master Facilities\n\n- Unchecked: the Days Out field is editable as normal. Nothing else changes.\n\nWhen checked\n\n- The Days Out field greys out and cannot be edited.\n\n- A required Course rate set drop down appears under the checkbox. The user must pick one before saving.\n\n- Each drop down option shows Golf Course Name, Golf Course ID and the current Days Out number.\n\n- For a TSP rate set, the number shown is how many days out the course currently has inventory saved.\n\n- If a number cannot be determined for a rate set, show name and ID only.\n\n---\nTee Sheet Pricing\n\n- A Trade rate set synced to a TSP Course rate set must match the number of days of inventory that course currently has saved, with no AutoLoad on the course.\n\n- The match follows the course as its saved days grow or shrink.\n\n- The course keeps posting inventory the way it does today; this ticket does not change how TSP courses post.\n\n---\nAcceptance Criteria\n\n- Checkbox is available on the Trade AutoLoad period screen and is unchecked by default.\n\n- Unchecked, the Days Out field behaves exactly as it does today.\n\n- Checked, the Days Out field is greyed out and a Course rate set must be selected to save.\n\n- Drop down options show Golf Course Name, Golf Course ID and Days Out for AutoLoad and TSP rate sets.\n\n- With sync on and an AutoLoad Course rate set, Trade days out equals the course's AutoLoad days out and follows when the course changes it.\n\n- With sync on and a TSP Course rate set, Trade days out equals the days of inventory the course has saved and follows it over time.\n\n- A Course with no AutoLoad can be synced and Trade still lines up with its days out.\n\n- A rate set intentionally at 365 days (travel) is never matched to the course value.\n\n- Facilities Sales marks as excluded are never changed.\n\n---\nOpen Questions\n\n- For TSP, what is the source of truth for \"days of inventory the course has\"? Saved rack times are the likely candidate, to be confirmed by dev.\n\n- Should the TSP match use the furthest saved date, or only counts days that have inventory?\n\n- How often must a TSP-synced Trade rate set refresh, since the course's saved days change as it syncs?\n\n- How do we turn this on for the 958 approved facilities? Tracked in the GNDS ticket.\n\n- How are excluded facilities identified? Brad is defining a flag with the Salesforce team.\n\n- Is \"Course (non-member) booking window\" the same value as the course's days out?\n\n---\nRelated\n\n- GNDS ticket for the one-time alignment of the approved 958 facilities (to be created).",
+        "descriptionHtml": "<h3>Goal</h3><p>For Trade AutoLoad periods, give GNC a &quot;Days Out Course Sync&quot; option so Trade days out always matches how many days out the chosen Course rate set has inventory, including after the course changes its own window.</p><p>This must work for Course rate sets that use AutoLoads and for Course rate sets that use Tee Sheet Pricing (TSP), which have no AutoLoad.</p><hr><h3>Problem</h3><p>At many facilities Trade inventory is posted fewer days out than the course's own inventory (example: Trade at 7 days, Course at 14).</p><p>Courses can change their window on their own, so a one-time correction drifts out of alignment again.</p><p>TSP is a major way courses post inventory without using AutoLoads, so matching only AutoLoad days out would miss those courses.</p><hr><h3>Business Impact</h3><ul><li><p>Sales approved 958 facilities to have Trade matched to Course (Brad Rogers list, Nov 2026).</p></li><li><p>Trade times are not posted for the full window the course sells, so trade supply is lost.</p></li><li><p>Sales agreements already cover this alignment (per Dan Burquist).</p></li><li><p>Requested by Dan Burquist (SVP Sales) via Chris Lipsit as part of phase I.</p></li></ul><hr><h3>UI Requirement </h3><div class=\"description-media-group\"><figure class=\"description-media\"><img src=\"assets/jira-media/CORE-15025/785703-image-20261201-150341.png\" alt=\"image-20261201-150341.png\" loading=\"lazy\"><figcaption>image-20261201-150341.png</figcaption></figure></div><p>Screen: Edit AutoLoad Period for a Trade rate set. Left side of the mockup is today, right side is the new behavior.</p><p><strong>New control</strong></p><ul><li><p>Add a &quot;Days Out Course Sync&quot; checkbox on the right side of the screen, under Auto Extend.</p><ul><li><p>Only add this to Auto Loads on Master Facilities</p></li></ul></li><li><p>Unchecked: the Days Out field is editable as normal. Nothing else changes.</p></li></ul><p><strong>When checked</strong></p><ul><li><p>The Days Out field greys out and cannot be edited.</p></li><li><p>A required Course rate set drop down appears under the checkbox. The user must pick one before saving.</p></li><li><p>Each drop down option shows Golf Course Name, Golf Course ID and the current Days Out number.</p></li><li><p>For a TSP rate set, the number shown is how many days out the course currently has inventory saved.</p></li><li><p>If a number cannot be determined for a rate set, show name and ID only.</p></li></ul><hr><h3>Tee Sheet Pricing</h3><ul><li><p>A Trade rate set synced to a TSP Course rate set must match the number of days of inventory that course currently has saved, with no AutoLoad on the course.</p></li><li><p>The match follows the course as its saved days grow or shrink.</p></li><li><p>The course keeps posting inventory the way it does today; this ticket does not change how TSP courses post.</p></li></ul><hr><h3>Acceptance Criteria</h3><ul><li><p>Checkbox is available on the Trade AutoLoad period screen and is unchecked by default.</p></li><li><p>Unchecked, the Days Out field behaves exactly as it does today.</p></li><li><p>Checked, the Days Out field is greyed out and a Course rate set must be selected to save.</p></li><li><p>Drop down options show Golf Course Name, Golf Course ID and Days Out for AutoLoad and TSP rate sets.</p></li><li><p>With sync on and an AutoLoad Course rate set, Trade days out equals the course's AutoLoad days out and follows when the course changes it.</p></li><li><p>With sync on and a TSP Course rate set, Trade days out equals the days of inventory the course has saved and follows it over time.</p></li><li><p>A Course with no AutoLoad can be synced and Trade still lines up with its days out.</p></li><li><p>A rate set intentionally at 365 days (travel) is never matched to the course value.</p></li><li><p>Facilities Sales marks as excluded are never changed.</p></li></ul><hr><h3>Open Questions</h3><ul><li><p>For TSP, what is the source of truth for &quot;days of inventory the course has&quot;? Saved rack times are the likely candidate, to be confirmed by dev.</p></li><li><p>Should the TSP match use the furthest saved date, or only counts days that have inventory?</p></li><li><p>How often must a TSP-synced Trade rate set refresh, since the course's saved days change as it syncs?</p></li><li><p>How do we turn this on for the 958 approved facilities? Tracked in the GNDS ticket.</p></li><li><p>How are excluded facilities identified? Brad is defining a flag with the Salesforce team.</p></li><li><p>Is &quot;Course (non-member) booking window&quot; the same value as the course's days out?</p></li></ul><hr><h3>Related</h3><ul><li><p>GNDS ticket for the one-time alignment of the approved 958 facilities (to be created).</p></li></ul>",
+        "descriptionImageCount": 1,
+        "descriptionVideoCount": 0,
+        "descriptionMediaCount": 1,
+        "commentCount": 0,
+        "comments": [],
+        "lastCommentUrl": "",
+        "lastCommentDisplay": "",
+        "lastCommentAuthor": "",
+        "testChecklist": null,
+        "type": "Story",
+        "isSubtask": false,
+        "status": "Planning",
+        "priority": "P1",
+        "assignee": "Joshua Marquess",
+        "assigneeAccountId": "557058:61c239b2-3f38-467e-afb0-40b29fe9aa94",
+        "assigneeAvatarUrl": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/initials/JM-3.png",
+        "assignedDeveloper": "Unassigned",
+        "assignedDeveloperAccountId": "",
+        "assignedDeveloperAvatarUrl": "",
+        "updated": "2026-12-01T10:23:20.354-0500",
+        "updatedDisplay": "Dec 1, 2026, 10:23 AM",
+        "created": "2026-12-01T00:46:05.563-0500",
+        "createdDisplay": "Dec 1, 2026, 12:46 AM",
+        "components": [],
+        "fixVersions": [],
+        "sprints": [
+          {
+            "name": "2026.8"
+          }
+        ],
+        "sprintNames": [
+          "2026.8"
+        ],
+        "resolution": "",
+        "parent": {
+          "key": "CORE-14268",
+          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
+          "summary": "OpEx",
+          "description": "",
+          "type": "Epic",
+          "status": "Backlog",
+          "priority": "None"
+        }
+      },
+      {
         "key": "CORE-14972",
         "url": "https://golfnow.atlassian.net/browse/CORE-14972",
         "summary": "Confirmation emails sent when the reservation failed",
@@ -8185,56 +8235,6 @@
         "updatedDisplay": "Dec 1, 2026, 10:19 AM",
         "created": "2026-11-30T10:42:42.622-0500",
         "createdDisplay": "Nov 30, 2026, 10:42 AM",
-        "components": [],
-        "fixVersions": [],
-        "sprints": [
-          {
-            "name": "2026.8"
-          }
-        ],
-        "sprintNames": [
-          "2026.8"
-        ],
-        "resolution": "",
-        "parent": {
-          "key": "CORE-14268",
-          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
-          "summary": "OpEx",
-          "description": "",
-          "type": "Epic",
-          "status": "Backlog",
-          "priority": "None"
-        }
-      },
-      {
-        "key": "CORE-15025",
-        "url": "https://golfnow.atlassian.net/browse/CORE-15025",
-        "summary": "Trade AutoLoad | Trade AL days out must always match Course AL days out",
-        "description": "Goal\n\nFor Trade AutoLoad periods, give GNC a \"Days Out Course Sync\" option so Trade days out always matches how many days out the chosen Course rate set has inventory, including after the course changes its own window.\n\nThis must work for Course rate sets that use AutoLoads and for Course rate sets that use Tee Sheet Pricing (TSP), which have no AutoLoad.\n\n---\nProblem\n\nAt many facilities Trade inventory is posted fewer days out than the course's own inventory (example: Trade at 7 days, Course at 14).\n\nCourses can change their window on their own, so a one-time correction drifts out of alignment again.\n\nTSP is a major way courses post inventory without using AutoLoads, so matching only AutoLoad days out would miss those courses.\n\n---\nBusiness Impact\n\n- Sales approved 958 facilities to have Trade matched to Course (Brad Rogers list, Nov 2026).\n\n- Trade times are not posted for the full window the course sells, so trade supply is lost.\n\n- Sales agreements already cover this alignment (per Dan Burquist).\n\n- Requested by Dan Burquist (SVP Sales) via Chris Lipsit as part of phase I.\n\n---\nUI Requirement\n\nScreen: Edit AutoLoad Period for a Trade rate set. Left side of the mockup is today, right side is the new behavior.\n\nNew control\n\n- Add a \"Days Out Course Sync\" checkbox on the right side of the screen, under Auto Extend.\n\n- Unchecked: the Days Out field is editable as normal. Nothing else changes.\n\nWhen checked\n\n- The Days Out field greys out and cannot be edited.\n\n- A required Course rate set drop down appears under the checkbox. The user must pick one before saving.\n\n- Each drop down option shows Golf Course Name, Golf Course ID and the current Days Out number.\n\n- For a TSP rate set, the number shown is how many days out the course currently has inventory saved.\n\n- If a number cannot be determined for a rate set, show name and ID only.\n\n---\nTee Sheet Pricing\n\n- A Trade rate set synced to a TSP Course rate set must match the number of days of inventory that course currently has saved, with no AutoLoad on the course.\n\n- The match follows the course as its saved days grow or shrink.\n\n- The course keeps posting inventory the way it does today; this ticket does not change how TSP courses post.\n\n---\nAcceptance Criteria\n\n- Checkbox is available on the Trade AutoLoad period screen and is unchecked by default.\n\n- Unchecked, the Days Out field behaves exactly as it does today.\n\n- Checked, the Days Out field is greyed out and a Course rate set must be selected to save.\n\n- Drop down options show Golf Course Name, Golf Course ID and Days Out for AutoLoad and TSP rate sets.\n\n- With sync on and an AutoLoad Course rate set, Trade days out equals the course's AutoLoad days out and follows when the course changes it.\n\n- With sync on and a TSP Course rate set, Trade days out equals the days of inventory the course has saved and follows it over time.\n\n- A Course with no AutoLoad can be synced and Trade still lines up with its days out.\n\n- A rate set intentionally at 365 days (travel) is never matched to the course value.\n\n- Facilities Sales marks as excluded are never changed.\n\n---\nOpen Questions\n\n- For TSP, what is the source of truth for \"days of inventory the course has\"? Saved rack times are the likely candidate, to be confirmed by dev.\n\n- Should the TSP match use the furthest saved date, or only counts days that have inventory?\n\n- How often must a TSP-synced Trade rate set refresh, since the course's saved days change as it syncs?\n\n- How do we turn this on for the 958 approved facilities? Tracked in the GNDS ticket.\n\n- How are excluded facilities identified? Brad is defining a flag with the Salesforce team.\n\n- Is \"Course (non-member) booking window\" the same value as the course's days out?\n\n---\nRelated\n\n- GNDS ticket for the one-time alignment of the approved 958 facilities (to be created).",
-        "descriptionHtml": "<h3>Goal</h3><p>For Trade AutoLoad periods, give GNC a &quot;Days Out Course Sync&quot; option so Trade days out always matches how many days out the chosen Course rate set has inventory, including after the course changes its own window.</p><p>This must work for Course rate sets that use AutoLoads and for Course rate sets that use Tee Sheet Pricing (TSP), which have no AutoLoad.</p><hr><h3>Problem</h3><p>At many facilities Trade inventory is posted fewer days out than the course's own inventory (example: Trade at 7 days, Course at 14).</p><p>Courses can change their window on their own, so a one-time correction drifts out of alignment again.</p><p>TSP is a major way courses post inventory without using AutoLoads, so matching only AutoLoad days out would miss those courses.</p><hr><h3>Business Impact</h3><ul><li><p>Sales approved 958 facilities to have Trade matched to Course (Brad Rogers list, Nov 2026).</p></li><li><p>Trade times are not posted for the full window the course sells, so trade supply is lost.</p></li><li><p>Sales agreements already cover this alignment (per Dan Burquist).</p></li><li><p>Requested by Dan Burquist (SVP Sales) via Chris Lipsit as part of phase I.</p></li></ul><hr><h3>UI Requirement </h3><div class=\"description-media-group\"><figure class=\"description-media\"><img src=\"assets/jira-media/CORE-15025/785703-image-20261201-150341.png\" alt=\"image-20261201-150341.png\" loading=\"lazy\"><figcaption>image-20261201-150341.png</figcaption></figure></div><p>Screen: Edit AutoLoad Period for a Trade rate set. Left side of the mockup is today, right side is the new behavior.</p><p><strong>New control</strong></p><ul><li><p>Add a &quot;Days Out Course Sync&quot; checkbox on the right side of the screen, under Auto Extend.</p></li><li><p>Unchecked: the Days Out field is editable as normal. Nothing else changes.</p></li></ul><p><strong>When checked</strong></p><ul><li><p>The Days Out field greys out and cannot be edited.</p></li><li><p>A required Course rate set drop down appears under the checkbox. The user must pick one before saving.</p></li><li><p>Each drop down option shows Golf Course Name, Golf Course ID and the current Days Out number.</p></li><li><p>For a TSP rate set, the number shown is how many days out the course currently has inventory saved.</p></li><li><p>If a number cannot be determined for a rate set, show name and ID only.</p></li></ul><hr><h3>Tee Sheet Pricing</h3><ul><li><p>A Trade rate set synced to a TSP Course rate set must match the number of days of inventory that course currently has saved, with no AutoLoad on the course.</p></li><li><p>The match follows the course as its saved days grow or shrink.</p></li><li><p>The course keeps posting inventory the way it does today; this ticket does not change how TSP courses post.</p></li></ul><hr><h3>Acceptance Criteria</h3><ul><li><p>Checkbox is available on the Trade AutoLoad period screen and is unchecked by default.</p></li><li><p>Unchecked, the Days Out field behaves exactly as it does today.</p></li><li><p>Checked, the Days Out field is greyed out and a Course rate set must be selected to save.</p></li><li><p>Drop down options show Golf Course Name, Golf Course ID and Days Out for AutoLoad and TSP rate sets.</p></li><li><p>With sync on and an AutoLoad Course rate set, Trade days out equals the course's AutoLoad days out and follows when the course changes it.</p></li><li><p>With sync on and a TSP Course rate set, Trade days out equals the days of inventory the course has saved and follows it over time.</p></li><li><p>A Course with no AutoLoad can be synced and Trade still lines up with its days out.</p></li><li><p>A rate set intentionally at 365 days (travel) is never matched to the course value.</p></li><li><p>Facilities Sales marks as excluded are never changed.</p></li></ul><hr><h3>Open Questions</h3><ul><li><p>For TSP, what is the source of truth for &quot;days of inventory the course has&quot;? Saved rack times are the likely candidate, to be confirmed by dev.</p></li><li><p>Should the TSP match use the furthest saved date, or only counts days that have inventory?</p></li><li><p>How often must a TSP-synced Trade rate set refresh, since the course's saved days change as it syncs?</p></li><li><p>How do we turn this on for the 958 approved facilities? Tracked in the GNDS ticket.</p></li><li><p>How are excluded facilities identified? Brad is defining a flag with the Salesforce team.</p></li><li><p>Is &quot;Course (non-member) booking window&quot; the same value as the course's days out?</p></li></ul><hr><h3>Related</h3><ul><li><p>GNDS ticket for the one-time alignment of the approved 958 facilities (to be created).</p></li></ul>",
-        "descriptionImageCount": 1,
-        "descriptionVideoCount": 0,
-        "descriptionMediaCount": 1,
-        "commentCount": 0,
-        "comments": [],
-        "lastCommentUrl": "",
-        "lastCommentDisplay": "",
-        "lastCommentAuthor": "",
-        "testChecklist": null,
-        "type": "Story",
-        "isSubtask": false,
-        "status": "Planning",
-        "priority": "P1",
-        "assignee": "Joshua Marquess",
-        "assigneeAccountId": "557058:61c239b2-3f38-467e-afb0-40b29fe9aa94",
-        "assigneeAvatarUrl": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/initials/JM-3.png",
-        "assignedDeveloper": "Unassigned",
-        "assignedDeveloperAccountId": "",
-        "assignedDeveloperAvatarUrl": "",
-        "updated": "2026-12-01T10:04:03.366-0500",
-        "updatedDisplay": "Dec 1, 2026, 10:04 AM",
-        "created": "2026-12-01T00:46:05.563-0500",
-        "createdDisplay": "Dec 1, 2026, 12:46 AM",
         "components": [],
         "fixVersions": [],
         "sprints": [
@@ -46048,13 +46048,13 @@
   "calendarMenu": {
     "schemaVersion": "hq-calendar/v1",
     "refreshSeconds": 300,
-    "pulledAt": "2026-12-01T15:21:30.471Z",
-    "pulledAtDisplay": "Dec 1, 2026, 10:21 AM",
+    "pulledAt": "2026-12-01T15:26:26.197Z",
+    "pulledAtDisplay": "Dec 1, 2026, 10:26 AM",
     "window": {
-      "start": "2026-10-17T15:21:30.470Z",
-      "end": "2027-05-30T15:21:30.470Z",
-      "startDisplay": "Oct 17, 2026, 11:21 AM",
-      "endDisplay": "May 30, 2027, 11:21 AM"
+      "start": "2026-10-17T15:26:26.196Z",
+      "end": "2027-05-30T15:26:26.196Z",
+      "startDisplay": "Oct 17, 2026, 11:26 AM",
+      "endDisplay": "May 30, 2027, 11:26 AM"
     },
     "defaultSourceId": "gn-releases",
     "duplicateSourceUrls": false,
@@ -46067,7 +46067,7 @@
         "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases",
         "description": "Default GN Releases Confluence Team Calendar.",
         "status": "loaded",
-        "pulledAt": "2026-12-01T15:21:33.248Z",
+        "pulledAt": "2026-12-01T15:26:29.219Z",
         "eventCount": 80,
         "events": [
           {
@@ -47142,23 +47142,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20260827T134343Z--5677480@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "v100.66",
-            "start": "2027-02-02T00:00:00.000Z",
-            "end": "2027-02-03T00:00:00.000Z",
-            "startDate": "2027-02-02",
-            "endDate": "2027-02-03",
-            "startDisplay": "Feb 2, 2027",
-            "endDisplay": "Feb 3, 2027",
-            "allDay": true,
-            "type": "Pro Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20261020T201249Z-1327354608@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47171,6 +47154,23 @@
             "endDisplay": "Feb 10, 2027",
             "allDay": true,
             "type": "Scheduled Maintenance",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260827T134343Z--5677480@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "v100.66",
+            "start": "2027-02-02T00:00:00.000Z",
+            "end": "2027-02-03T00:00:00.000Z",
+            "startDate": "2027-02-02",
+            "endDate": "2027-02-03",
+            "startDisplay": "Feb 2, 2027",
+            "endDisplay": "Feb 3, 2027",
+            "allDay": true,
+            "type": "Pro Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47436,10 +47436,10 @@
     ]
   },
   "pullDiff": {
-    "previousPulledAt": "2026-12-01T15:19:15.781Z",
-    "previousPulledAtDisplay": "Dec 1, 2026, 10:19 AM",
-    "currentPulledAt": "2026-12-01T15:24:30.900Z",
-    "currentPulledAtDisplay": "Dec 1, 2026, 10:24 AM",
+    "previousPulledAt": "2026-12-01T15:24:30.900Z",
+    "previousPulledAtDisplay": "Dec 1, 2026, 10:24 AM",
+    "currentPulledAt": "2026-12-01T15:29:24.632Z",
+    "currentPulledAtDisplay": "Dec 1, 2026, 10:29 AM",
     "isBaseline": false,
     "added": [],
     "removed": [],
@@ -47447,6 +47447,17 @@
     "statusChanges": []
   },
   "pullHistory": [
+    {
+      "previousPulledAt": "2026-12-01T15:24:30.900Z",
+      "previousPulledAtDisplay": "Dec 1, 2026, 10:24 AM",
+      "currentPulledAt": "2026-12-01T15:29:24.632Z",
+      "currentPulledAtDisplay": "Dec 1, 2026, 10:29 AM",
+      "isBaseline": false,
+      "added": [],
+      "removed": [],
+      "updated": [],
+      "statusChanges": []
+    },
     {
       "previousPulledAt": "2026-12-01T15:19:15.781Z",
       "previousPulledAtDisplay": "Dec 1, 2026, 10:19 AM",
@@ -49278,17 +49289,6 @@
       "previousPulledAtDisplay": "Nov 30, 2026, 8:18 PM",
       "currentPulledAt": "2026-12-01T01:24:22.511Z",
       "currentPulledAtDisplay": "Nov 30, 2026, 8:24 PM",
-      "isBaseline": false,
-      "added": [],
-      "removed": [],
-      "updated": [],
-      "statusChanges": []
-    },
-    {
-      "previousPulledAt": "2026-12-01T01:13:04.477Z",
-      "previousPulledAtDisplay": "Nov 30, 2026, 8:13 PM",
-      "currentPulledAt": "2026-12-01T01:18:30.905Z",
-      "currentPulledAtDisplay": "Nov 30, 2026, 8:18 PM",
       "isBaseline": false,
       "added": [],
       "removed": [],
