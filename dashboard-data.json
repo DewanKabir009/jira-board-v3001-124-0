@@ -4,8 +4,8 @@
   "dashboardVersion": "v1.11.3",
   "siteUrl": "https://golfnow.atlassian.net",
   "jql": "fixVersion = \"v3001.124.0\" ORDER BY updated DESC",
-  "pulledAt": "2026-12-01T15:39:26.664Z",
-  "pulledAtDisplay": "Dec 1, 2026, 10:39 AM",
+  "pulledAt": "2026-12-01T15:43:14.030Z",
+  "pulledAtDisplay": "Dec 1, 2026, 10:43 AM",
   "total": 24,
   "issues": [
     {
@@ -1809,8 +1809,8 @@
     "queryDescription": "Jira board \"GN Core Platform\" sprint \"2026.8\"",
     "jql": "project = \"CORE\" AND Sprint = \"2026.8\"",
     "jiraFilterUrl": "https://golfnow.atlassian.net/jira/software/c/projects/CORE/boards/75",
-    "pulledAt": "2026-12-01T15:39:26.664Z",
-    "pulledAtDisplay": "Dec 1, 2026, 10:39 AM",
+    "pulledAt": "2026-12-01T15:43:14.030Z",
+    "pulledAtDisplay": "Dec 1, 2026, 10:43 AM",
     "total": 590,
     "mainTotal": 560,
     "subtaskTotal": 30,
@@ -8107,6 +8107,106 @@
         }
       },
       {
+        "key": "CORE-14967",
+        "url": "https://golfnow.atlassian.net/browse/CORE-14967",
+        "summary": "Commerce transactions are not storing credit card data when $0 due online",
+        "description": "Commerce bookings with the below configuration block No Shows from being submitted.\n\nSteps to recreate:\n\n- Owner configured to not require credit card\n\n- GolfCourse (rate set) configured to inherit from Owner\n\n- $0 due online tee time\n\n- Commerce transaction\n\nActual:\n\n- Transaction submits with CRMTeeTimeReservation.CreditCardId=-1\n\n- CRMTeeTimeReservationDetail.PaymentType=9\n\n- ReservationMetadata does not contain TypeId 87 or 81\n\n- The reservation does not show in the No Show Incidents as available for submission\n\nExpected\n\n- If commerce passes the API payment details, we should accept them and store them in the applicable location\n\n- We should not ignore the data just because credit card was not required\n\n- CreditCardId != -1\n\n- PaymentType=19\n\n- ReservationMetadata should have 87 or 81\n\n- Ultimate goal is for the reservation to show as available in No Show Incidents",
+        "descriptionHtml": "<p>Commerce bookings with the below configuration block No Shows from being submitted. </p><p><strong>Steps to recreate:</strong></p><ul><li><p>Owner configured to not require credit card</p><div class=\"description-media-group\"><figure class=\"description-media\"><img src=\"assets/jira-media/CORE-14967/780167-image-20261109-224914.png\" alt=\"image-20261109-224914.png\" loading=\"lazy\"><figcaption>image-20261109-224914.png</figcaption></figure></div></li><li><p>GolfCourse (rate set) configured to inherit from Owner</p><div class=\"description-media-group\"><figure class=\"description-media\"><img src=\"assets/jira-media/CORE-14967/780168-image-20261109-224941.png\" alt=\"image-20261109-224941.png\" loading=\"lazy\"><figcaption>image-20261109-224941.png</figcaption></figure></div></li><li><p>$0 due online tee time </p></li><li><p>Commerce transaction</p></li></ul><p>Actual:</p><ul><li><p>Transaction submits with CRMTeeTimeReservation.CreditCardId=-1</p></li><li><p>CRMTeeTimeReservationDetail.PaymentType=9</p></li><li><p>ReservationMetadata does not contain TypeId 87 or 81</p></li><li><p>The reservation does not show in the No Show Incidents as available for submission</p></li></ul><p>Expected</p><ul><li><p>If commerce passes the API payment details, we should accept them and store them in the applicable location</p><ul><li><p>We should not ignore the data just because credit card was not required</p></li></ul></li><li><p>CreditCardId != -1</p></li><li><p>PaymentType=19</p></li><li><p>ReservationMetadata should have 87 or 81</p></li><li><p>Ultimate goal is for the reservation to show as available in No Show Incidents</p></li></ul>",
+        "descriptionImageCount": 2,
+        "descriptionVideoCount": 0,
+        "descriptionMediaCount": 2,
+        "commentCount": 0,
+        "comments": [],
+        "lastCommentUrl": "",
+        "lastCommentDisplay": "",
+        "lastCommentAuthor": "",
+        "testChecklist": null,
+        "type": "Bug",
+        "isSubtask": false,
+        "status": "Development",
+        "priority": "P1",
+        "assignee": "Andrew Horvat",
+        "assigneeAccountId": "712020:d714b2a6-3491-46da-89f1-9777e2d1ab70",
+        "assigneeAvatarUrl": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:d714b2a6-3491-46da-89f1-9777e2d1ab70/25dedc4a-09d9-4ec9-945c-34d31d771711/32",
+        "assignedDeveloper": "Andrew Horvat",
+        "assignedDeveloperAccountId": "712020:d714b2a6-3491-46da-89f1-9777e2d1ab70",
+        "assignedDeveloperAvatarUrl": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:d714b2a6-3491-46da-89f1-9777e2d1ab70/25dedc4a-09d9-4ec9-945c-34d31d771711/32",
+        "updated": "2026-12-01T10:39:06.571-0500",
+        "updatedDisplay": "Dec 1, 2026, 10:39 AM",
+        "created": "2026-11-09T17:48:13.860-0500",
+        "createdDisplay": "Nov 9, 2026, 5:48 PM",
+        "components": [],
+        "fixVersions": [],
+        "sprints": [
+          {
+            "name": "2026.8"
+          }
+        ],
+        "sprintNames": [
+          "2026.8"
+        ],
+        "resolution": "",
+        "parent": {
+          "key": "CORE-14268",
+          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
+          "summary": "OpEx",
+          "description": "",
+          "type": "Epic",
+          "status": "Backlog",
+          "priority": "None"
+        }
+      },
+      {
+        "key": "CORE-14987",
+        "url": "https://golfnow.atlassian.net/browse/CORE-14987",
+        "summary": "More SFMC data points to add to transactional email payload",
+        "description": "",
+        "descriptionHtml": "",
+        "descriptionImageCount": 0,
+        "descriptionVideoCount": 0,
+        "descriptionMediaCount": 0,
+        "commentCount": 0,
+        "comments": [],
+        "lastCommentUrl": "",
+        "lastCommentDisplay": "",
+        "lastCommentAuthor": "",
+        "testChecklist": null,
+        "type": "Story",
+        "isSubtask": false,
+        "status": "Pre Planning",
+        "priority": "P2",
+        "assignee": "Alex Wulff",
+        "assigneeAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
+        "assigneeAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
+        "assignedDeveloper": "Unassigned",
+        "assignedDeveloperAccountId": "",
+        "assignedDeveloperAvatarUrl": "",
+        "updated": "2026-12-01T10:38:52.123-0500",
+        "updatedDisplay": "Dec 1, 2026, 10:38 AM",
+        "created": "2026-11-17T12:37:55.449-0500",
+        "createdDisplay": "Nov 17, 2026, 12:37 PM",
+        "components": [],
+        "fixVersions": [],
+        "sprints": [
+          {
+            "name": "2026.8"
+          }
+        ],
+        "sprintNames": [
+          "2026.8"
+        ],
+        "resolution": "",
+        "parent": {
+          "key": "CORE-14268",
+          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
+          "summary": "OpEx",
+          "description": "",
+          "type": "Epic",
+          "status": "Backlog",
+          "priority": "None"
+        }
+      },
+      {
         "key": "CORE-14878",
         "url": "https://golfnow.atlassian.net/browse/CORE-14878",
         "summary": "Cancel Assist Cases Not Being Created as Expected",
@@ -8531,56 +8631,6 @@
         "updatedDisplay": "Nov 30, 2026, 11:03 PM",
         "created": "2026-11-30T23:00:38.946-0500",
         "createdDisplay": "Nov 30, 2026, 11:00 PM",
-        "components": [],
-        "fixVersions": [],
-        "sprints": [
-          {
-            "name": "2026.8"
-          }
-        ],
-        "sprintNames": [
-          "2026.8"
-        ],
-        "resolution": "",
-        "parent": {
-          "key": "CORE-14268",
-          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
-          "summary": "OpEx",
-          "description": "",
-          "type": "Epic",
-          "status": "Backlog",
-          "priority": "None"
-        }
-      },
-      {
-        "key": "CORE-14987",
-        "url": "https://golfnow.atlassian.net/browse/CORE-14987",
-        "summary": "More SFMC data points to add to transactional email payload",
-        "description": "",
-        "descriptionHtml": "",
-        "descriptionImageCount": 0,
-        "descriptionVideoCount": 0,
-        "descriptionMediaCount": 0,
-        "commentCount": 0,
-        "comments": [],
-        "lastCommentUrl": "",
-        "lastCommentDisplay": "",
-        "lastCommentAuthor": "",
-        "testChecklist": null,
-        "type": "Story",
-        "isSubtask": false,
-        "status": "Pre Planning",
-        "priority": "P2",
-        "assignee": "Unassigned",
-        "assigneeAccountId": "",
-        "assigneeAvatarUrl": "",
-        "assignedDeveloper": "Unassigned",
-        "assignedDeveloperAccountId": "",
-        "assignedDeveloperAvatarUrl": "",
-        "updated": "2026-11-30T17:54:01.863-0500",
-        "updatedDisplay": "Nov 30, 2026, 5:54 PM",
-        "created": "2026-11-17T12:37:55.449-0500",
-        "createdDisplay": "Nov 17, 2026, 12:37 PM",
         "components": [],
         "fixVersions": [],
         "sprints": [
@@ -9087,56 +9137,6 @@
         "updatedDisplay": "Nov 30, 2026, 10:52 AM",
         "created": "2026-11-25T06:38:29.670-0500",
         "createdDisplay": "Nov 25, 2026, 6:38 AM",
-        "components": [],
-        "fixVersions": [],
-        "sprints": [
-          {
-            "name": "2026.8"
-          }
-        ],
-        "sprintNames": [
-          "2026.8"
-        ],
-        "resolution": "",
-        "parent": {
-          "key": "CORE-14268",
-          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
-          "summary": "OpEx",
-          "description": "",
-          "type": "Epic",
-          "status": "Backlog",
-          "priority": "None"
-        }
-      },
-      {
-        "key": "CORE-14967",
-        "url": "https://golfnow.atlassian.net/browse/CORE-14967",
-        "summary": "Commerce transactions are not storing credit card data when $0 due online",
-        "description": "Commerce bookings with the below configuration block No Shows from being submitted.\n\nSteps to recreate:\n\n- Owner configured to not require credit card\n\n- GolfCourse (rate set) configured to inherit from Owner\n\n- $0 due online tee time\n\n- Commerce transaction\n\nActual:\n\n- Transaction submits with CRMTeeTimeReservation.CreditCardId=-1\n\n- CRMTeeTimeReservationDetail.PaymentType=9\n\n- ReservationMetadata does not contain TypeId 87 or 81\n\n- The reservation does not show in the No Show Incidents as available for submission\n\nExpected\n\n- If commerce passes the API payment details, we should accept them and store them in the applicable location\n\n- We should not ignore the data just because credit card was not required\n\n- CreditCardId != -1\n\n- PaymentType=19\n\n- ReservationMetadata should have 87 or 81\n\n- Ultimate goal is for the reservation to show as available in No Show Incidents",
-        "descriptionHtml": "<p>Commerce bookings with the below configuration block No Shows from being submitted. </p><p><strong>Steps to recreate:</strong></p><ul><li><p>Owner configured to not require credit card</p><div class=\"description-media-group\"><figure class=\"description-media\"><img src=\"assets/jira-media/CORE-14967/780167-image-20261109-224914.png\" alt=\"image-20261109-224914.png\" loading=\"lazy\"><figcaption>image-20261109-224914.png</figcaption></figure></div></li><li><p>GolfCourse (rate set) configured to inherit from Owner</p><div class=\"description-media-group\"><figure class=\"description-media\"><img src=\"assets/jira-media/CORE-14967/780168-image-20261109-224941.png\" alt=\"image-20261109-224941.png\" loading=\"lazy\"><figcaption>image-20261109-224941.png</figcaption></figure></div></li><li><p>$0 due online tee time </p></li><li><p>Commerce transaction</p></li></ul><p>Actual:</p><ul><li><p>Transaction submits with CRMTeeTimeReservation.CreditCardId=-1</p></li><li><p>CRMTeeTimeReservationDetail.PaymentType=9</p></li><li><p>ReservationMetadata does not contain TypeId 87 or 81</p></li><li><p>The reservation does not show in the No Show Incidents as available for submission</p></li></ul><p>Expected</p><ul><li><p>If commerce passes the API payment details, we should accept them and store them in the applicable location</p><ul><li><p>We should not ignore the data just because credit card was not required</p></li></ul></li><li><p>CreditCardId != -1</p></li><li><p>PaymentType=19</p></li><li><p>ReservationMetadata should have 87 or 81</p></li><li><p>Ultimate goal is for the reservation to show as available in No Show Incidents</p></li></ul>",
-        "descriptionImageCount": 2,
-        "descriptionVideoCount": 0,
-        "descriptionMediaCount": 2,
-        "commentCount": 0,
-        "comments": [],
-        "lastCommentUrl": "",
-        "lastCommentDisplay": "",
-        "lastCommentAuthor": "",
-        "testChecklist": null,
-        "type": "Bug",
-        "isSubtask": false,
-        "status": "Development",
-        "priority": "P1",
-        "assignee": "Andrew Horvat",
-        "assigneeAccountId": "712020:d714b2a6-3491-46da-89f1-9777e2d1ab70",
-        "assigneeAvatarUrl": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:d714b2a6-3491-46da-89f1-9777e2d1ab70/25dedc4a-09d9-4ec9-945c-34d31d771711/32",
-        "assignedDeveloper": "Andrew Horvat",
-        "assignedDeveloperAccountId": "712020:d714b2a6-3491-46da-89f1-9777e2d1ab70",
-        "assignedDeveloperAvatarUrl": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:d714b2a6-3491-46da-89f1-9777e2d1ab70/25dedc4a-09d9-4ec9-945c-34d31d771711/32",
-        "updated": "2026-11-30T08:48:29.135-0500",
-        "updatedDisplay": "Nov 30, 2026, 8:48 AM",
-        "created": "2026-11-09T17:48:13.860-0500",
-        "createdDisplay": "Nov 9, 2026, 5:48 PM",
         "components": [],
         "fixVersions": [],
         "sprints": [
@@ -46063,13 +46063,13 @@
   "calendarMenu": {
     "schemaVersion": "hq-calendar/v1",
     "refreshSeconds": 300,
-    "pulledAt": "2026-12-01T15:37:16.367Z",
-    "pulledAtDisplay": "Dec 1, 2026, 10:37 AM",
+    "pulledAt": "2026-12-01T15:41:22.421Z",
+    "pulledAtDisplay": "Dec 1, 2026, 10:41 AM",
     "window": {
-      "start": "2026-10-17T15:37:16.367Z",
-      "end": "2027-05-30T15:37:16.367Z",
-      "startDisplay": "Oct 17, 2026, 11:37 AM",
-      "endDisplay": "May 30, 2027, 11:37 AM"
+      "start": "2026-10-17T15:41:22.420Z",
+      "end": "2027-05-30T15:41:22.420Z",
+      "startDisplay": "Oct 17, 2026, 11:41 AM",
+      "endDisplay": "May 30, 2027, 11:41 AM"
     },
     "defaultSourceId": "gn-releases",
     "duplicateSourceUrls": false,
@@ -46082,7 +46082,7 @@
         "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases",
         "description": "Default GN Releases Confluence Team Calendar.",
         "status": "loaded",
-        "pulledAt": "2026-12-01T15:37:19.355Z",
+        "pulledAt": "2026-12-01T15:41:24.367Z",
         "eventCount": 80,
         "events": [
           {
@@ -46460,40 +46460,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20261026T193601Z-1177941235@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "TN001 - v100.62",
-            "start": "2026-11-17T00:00:00.000Z",
-            "end": "2026-11-18T00:00:00.000Z",
-            "startDate": "2026-11-17",
-            "endDate": "2026-11-18",
-            "startDisplay": "Nov 17, 2026",
-            "endDisplay": "Nov 18, 2026",
-            "allDay": true,
-            "type": "Pro Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
-            "id": "20260827T134239Z--1637603159@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "TN000 - v100.62",
-            "start": "2026-11-17T00:00:00.000Z",
-            "end": "2026-11-18T00:00:00.000Z",
-            "startDate": "2026-11-17",
-            "endDate": "2026-11-18",
-            "startDisplay": "Nov 17, 2026",
-            "endDisplay": "Nov 18, 2026",
-            "allDay": true,
-            "type": "Pro Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20260115T221727Z-1802707895@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -46523,6 +46489,40 @@
             "endDisplay": "Nov 18, 2026",
             "allDay": true,
             "type": "Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20261026T193601Z-1177941235@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "TN001 - v100.62",
+            "start": "2026-11-17T00:00:00.000Z",
+            "end": "2026-11-18T00:00:00.000Z",
+            "startDate": "2026-11-17",
+            "endDate": "2026-11-18",
+            "startDisplay": "Nov 17, 2026",
+            "endDisplay": "Nov 18, 2026",
+            "allDay": true,
+            "type": "Pro Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260827T134239Z--1637603159@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "TN000 - v100.62",
+            "start": "2026-11-17T00:00:00.000Z",
+            "end": "2026-11-18T00:00:00.000Z",
+            "startDate": "2026-11-17",
+            "endDate": "2026-11-18",
+            "startDisplay": "Nov 17, 2026",
+            "endDisplay": "Nov 18, 2026",
+            "allDay": true,
+            "type": "Pro Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47021,23 +47021,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20260827T134311Z--1073635477@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "v100.64",
-            "start": "2027-01-06T00:00:00.000Z",
-            "end": "2027-01-07T00:00:00.000Z",
-            "startDate": "2027-01-06",
-            "endDate": "2027-01-07",
-            "startDisplay": "Jan 6, 2027",
-            "endDisplay": "Jan 7, 2027",
-            "allDay": true,
-            "type": "Pro Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20260824T123047Z--1465725421@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47050,6 +47033,23 @@
             "endDisplay": "Jan 7, 2027",
             "allDay": true,
             "type": "Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260827T134311Z--1073635477@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "v100.64",
+            "start": "2027-01-06T00:00:00.000Z",
+            "end": "2027-01-07T00:00:00.000Z",
+            "startDate": "2027-01-06",
+            "endDate": "2027-01-07",
+            "startDisplay": "Jan 6, 2027",
+            "endDisplay": "Jan 7, 2027",
+            "allDay": true,
+            "type": "Pro Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47157,23 +47157,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20260827T134343Z--5677480@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "v100.66",
-            "start": "2027-02-02T00:00:00.000Z",
-            "end": "2027-02-03T00:00:00.000Z",
-            "startDate": "2027-02-02",
-            "endDate": "2027-02-03",
-            "startDisplay": "Feb 2, 2027",
-            "endDisplay": "Feb 3, 2027",
-            "allDay": true,
-            "type": "Pro Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20261020T201249Z-1327354608@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47186,6 +47169,23 @@
             "endDisplay": "Feb 10, 2027",
             "allDay": true,
             "type": "Scheduled Maintenance",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260827T134343Z--5677480@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "v100.66",
+            "start": "2027-02-02T00:00:00.000Z",
+            "end": "2027-02-03T00:00:00.000Z",
+            "startDate": "2027-02-02",
+            "endDate": "2027-02-03",
+            "startDisplay": "Feb 2, 2027",
+            "endDisplay": "Feb 3, 2027",
+            "allDay": true,
+            "type": "Pro Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47451,10 +47451,10 @@
     ]
   },
   "pullDiff": {
-    "previousPulledAt": "2026-12-01T15:34:20.189Z",
-    "previousPulledAtDisplay": "Dec 1, 2026, 10:34 AM",
-    "currentPulledAt": "2026-12-01T15:39:26.664Z",
-    "currentPulledAtDisplay": "Dec 1, 2026, 10:39 AM",
+    "previousPulledAt": "2026-12-01T15:39:26.664Z",
+    "previousPulledAtDisplay": "Dec 1, 2026, 10:39 AM",
+    "currentPulledAt": "2026-12-01T15:43:14.030Z",
+    "currentPulledAtDisplay": "Dec 1, 2026, 10:43 AM",
     "isBaseline": false,
     "added": [],
     "removed": [],
@@ -47462,6 +47462,17 @@
     "statusChanges": []
   },
   "pullHistory": [
+    {
+      "previousPulledAt": "2026-12-01T15:39:26.664Z",
+      "previousPulledAtDisplay": "Dec 1, 2026, 10:39 AM",
+      "currentPulledAt": "2026-12-01T15:43:14.030Z",
+      "currentPulledAtDisplay": "Dec 1, 2026, 10:43 AM",
+      "isBaseline": false,
+      "added": [],
+      "removed": [],
+      "updated": [],
+      "statusChanges": []
+    },
     {
       "previousPulledAt": "2026-12-01T15:34:20.189Z",
       "previousPulledAtDisplay": "Dec 1, 2026, 10:34 AM",
@@ -49293,17 +49304,6 @@
       "previousPulledAtDisplay": "Nov 30, 2026, 8:34 PM",
       "currentPulledAt": "2026-12-01T01:38:05.203Z",
       "currentPulledAtDisplay": "Nov 30, 2026, 8:38 PM",
-      "isBaseline": false,
-      "added": [],
-      "removed": [],
-      "updated": [],
-      "statusChanges": []
-    },
-    {
-      "previousPulledAt": "2026-12-01T01:28:02.931Z",
-      "previousPulledAtDisplay": "Nov 30, 2026, 8:28 PM",
-      "currentPulledAt": "2026-12-01T01:34:01.939Z",
-      "currentPulledAtDisplay": "Nov 30, 2026, 8:34 PM",
       "isBaseline": false,
       "added": [],
       "removed": [],
