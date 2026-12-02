@@ -4,8 +4,8 @@
   "dashboardVersion": "v1.11.3",
   "siteUrl": "https://golfnow.atlassian.net",
   "jql": "fixVersion = \"v3001.124.0\" ORDER BY updated DESC",
-  "pulledAt": "2026-12-02T19:24:22.019Z",
-  "pulledAtDisplay": "Dec 2, 2026, 2:24 PM",
+  "pulledAt": "2026-12-02T19:29:19.187Z",
+  "pulledAtDisplay": "Dec 2, 2026, 2:29 PM",
   "total": 24,
   "issues": [
     {
@@ -1809,8 +1809,8 @@
     "queryDescription": "Jira board \"GN Core Platform\" sprint \"2026.8\"",
     "jql": "project = \"CORE\" AND Sprint = \"2026.8\"",
     "jiraFilterUrl": "https://golfnow.atlassian.net/jira/software/c/projects/CORE/boards/75",
-    "pulledAt": "2026-12-02T19:24:22.019Z",
-    "pulledAtDisplay": "Dec 2, 2026, 2:24 PM",
+    "pulledAt": "2026-12-02T19:29:19.187Z",
+    "pulledAtDisplay": "Dec 2, 2026, 2:29 PM",
     "total": 591,
     "mainTotal": 561,
     "subtaskTotal": 30,
@@ -45293,6 +45293,56 @@
         }
       },
       {
+        "key": "B2C-21",
+        "url": "https://golfnow.atlassian.net/browse/B2C-21",
+        "summary": "Loyalty - Points for Actions",
+        "description": "The business would like to assign additional Loyalty points based on various actions such as watching a video, completing a competition, referring a friend, reactivating GolfPass, etc. This ticket is to ensure we ‘future proof’ our systems and processes to be able to handle these various requests.",
+        "descriptionHtml": "<p>The business would like to assign additional Loyalty points based on various actions such as watching a video, completing a competition, referring a friend, reactivating GolfPass, etc. This ticket is to ensure we ‘future proof’ our systems and processes to be able to handle these various requests.</p>",
+        "descriptionImageCount": 0,
+        "descriptionVideoCount": 0,
+        "descriptionMediaCount": 0,
+        "commentCount": 0,
+        "comments": [],
+        "lastCommentUrl": "",
+        "lastCommentDisplay": "",
+        "lastCommentAuthor": "",
+        "testChecklist": null,
+        "type": "Epic",
+        "isSubtask": false,
+        "status": "Selected for Development",
+        "priority": "Normal",
+        "assignee": "Unassigned",
+        "assigneeAccountId": "",
+        "assigneeAvatarUrl": "",
+        "assignedDeveloper": "Unassigned",
+        "assignedDeveloperAccountId": "",
+        "assignedDeveloperAvatarUrl": "",
+        "updated": "2026-12-02T14:25:43.186-0500",
+        "updatedDisplay": "Dec 2, 2026, 2:25 PM",
+        "created": "2024-03-04T10:52:20.837-0500",
+        "createdDisplay": "Mar 4, 2024, 10:52 AM",
+        "components": [],
+        "fixVersions": [],
+        "sprints": [
+          {
+            "name": "2026.8"
+          }
+        ],
+        "sprintNames": [
+          "2026.8"
+        ],
+        "resolution": "",
+        "parent": {
+          "key": "B2C-22",
+          "url": "https://golfnow.atlassian.net/browse/B2C-22",
+          "summary": "Loyalty Consolidation and Refactor",
+          "description": "",
+          "type": "Initiative",
+          "status": "Proposed",
+          "priority": "None"
+        }
+      },
+      {
         "key": "CORE-14360",
         "url": "https://golfnow.atlassian.net/browse/CORE-14360",
         "summary": "Payment Processing Setup",
@@ -46037,56 +46087,6 @@
         "parent": null
       },
       {
-        "key": "B2C-21",
-        "url": "https://golfnow.atlassian.net/browse/B2C-21",
-        "summary": "Loyalty - Points for Actions",
-        "description": "The business would like to assign additional Loyalty points based on various actions such as watching a video, completing a competition, referring a friend, reactivating GolfPass, etc. This ticket is to ensure we ‘future proof’ our systems and processes to be able to handle these various requests.",
-        "descriptionHtml": "<p>The business would like to assign additional Loyalty points based on various actions such as watching a video, completing a competition, referring a friend, reactivating GolfPass, etc. This ticket is to ensure we ‘future proof’ our systems and processes to be able to handle these various requests.</p>",
-        "descriptionImageCount": 0,
-        "descriptionVideoCount": 0,
-        "descriptionMediaCount": 0,
-        "commentCount": 0,
-        "comments": [],
-        "lastCommentUrl": "",
-        "lastCommentDisplay": "",
-        "lastCommentAuthor": "",
-        "testChecklist": null,
-        "type": "Epic",
-        "isSubtask": false,
-        "status": "Selected for Development",
-        "priority": "Normal",
-        "assignee": "Unassigned",
-        "assigneeAccountId": "",
-        "assigneeAvatarUrl": "",
-        "assignedDeveloper": "Unassigned",
-        "assignedDeveloperAccountId": "",
-        "assignedDeveloperAvatarUrl": "",
-        "updated": "2025-12-03T10:32:55.514-0500",
-        "updatedDisplay": "Dec 3, 2025, 10:32 AM",
-        "created": "2024-03-04T10:52:20.837-0500",
-        "createdDisplay": "Mar 4, 2024, 10:52 AM",
-        "components": [],
-        "fixVersions": [],
-        "sprints": [
-          {
-            "name": "2026.8"
-          }
-        ],
-        "sprintNames": [
-          "2026.8"
-        ],
-        "resolution": "",
-        "parent": {
-          "key": "B2C-22",
-          "url": "https://golfnow.atlassian.net/browse/B2C-22",
-          "summary": "Loyalty Consolidation and Refactor",
-          "description": "",
-          "type": "Initiative",
-          "status": "Proposed",
-          "priority": "None"
-        }
-      },
-      {
         "key": "B2C-61",
         "url": "https://golfnow.atlassian.net/browse/B2C-61",
         "summary": "Compete - USGA GPA Phase II",
@@ -46141,13 +46141,13 @@
   "calendarMenu": {
     "schemaVersion": "hq-calendar/v1",
     "refreshSeconds": 300,
-    "pulledAt": "2026-12-02T19:21:34.503Z",
-    "pulledAtDisplay": "Dec 2, 2026, 2:21 PM",
+    "pulledAt": "2026-12-02T19:26:33.434Z",
+    "pulledAtDisplay": "Dec 2, 2026, 2:26 PM",
     "window": {
-      "start": "2026-10-18T19:21:34.503Z",
-      "end": "2027-05-31T19:21:34.503Z",
-      "startDisplay": "Oct 18, 2026, 3:21 PM",
-      "endDisplay": "May 31, 2027, 3:21 PM"
+      "start": "2026-10-18T19:26:33.433Z",
+      "end": "2027-05-31T19:26:33.433Z",
+      "startDisplay": "Oct 18, 2026, 3:26 PM",
+      "endDisplay": "May 31, 2027, 3:26 PM"
     },
     "defaultSourceId": "gn-releases",
     "duplicateSourceUrls": false,
@@ -46160,7 +46160,7 @@
         "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases",
         "description": "Default GN Releases Confluence Team Calendar.",
         "status": "loaded",
-        "pulledAt": "2026-12-02T19:21:37.418Z",
+        "pulledAt": "2026-12-02T19:26:36.372Z",
         "eventCount": 80,
         "events": [
           {
@@ -47529,10 +47529,10 @@
     ]
   },
   "pullDiff": {
-    "previousPulledAt": "2026-12-02T19:19:42.178Z",
-    "previousPulledAtDisplay": "Dec 2, 2026, 2:19 PM",
-    "currentPulledAt": "2026-12-02T19:24:22.019Z",
-    "currentPulledAtDisplay": "Dec 2, 2026, 2:24 PM",
+    "previousPulledAt": "2026-12-02T19:24:22.019Z",
+    "previousPulledAtDisplay": "Dec 2, 2026, 2:24 PM",
+    "currentPulledAt": "2026-12-02T19:29:19.187Z",
+    "currentPulledAtDisplay": "Dec 2, 2026, 2:29 PM",
     "isBaseline": false,
     "added": [],
     "removed": [],
@@ -47540,6 +47540,17 @@
     "statusChanges": []
   },
   "pullHistory": [
+    {
+      "previousPulledAt": "2026-12-02T19:24:22.019Z",
+      "previousPulledAtDisplay": "Dec 2, 2026, 2:24 PM",
+      "currentPulledAt": "2026-12-02T19:29:19.187Z",
+      "currentPulledAtDisplay": "Dec 2, 2026, 2:29 PM",
+      "isBaseline": false,
+      "added": [],
+      "removed": [],
+      "updated": [],
+      "statusChanges": []
+    },
     {
       "previousPulledAt": "2026-12-02T19:19:42.178Z",
       "previousPulledAtDisplay": "Dec 2, 2026, 2:19 PM",
@@ -49371,17 +49382,6 @@
       "previousPulledAtDisplay": "Dec 2, 2026, 12:13 AM",
       "currentPulledAt": "2026-12-02T05:19:18.399Z",
       "currentPulledAtDisplay": "Dec 2, 2026, 12:19 AM",
-      "isBaseline": false,
-      "added": [],
-      "removed": [],
-      "updated": [],
-      "statusChanges": []
-    },
-    {
-      "previousPulledAt": "2026-12-02T05:08:43.891Z",
-      "previousPulledAtDisplay": "Dec 2, 2026, 12:08 AM",
-      "currentPulledAt": "2026-12-02T05:13:49.704Z",
-      "currentPulledAtDisplay": "Dec 2, 2026, 12:13 AM",
       "isBaseline": false,
       "added": [],
       "removed": [],
