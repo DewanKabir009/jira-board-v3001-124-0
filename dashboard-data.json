@@ -4,8 +4,8 @@
   "dashboardVersion": "v1.11.3",
   "siteUrl": "https://golfnow.atlassian.net",
   "jql": "fixVersion = \"v3001.124.0\" ORDER BY updated DESC",
-  "pulledAt": "2026-12-02T20:58:34.640Z",
-  "pulledAtDisplay": "Dec 2, 2026, 3:58 PM",
+  "pulledAt": "2026-12-02T21:03:02.577Z",
+  "pulledAtDisplay": "Dec 2, 2026, 4:03 PM",
   "total": 24,
   "issues": [
     {
@@ -1809,8 +1809,8 @@
     "queryDescription": "Jira board \"GN Core Platform\" sprint \"2026.8\"",
     "jql": "project = \"CORE\" AND Sprint = \"2026.8\"",
     "jiraFilterUrl": "https://golfnow.atlassian.net/jira/software/c/projects/CORE/boards/75",
-    "pulledAt": "2026-12-02T20:58:34.640Z",
-    "pulledAtDisplay": "Dec 2, 2026, 3:58 PM",
+    "pulledAt": "2026-12-02T21:03:02.577Z",
+    "pulledAtDisplay": "Dec 2, 2026, 4:03 PM",
     "total": 592,
     "mainTotal": 562,
     "subtaskTotal": 30,
@@ -8109,9 +8109,9 @@
       {
         "key": "CORE-15031",
         "url": "https://golfnow.atlassian.net/browse/CORE-15031",
-        "summary": "GNC Promo Campaigns | Filter facilities by included and excluded tags",
-        "description": "Goal\n\nAllow marketing users to target promo code campaigns using facility tags, including facilities that match selected tags and excluding facilities that match other tags.\n\n---\nProblem\n\nPromo code campaign setup does not provide a tag-based way to include or exclude facilities. Marketing must select facilities individually or use broader targeting, which makes campaigns harder to manage as facility groups change.\n\n---\nBusiness Impact\n\n- Reduces manual facility selection for campaigns.\n\n- Helps marketing target campaigns consistently as facility tags change.\n\n- Prevents campaigns from reaching facilities that should be excluded.\n\n---\nAcceptance Criteria\n\n- A campaign creator can select one or more facility tags to include.\n\n- A campaign creator can select one or more facility tags to exclude.\n\n- Facilities matching at least one included tag are eligible, and any excluded tag takes precedence.\n\n- The campaign preview or selected-facility list reflects the include and exclude filters before saving.\n\n- With no tag filters selected, campaign facility targeting behaves as it does today.\n\n- Saved campaign targeting is applied consistently wherever the campaign's facilities are used.\n\n---\nTechnical Details\n\nImplement tag-based facility filtering in GNC promo code campaign setup; confirm the available facility-tag source and campaign targeting flow during refinement.",
-        "descriptionHtml": "<h3>Goal</h3><p>Allow marketing users to target promo code campaigns using facility tags, including facilities that match selected tags and excluding facilities that match other tags.</p><hr><h3>Problem</h3><p>Promo code campaign setup does not provide a tag-based way to include or exclude facilities. Marketing must select facilities individually or use broader targeting, which makes campaigns harder to manage as facility groups change.</p><hr><h3>Business Impact</h3><ul><li><p>Reduces manual facility selection for campaigns.</p></li><li><p>Helps marketing target campaigns consistently as facility tags change.</p></li><li><p>Prevents campaigns from reaching facilities that should be excluded.</p></li></ul><hr><h3>Acceptance Criteria</h3><ul><li><p>A campaign creator can select one or more facility tags to include.</p></li><li><p>A campaign creator can select one or more facility tags to exclude.</p></li><li><p>Facilities matching at least one included tag are eligible, and any excluded tag takes precedence.</p></li><li><p>The campaign preview or selected-facility list reflects the include and exclude filters before saving.</p></li><li><p>With no tag filters selected, campaign facility targeting behaves as it does today.</p></li><li><p>Saved campaign targeting is applied consistently wherever the campaign's facilities are used.</p></li></ul><hr><h3>Technical Details</h3><p>Implement tag-based facility filtering in GNC promo code campaign setup; confirm the available facility-tag source and campaign targeting flow during refinement.</p>",
+        "summary": "GNC Promo Codes | Include and exclude facilities by tag",
+        "description": "Goal\n\nAllow the pricing team to use facility tags as inclusive and exclusive restrictions when creating or editing promo codes in GNC.\n\n---\nProblem\n\nPricing can narrow a promotion with existing inclusive restrictions, but cannot exclude a group of facilities by tag. For example, Troon facilities can use some promo codes they should not; an exclusive Troon tag would allow pricing to remove them from an otherwise eligible set.\n\n---\nScope\n\n- Support Admin > Promo Codes, Course Promo Codes Trade, and Promo Codes Course and Trade.\n\n- Add facility tag inclusion and exclusion to the existing restriction workflow.\n\n- Support inclusion alone, exclusion alone, and both together with existing restrictions.\n\n---\nAcceptance Criteria\n\n- Pricing can select and save one or more included facility tags and reopen them for editing.\n\n- Pricing can select and save one or more excluded facility tags and reopen them for editing.\n\n- An excluded tag prevents redemption even when another restriction includes the facility.\n\n- Existing inclusive restrictions can narrow a promotion while an excluded Troon tag blocks matching facilities.\n\n- Included and excluded tag restrictions work together on each applicable page for course and trade promotions.\n\n- Existing promotions without tag restrictions retain their current behavior.\n\n- Promoted campaign display and promo redemption agree on eligibility for matching facilities.\n\n---\nTechnical Notes\n\n- GNC PromotionRestrictions.cshtml and PromotionRestrictionTypeSelectWidget.js contain existing facility set controls; override restrictions have a separate view.\n\n- Loyalty RulesEngine registers facility inclusion and exclusion predicates; the exclusion predicate compares GolfFacilityId against saved facility IDs.\n\n- GolfCourse service exposes facility tag lookup and facility-to-tag mapping; confirm the correct tag source and Troon coverage.\n\n- Trace all applicable save, validation, promoted campaign cache and redemption paths before selecting an implementation.\n\n---\nDecisions for Refinement\n\n- Confirm whether tag membership is evaluated dynamically or captured when the promotion is saved, including cache refresh timing.\n\n- Confirm how multiple included tags combine with existing inclusive facility and course restrictions.\n\n- Confirm whether product benefit overrides need equivalent tag restrictions and how missing or unavailable tag data is handled.",
+        "descriptionHtml": "<h3>Goal</h3><p>Allow the pricing team to use facility tags as inclusive and exclusive restrictions when creating or editing promo codes in GNC.</p><hr><h3>Problem</h3><p>Pricing can narrow a promotion with existing inclusive restrictions, but cannot exclude a group of facilities by tag. For example, Troon facilities can use some promo codes they should not; an exclusive Troon tag would allow pricing to remove them from an otherwise eligible set.</p><hr><h3>Scope</h3><ul><li><p>Support Admin &gt; Promo Codes, Course Promo Codes Trade, and Promo Codes Course and Trade.</p></li><li><p>Add facility tag inclusion and exclusion to the existing restriction workflow.</p></li><li><p>Support inclusion alone, exclusion alone, and both together with existing restrictions.</p></li></ul><hr><h3>Acceptance Criteria</h3><ul><li><p>Pricing can select and save one or more included facility tags and reopen them for editing.</p></li><li><p>Pricing can select and save one or more excluded facility tags and reopen them for editing.</p></li><li><p>An excluded tag prevents redemption even when another restriction includes the facility.</p></li><li><p>Existing inclusive restrictions can narrow a promotion while an excluded Troon tag blocks matching facilities.</p></li><li><p>Included and excluded tag restrictions work together on each applicable page for course and trade promotions.</p></li><li><p>Existing promotions without tag restrictions retain their current behavior.</p></li><li><p>Promoted campaign display and promo redemption agree on eligibility for matching facilities.</p></li></ul><hr><h3>Technical Notes</h3><ul><li><p>GNC PromotionRestrictions.cshtml and PromotionRestrictionTypeSelectWidget.js contain existing facility set controls; override restrictions have a separate view.</p></li><li><p>Loyalty RulesEngine registers facility inclusion and exclusion predicates; the exclusion predicate compares GolfFacilityId against saved facility IDs.</p></li><li><p>GolfCourse service exposes facility tag lookup and facility-to-tag mapping; confirm the correct tag source and Troon coverage.</p></li><li><p>Trace all applicable save, validation, promoted campaign cache and redemption paths before selecting an implementation.</p></li></ul><hr><h3>Decisions for Refinement</h3><ul><li><p>Confirm whether tag membership is evaluated dynamically or captured when the promotion is saved, including cache refresh timing.</p></li><li><p>Confirm how multiple included tags combine with existing inclusive facility and course restrictions.</p></li><li><p>Confirm whether product benefit overrides need equivalent tag restrictions and how missing or unavailable tag data is handled.</p></li></ul>",
         "descriptionImageCount": 0,
         "descriptionVideoCount": 0,
         "descriptionMediaCount": 0,
@@ -8131,8 +8131,8 @@
         "assignedDeveloper": "Unassigned",
         "assignedDeveloperAccountId": "",
         "assignedDeveloperAvatarUrl": "",
-        "updated": "2026-12-02T15:55:45.942-0500",
-        "updatedDisplay": "Dec 2, 2026, 3:55 PM",
+        "updated": "2026-12-02T16:00:39.476-0500",
+        "updatedDisplay": "Dec 2, 2026, 4:00 PM",
         "created": "2026-12-02T15:55:42.789-0500",
         "createdDisplay": "Dec 2, 2026, 3:55 PM",
         "components": [],
@@ -46191,13 +46191,13 @@
   "calendarMenu": {
     "schemaVersion": "hq-calendar/v1",
     "refreshSeconds": 300,
-    "pulledAt": "2026-12-02T20:56:01.451Z",
-    "pulledAtDisplay": "Dec 2, 2026, 3:56 PM",
+    "pulledAt": "2026-12-02T21:01:01.895Z",
+    "pulledAtDisplay": "Dec 2, 2026, 4:01 PM",
     "window": {
-      "start": "2026-10-18T20:56:01.451Z",
-      "end": "2027-05-31T20:56:01.451Z",
-      "startDisplay": "Oct 18, 2026, 4:56 PM",
-      "endDisplay": "May 31, 2027, 4:56 PM"
+      "start": "2026-10-18T21:01:01.895Z",
+      "end": "2027-05-31T21:01:01.895Z",
+      "startDisplay": "Oct 18, 2026, 5:01 PM",
+      "endDisplay": "May 31, 2027, 5:01 PM"
     },
     "defaultSourceId": "gn-releases",
     "duplicateSourceUrls": false,
@@ -46210,7 +46210,7 @@
         "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases",
         "description": "Default GN Releases Confluence Team Calendar.",
         "status": "loaded",
-        "pulledAt": "2026-12-02T20:56:03.866Z",
+        "pulledAt": "2026-12-02T21:01:03.840Z",
         "eventCount": 80,
         "events": [
           {
@@ -47285,23 +47285,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20260827T134343Z--5677480@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "v100.66",
-            "start": "2027-02-02T00:00:00.000Z",
-            "end": "2027-02-03T00:00:00.000Z",
-            "startDate": "2027-02-02",
-            "endDate": "2027-02-03",
-            "startDisplay": "Feb 2, 2027",
-            "endDisplay": "Feb 3, 2027",
-            "allDay": true,
-            "type": "Pro Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20261020T201249Z-1327354608@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47314,6 +47297,23 @@
             "endDisplay": "Feb 10, 2027",
             "allDay": true,
             "type": "Scheduled Maintenance",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260827T134343Z--5677480@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "v100.66",
+            "start": "2027-02-02T00:00:00.000Z",
+            "end": "2027-02-03T00:00:00.000Z",
+            "startDate": "2027-02-02",
+            "endDate": "2027-02-03",
+            "startDisplay": "Feb 2, 2027",
+            "endDisplay": "Feb 3, 2027",
+            "allDay": true,
+            "type": "Pro Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47579,10 +47579,10 @@
     ]
   },
   "pullDiff": {
-    "previousPulledAt": "2026-12-02T20:53:36.698Z",
-    "previousPulledAtDisplay": "Dec 2, 2026, 3:53 PM",
-    "currentPulledAt": "2026-12-02T20:58:34.640Z",
-    "currentPulledAtDisplay": "Dec 2, 2026, 3:58 PM",
+    "previousPulledAt": "2026-12-02T20:58:34.640Z",
+    "previousPulledAtDisplay": "Dec 2, 2026, 3:58 PM",
+    "currentPulledAt": "2026-12-02T21:03:02.577Z",
+    "currentPulledAtDisplay": "Dec 2, 2026, 4:03 PM",
     "isBaseline": false,
     "added": [],
     "removed": [],
@@ -47590,6 +47590,17 @@
     "statusChanges": []
   },
   "pullHistory": [
+    {
+      "previousPulledAt": "2026-12-02T20:58:34.640Z",
+      "previousPulledAtDisplay": "Dec 2, 2026, 3:58 PM",
+      "currentPulledAt": "2026-12-02T21:03:02.577Z",
+      "currentPulledAtDisplay": "Dec 2, 2026, 4:03 PM",
+      "isBaseline": false,
+      "added": [],
+      "removed": [],
+      "updated": [],
+      "statusChanges": []
+    },
     {
       "previousPulledAt": "2026-12-02T20:53:36.698Z",
       "previousPulledAtDisplay": "Dec 2, 2026, 3:53 PM",
@@ -49421,17 +49432,6 @@
       "previousPulledAtDisplay": "Dec 2, 2026, 1:43 AM",
       "currentPulledAt": "2026-12-02T06:53:36.362Z",
       "currentPulledAtDisplay": "Dec 2, 2026, 1:53 AM",
-      "isBaseline": false,
-      "added": [],
-      "removed": [],
-      "updated": [],
-      "statusChanges": []
-    },
-    {
-      "previousPulledAt": "2026-12-02T06:38:08.742Z",
-      "previousPulledAtDisplay": "Dec 2, 2026, 1:38 AM",
-      "currentPulledAt": "2026-12-02T06:43:14.394Z",
-      "currentPulledAtDisplay": "Dec 2, 2026, 1:43 AM",
       "isBaseline": false,
       "added": [],
       "removed": [],
