@@ -4,8 +4,8 @@
   "dashboardVersion": "v1.11.3",
   "siteUrl": "https://golfnow.atlassian.net",
   "jql": "fixVersion = \"v3001.124.0\" ORDER BY updated DESC",
-  "pulledAt": "2026-12-03T12:22:49.399Z",
-  "pulledAtDisplay": "Dec 3, 2026, 7:22 AM",
+  "pulledAt": "2026-12-03T12:28:08.927Z",
+  "pulledAtDisplay": "Dec 3, 2026, 7:28 AM",
   "total": 24,
   "issues": [
     {
@@ -1809,8 +1809,8 @@
     "queryDescription": "Jira board \"GN Core Platform\" sprint \"2026.8\"",
     "jql": "project = \"CORE\" AND Sprint = \"2026.8\"",
     "jiraFilterUrl": "https://golfnow.atlassian.net/jira/software/c/projects/CORE/boards/75",
-    "pulledAt": "2026-12-03T12:22:49.399Z",
-    "pulledAtDisplay": "Dec 3, 2026, 7:22 AM",
+    "pulledAt": "2026-12-03T12:28:08.927Z",
+    "pulledAtDisplay": "Dec 3, 2026, 7:28 AM",
     "total": 593,
     "mainTotal": 563,
     "subtaskTotal": 30,
@@ -8140,12 +8140,12 @@
             "authorAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
             "created": "2026-12-03T07:18:03.389-0500",
             "createdDisplay": "Dec 3, 2026, 7:18 AM",
-            "updated": "2026-12-03T07:18:03.389-0500",
-            "updatedDisplay": "",
+            "updated": "2026-12-03T07:23:44.249-0500",
+            "updatedDisplay": "Dec 3, 2026, 7:23 AM",
             "hasMedia": false,
             "mediaCount": 0,
-            "body": "Test plan: Pro Agenda refund support\n\nThe full test plan is in gn-main at plans/CORE-14942-PROA-Refund-Tests.md, on the CORE-14998 branch (PR #2447). The plan of record is plans/CORE-14942-proa-improved-refund-support.md.\n\nSetup: a PROA facility in DEV with the Agenda sandbox; PROA:PartialRefundsEnabled off (the agreed scope); TeeSheetErrorLoggingEnabled = 1; the CORE-14999 DB patch applied. After each test, check the Agenda order (refunds and balance after refunds), the Agenda booking status, reservation metadata 55 and 92, Reservation.TeeSheetErrorLog, and GNC ReservationEdit.\n\nUnit tests (2026-12-03): Reservation service PROA suites 861 of 861 pass. GolfNow API 2.1 380 of 386 pass; the 6 failures come from the local environment. GNC 6 of 6 pass.\n\nAlready passed in the sandbox:\n\n- Full refund, sent to Agenda as EntireOrder, from each entry point:\n\n- GNC;\n\n- G1 internal/reservation/adjust;\n\n- the customer reservation-details PUT;\n\n- G1 internal/coursecancellation, including a booking the course had already cancelled.\n\n- Gift card refund. It is sent as a gift card.\n\n- Course share. Only the course's share is sent.\n\n- Refund without cancellation. The booking stays active at Agenda.\n\n- Partial refund with the setting off. It is refused before any money moves and the error shows in GNC. A full refund of the same order afterwards succeeds.\n\n- Partial refunds with the setting on:\n\n- a series of partials ends fully refunded;\n\n- a refund larger than the balance is capped at it;\n\n- a resent request is replayed by Agenda and not applied twice.\n\n- Retry. After a forced timeout the refund is retried and is not duplicated.\n\n- Booking-only reservations (hot deal, due at course). Nothing is sent. Cancel Booking leaves the booking cancelled at Agenda, not deleted.\n\n- Failed reservation. The booking is deleted at Agenda.\n\n- Transfer button. Disabled in GNC for PROA.\n\n- CORE-14999 DB patch. Apply and rollback both work.\n\nStill to run by hand (unit tested only so far):\n\n- Partial refund edge cases: API partial refunds, the refund preview error, the one-cent top-up, a course non-refundable deposit, and refunds that take no course money.\n\n- Rollback. A booking rolled back after its Agenda order was created should get its order refunded.\n\n- Account balance blocked for PROA:\n\n- GNC hides Apply Balance;\n\n- API 2.1 refuses it on bookings and quotes;\n\n- it is not offered in the payment lists, including on a tee time plus product order.\n\n- Scheduled payments blocked for PROA. For example with ForceScheduledPayment on, or on a group booking.\n\n- Joining an existing PROA booking is blocked.\n\n- Transfer and Resubmit blocked:\n\n- a direct call to Transfer is refused;\n\n- the Resubmit button is disabled. It only shows on a reservation with no confirmation number.\n\n- Resubmit is refused in GNC and the Management API.\n\n- Failures and logging: retries running out and Agenda 400s, a failed balance check (GET order), and a refund to account balance being logged.\n\n- Regression on G1, EZL and other facilities: refunds, account balance, Transfer, Resubmit and scheduled payments still work as before.\n\n- Refund outside the cancellation policy. This is existing behaviour for every interface.\n\nKnown gaps, not tested:\n\n- Split tenders. Gift card plus card on one order still sends a single payment.\n\n- Gift card type 14. There is no sandbox setup for it.\n\n- Refund made by the course in Agenda first. GolfNow's next refund becomes a partial, which is refused while partials are off.\n\n- Course non-refundable deposit with partials off. A cancellation that keeps the deposit can't go through.\n\n- G1 /adjust. It drops \"refund to account balance\", so the refund goes to the card; a follow-up ticket covers this.\n\n- Agenda sandbox vs. Agenda's docs. After a full refund the booking stays \"paid\" and no 409 comes back; confirm in a higher environment.\n\n— Alex Wulff (drafted with Claude Code)",
-            "bodyHtml": "<h3>Test plan: Pro Agenda refund support</h3><p>The full test plan is in gn-main at <code>plans/CORE-14942-PROA-Refund-Tests.md</code>, on the CORE-14998 branch (PR #2447). The plan of record is <code>plans/CORE-14942-proa-improved-refund-support.md</code>.</p><p><strong>Setup:</strong> a PROA facility in DEV with the Agenda sandbox; <code>PROA:PartialRefundsEnabled</code> off (the agreed scope); <code>TeeSheetErrorLoggingEnabled = 1</code>; the CORE-14999 DB patch applied. After each test, check the Agenda order (refunds and balance after refunds), the Agenda booking status, reservation metadata 55 and 92, <code>Reservation.TeeSheetErrorLog</code>, and GNC ReservationEdit.</p><p><strong>Unit tests (2026-12-03):</strong> Reservation service PROA suites 861 of 861 pass. GolfNow API 2.1 380 of 386 pass; the 6 failures come from the local environment. GNC 6 of 6 pass.</p><p><strong>Already passed in the sandbox:</strong></p><ul><li><p><strong>Full refund, sent to Agenda as EntireOrder, from each entry point:</strong></p><ul><li><p>GNC;</p></li><li><p>G1 <code>internal/reservation/adjust</code>;</p></li><li><p>the customer <code>reservation-details</code> PUT;</p></li><li><p>G1 <code>internal/coursecancellation</code>, including a booking the course had already cancelled.</p></li></ul></li><li><p><strong>Gift card refund.</strong> It is sent as a gift card.</p></li><li><p><strong>Course share.</strong> Only the course's share is sent.</p></li><li><p><strong>Refund without cancellation.</strong> The booking stays active at Agenda.</p></li><li><p><strong>Partial refund with the setting off.</strong> It is refused before any money moves and the error shows in GNC. A full refund of the same order afterwards succeeds.</p></li><li><p><strong>Partial refunds with the setting on:</strong></p><ul><li><p>a series of partials ends fully refunded;</p></li><li><p>a refund larger than the balance is capped at it;</p></li><li><p>a resent request is replayed by Agenda and not applied twice.</p></li></ul></li><li><p><strong>Retry.</strong> After a forced timeout the refund is retried and is not duplicated.</p></li><li><p><strong>Booking-only reservations (hot deal, due at course).</strong> Nothing is sent. Cancel Booking leaves the booking cancelled at Agenda, not deleted.</p></li><li><p><strong>Failed reservation.</strong> The booking is deleted at Agenda.</p></li><li><p><strong>Transfer button.</strong> Disabled in GNC for PROA.</p></li><li><p><strong>CORE-14999 DB patch.</strong> Apply and rollback both work.</p></li></ul><p><strong>Still to run by hand (unit tested only so far):</strong></p><ul><li><p><strong>Partial refund edge cases:</strong> API partial refunds, the refund preview error, the one-cent top-up, a course non-refundable deposit, and refunds that take no course money.</p></li><li><p><strong>Rollback.</strong> A booking rolled back after its Agenda order was created should get its order refunded.</p></li><li><p><strong>Account balance blocked for PROA:</strong></p><ul><li><p>GNC hides Apply Balance;</p></li><li><p>API 2.1 refuses it on bookings and quotes;</p></li><li><p>it is not offered in the payment lists, including on a tee time plus product order.</p></li></ul></li><li><p><strong>Scheduled payments blocked for PROA.</strong> For example with ForceScheduledPayment on, or on a group booking.</p></li><li><p><strong>Joining an existing PROA booking is blocked.</strong></p></li><li><p><strong>Transfer and Resubmit blocked:</strong></p><ul><li><p>a direct call to Transfer is refused;</p></li><li><p>the Resubmit button is disabled. It only shows on a reservation with no confirmation number.</p></li><li><p>Resubmit is refused in GNC and the Management API.</p></li></ul></li><li><p><strong>Failures and logging:</strong> retries running out and Agenda 400s, a failed balance check (GET order), and a refund to account balance being logged.</p></li><li><p><strong>Regression on G1, EZL and other facilities:</strong> refunds, account balance, Transfer, Resubmit and scheduled payments still work as before.</p></li><li><p><strong>Refund outside the cancellation policy.</strong> This is existing behaviour for every interface.</p></li></ul><p><strong>Known gaps, not tested:</strong></p><ul><li><p><strong>Split tenders.</strong> Gift card plus card on one order still sends a single payment.</p></li><li><p><strong>Gift card type 14.</strong> There is no sandbox setup for it.</p></li><li><p><strong>Refund made by the course in Agenda first.</strong> GolfNow's next refund becomes a partial, which is refused while partials are off.</p></li><li><p><strong>Course non-refundable deposit with partials off.</strong> A cancellation that keeps the deposit can't go through.</p></li><li><p><strong>G1 /adjust.</strong> It drops &quot;refund to account balance&quot;, so the refund goes to the card; a follow-up ticket covers this.</p></li><li><p><strong>Agenda sandbox vs. Agenda's docs.</strong> After a full refund the booking stays &quot;paid&quot; and no 409 comes back; confirm in a higher environment.</p></li></ul><p>— Alex Wulff (drafted with Claude Code)</p>"
+            "body": "Test plan: Pro Agenda refund support\n\nThe full test plan is in gn-main at plans/CORE-14942-PROA-Refund-Tests.md, on the CORE-14998 branch (PR #2447). The plan of record is plans/CORE-14942-proa-improved-refund-support.md.  The testing plan is also attached here:  .\n\nSetup: a PROA facility in DEV with the Agenda sandbox; PROA:PartialRefundsEnabled off (the agreed scope); TeeSheetErrorLoggingEnabled = 1; the CORE-14999 DB patch applied. After each test, check the Agenda order (refunds and balance after refunds), the Agenda booking status, reservation metadata 55 and 92, Reservation.TeeSheetErrorLog, and GNC ReservationEdit.\n\nUnit tests (2026-12-03): Reservation service PROA suites 861 of 861 pass. GolfNow API 2.1 380 of 386 pass; the 6 failures come from the local environment. GNC 6 of 6 pass.\n\nAlready passed in the sandbox:\n\n- Full refund, sent to Agenda as EntireOrder, from each entry point:\n\n- GNC;\n\n- G1 internal/reservation/adjust;\n\n- the customer reservation-details PUT;\n\n- G1 internal/coursecancellation, including a booking the course had already cancelled.\n\n- Gift card refund. It is sent as a gift card.\n\n- Course share. Only the course's share is sent.\n\n- Refund without cancellation. The booking stays active at Agenda.\n\n- Partial refund with the setting off. It is refused before any money moves and the error shows in GNC. A full refund of the same order afterwards succeeds.\n\n- Partial refunds with the setting on:\n\n- a series of partials ends fully refunded;\n\n- a refund larger than the balance is capped at it;\n\n- a resent request is replayed by Agenda and not applied twice.\n\n- Retry. After a forced timeout the refund is retried and is not duplicated.\n\n- Booking-only reservations (hot deal, due at course). Nothing is sent. Cancel Booking leaves the booking cancelled at Agenda, not deleted.\n\n- Failed reservation. The booking is deleted at Agenda.\n\n- Transfer button. Disabled in GNC for PROA.\n\n- CORE-14999 DB patch. Apply and rollback both work.\n\nStill to run by hand (unit tested only so far):\n\n- Partial refund edge cases: API partial refunds, the refund preview error, the one-cent top-up, a course non-refundable deposit, and refunds that take no course money.\n\n- Rollback. A booking rolled back after its Agenda order was created should get its order refunded.\n\n- Account balance blocked for PROA:\n\n- GNC hides Apply Balance;\n\n- API 2.1 refuses it on bookings and quotes;\n\n- it is not offered in the payment lists, including on a tee time plus product order.\n\n- Scheduled payments blocked for PROA. For example with ForceScheduledPayment on, or on a group booking.\n\n- Joining an existing PROA booking is blocked.\n\n- Transfer and Resubmit blocked:\n\n- a direct call to Transfer is refused;\n\n- the Resubmit button is disabled. It only shows on a reservation with no confirmation number.\n\n- Resubmit is refused in GNC and the Management API.\n\n- Failures and logging: retries running out and Agenda 400s, a failed balance check (GET order), and a refund to account balance being logged.\n\n- Regression on G1, EZL and other facilities: refunds, account balance, Transfer, Resubmit and scheduled payments still work as before.\n\n- Refund outside the cancellation policy. This is existing behaviour for every interface.\n\nKnown gaps, not tested:\n\n- Split tenders. Gift card plus card on one order still sends a single payment.\n\n- Refund made by the course in Agenda first. GolfNow's next refund becomes a partial, which is refused while partials are off.\n\n- Course non-refundable deposit with partials off. A cancellation that keeps the deposit can't go through.\n\n- G1 /adjust. It drops \"refund to account balance\", so the refund goes to the card; a follow-up ticket covers this.\n\n- Agenda sandbox vs. Agenda's docs. After a full refund the booking stays \"paid\" and no 409 comes back; confirm in a higher environment.",
+            "bodyHtml": "<h3>Test plan: Pro Agenda refund support</h3><p>The full test plan is in gn-main at <code>plans/CORE-14942-PROA-Refund-Tests.md</code>, on the CORE-14998 branch (PR #2447). The plan of record is <code>plans/CORE-14942-proa-improved-refund-support.md</code>.  The testing plan is also attached here:  .</p><p><strong>Setup:</strong> a PROA facility in DEV with the Agenda sandbox; <code>PROA:PartialRefundsEnabled</code> off (the agreed scope); <code>TeeSheetErrorLoggingEnabled = 1</code>; the CORE-14999 DB patch applied. After each test, check the Agenda order (refunds and balance after refunds), the Agenda booking status, reservation metadata 55 and 92, <code>Reservation.TeeSheetErrorLog</code>, and GNC ReservationEdit.</p><p><strong>Unit tests (2026-12-03):</strong> Reservation service PROA suites 861 of 861 pass. GolfNow API 2.1 380 of 386 pass; the 6 failures come from the local environment. GNC 6 of 6 pass.</p><p><strong>Already passed in the sandbox:</strong></p><ul><li><p><strong>Full refund, sent to Agenda as EntireOrder, from each entry point:</strong></p><ul><li><p>GNC;</p></li><li><p>G1 <code>internal/reservation/adjust</code>;</p></li><li><p>the customer <code>reservation-details</code> PUT;</p></li><li><p>G1 <code>internal/coursecancellation</code>, including a booking the course had already cancelled.</p></li></ul></li><li><p><strong>Gift card refund.</strong> It is sent as a gift card.</p></li><li><p><strong>Course share.</strong> Only the course's share is sent.</p></li><li><p><strong>Refund without cancellation.</strong> The booking stays active at Agenda.</p></li><li><p><strong>Partial refund with the setting off.</strong> It is refused before any money moves and the error shows in GNC. A full refund of the same order afterwards succeeds.</p></li><li><p><strong>Partial refunds with the setting on:</strong></p><ul><li><p>a series of partials ends fully refunded;</p></li><li><p>a refund larger than the balance is capped at it;</p></li><li><p>a resent request is replayed by Agenda and not applied twice.</p></li></ul></li><li><p><strong>Retry.</strong> After a forced timeout the refund is retried and is not duplicated.</p></li><li><p><strong>Booking-only reservations (hot deal, due at course).</strong> Nothing is sent. Cancel Booking leaves the booking cancelled at Agenda, not deleted.</p></li><li><p><strong>Failed reservation.</strong> The booking is deleted at Agenda.</p></li><li><p><strong>Transfer button.</strong> Disabled in GNC for PROA.</p></li><li><p><strong>CORE-14999 DB patch.</strong> Apply and rollback both work.</p></li></ul><p><strong>Still to run by hand (unit tested only so far):</strong></p><ul><li><p><strong>Partial refund edge cases:</strong> API partial refunds, the refund preview error, the one-cent top-up, a course non-refundable deposit, and refunds that take no course money.</p></li><li><p><strong>Rollback.</strong> A booking rolled back after its Agenda order was created should get its order refunded.</p></li><li><p><strong>Account balance blocked for PROA:</strong></p><ul><li><p>GNC hides Apply Balance;</p></li><li><p>API 2.1 refuses it on bookings and quotes;</p></li><li><p>it is not offered in the payment lists, including on a tee time plus product order.</p></li></ul></li><li><p><strong>Scheduled payments blocked for PROA.</strong> For example with ForceScheduledPayment on, or on a group booking.</p></li><li><p><strong>Joining an existing PROA booking is blocked.</strong></p></li><li><p><strong>Transfer and Resubmit blocked:</strong></p><ul><li><p>a direct call to Transfer is refused;</p></li><li><p>the Resubmit button is disabled. It only shows on a reservation with no confirmation number.</p></li><li><p>Resubmit is refused in GNC and the Management API.</p></li></ul></li><li><p><strong>Failures and logging:</strong> retries running out and Agenda 400s, a failed balance check (GET order), and a refund to account balance being logged.</p></li><li><p><strong>Regression on G1, EZL and other facilities:</strong> refunds, account balance, Transfer, Resubmit and scheduled payments still work as before.</p></li><li><p><strong>Refund outside the cancellation policy.</strong> This is existing behaviour for every interface.</p></li></ul><p><strong>Known gaps, not tested:</strong></p><ul><li><p><strong>Split tenders.</strong> Gift card plus card on one order still sends a single payment.</p></li><li><p><strong>Refund made by the course in Agenda first.</strong> GolfNow's next refund becomes a partial, which is refused while partials are off.</p></li><li><p><strong>Course non-refundable deposit with partials off.</strong> A cancellation that keeps the deposit can't go through.</p></li><li><p><strong>G1 /adjust.</strong> It drops &quot;refund to account balance&quot;, so the refund goes to the card; a follow-up ticket covers this.</p></li><li><p><strong>Agenda sandbox vs. Agenda's docs.</strong> After a full refund the booking stays &quot;paid&quot; and no 409 comes back; confirm in a higher environment.</p></li></ul>"
           }
         ],
         "lastCommentUrl": "https://golfnow.atlassian.net/browse/CORE-14942?focusedCommentId=1253477",
@@ -8162,8 +8162,8 @@
         "assignedDeveloper": "Alex Wulff",
         "assignedDeveloperAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
         "assignedDeveloperAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
-        "updated": "2026-12-03T07:18:03.389-0500",
-        "updatedDisplay": "Dec 3, 2026, 7:18 AM",
+        "updated": "2026-12-03T07:23:44.773-0500",
+        "updatedDisplay": "Dec 3, 2026, 7:23 AM",
         "created": "2026-10-30T09:07:27.917-0400",
         "createdDisplay": "Oct 30, 2026, 9:07 AM",
         "components": [
@@ -46256,13 +46256,13 @@
   "calendarMenu": {
     "schemaVersion": "hq-calendar/v1",
     "refreshSeconds": 300,
-    "pulledAt": "2026-12-03T12:21:00.324Z",
-    "pulledAtDisplay": "Dec 3, 2026, 7:21 AM",
+    "pulledAt": "2026-12-03T12:25:53.541Z",
+    "pulledAtDisplay": "Dec 3, 2026, 7:25 AM",
     "window": {
-      "start": "2026-10-19T12:21:00.324Z",
-      "end": "2027-06-01T12:21:00.324Z",
-      "startDisplay": "Oct 19, 2026, 8:21 AM",
-      "endDisplay": "Jun 1, 2027, 8:21 AM"
+      "start": "2026-10-19T12:25:53.540Z",
+      "end": "2027-06-01T12:25:53.540Z",
+      "startDisplay": "Oct 19, 2026, 8:25 AM",
+      "endDisplay": "Jun 1, 2027, 8:25 AM"
     },
     "defaultSourceId": "gn-releases",
     "duplicateSourceUrls": false,
@@ -46275,7 +46275,7 @@
         "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases",
         "description": "Default GN Releases Confluence Team Calendar.",
         "status": "loaded",
-        "pulledAt": "2026-12-03T12:21:01.987Z",
+        "pulledAt": "2026-12-03T12:25:55.939Z",
         "eventCount": 80,
         "events": [
           {
@@ -47146,23 +47146,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20251222T203128Z--1877137642@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "Christmas - US Company Holiday",
-            "start": "2026-12-25T00:00:00.000Z",
-            "end": "2026-12-26T00:00:00.000Z",
-            "startDate": "2026-12-25",
-            "endDate": "2026-12-26",
-            "startDisplay": "Dec 25, 2026",
-            "endDisplay": "Dec 26, 2026",
-            "allDay": true,
-            "type": "Holiday (US)",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20251222T203257Z-1019084408@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47175,6 +47158,23 @@
             "endDisplay": "Dec 26, 2026",
             "allDay": true,
             "type": "Holiday (UK)",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20251222T203128Z--1877137642@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "Christmas - US Company Holiday",
+            "start": "2026-12-25T00:00:00.000Z",
+            "end": "2026-12-26T00:00:00.000Z",
+            "startDate": "2026-12-25",
+            "endDate": "2026-12-26",
+            "startDisplay": "Dec 25, 2026",
+            "endDisplay": "Dec 26, 2026",
+            "allDay": true,
+            "type": "Holiday (US)",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47350,23 +47350,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20260827T134343Z--5677480@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "v100.66",
-            "start": "2027-02-02T00:00:00.000Z",
-            "end": "2027-02-03T00:00:00.000Z",
-            "startDate": "2027-02-02",
-            "endDate": "2027-02-03",
-            "startDisplay": "Feb 2, 2027",
-            "endDisplay": "Feb 3, 2027",
-            "allDay": true,
-            "type": "Pro Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20261020T201249Z-1327354608@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47379,6 +47362,23 @@
             "endDisplay": "Feb 10, 2027",
             "allDay": true,
             "type": "Scheduled Maintenance",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260827T134343Z--5677480@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "v100.66",
+            "start": "2027-02-02T00:00:00.000Z",
+            "end": "2027-02-03T00:00:00.000Z",
+            "startDate": "2027-02-02",
+            "endDate": "2027-02-03",
+            "startDisplay": "Feb 2, 2027",
+            "endDisplay": "Feb 3, 2027",
+            "allDay": true,
+            "type": "Pro Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47644,10 +47644,10 @@
     ]
   },
   "pullDiff": {
-    "previousPulledAt": "2026-12-03T12:18:46.078Z",
-    "previousPulledAtDisplay": "Dec 3, 2026, 7:18 AM",
-    "currentPulledAt": "2026-12-03T12:22:49.399Z",
-    "currentPulledAtDisplay": "Dec 3, 2026, 7:22 AM",
+    "previousPulledAt": "2026-12-03T12:22:49.399Z",
+    "previousPulledAtDisplay": "Dec 3, 2026, 7:22 AM",
+    "currentPulledAt": "2026-12-03T12:28:08.927Z",
+    "currentPulledAtDisplay": "Dec 3, 2026, 7:28 AM",
     "isBaseline": false,
     "added": [],
     "removed": [],
@@ -47655,6 +47655,17 @@
     "statusChanges": []
   },
   "pullHistory": [
+    {
+      "previousPulledAt": "2026-12-03T12:22:49.399Z",
+      "previousPulledAtDisplay": "Dec 3, 2026, 7:22 AM",
+      "currentPulledAt": "2026-12-03T12:28:08.927Z",
+      "currentPulledAtDisplay": "Dec 3, 2026, 7:28 AM",
+      "isBaseline": false,
+      "added": [],
+      "removed": [],
+      "updated": [],
+      "statusChanges": []
+    },
     {
       "previousPulledAt": "2026-12-03T12:18:46.078Z",
       "previousPulledAtDisplay": "Dec 3, 2026, 7:18 AM",
@@ -49486,17 +49497,6 @@
       "previousPulledAtDisplay": "Dec 2, 2026, 4:42 PM",
       "currentPulledAt": "2026-12-02T21:49:14.797Z",
       "currentPulledAtDisplay": "Dec 2, 2026, 4:49 PM",
-      "isBaseline": false,
-      "added": [],
-      "removed": [],
-      "updated": [],
-      "statusChanges": []
-    },
-    {
-      "previousPulledAt": "2026-12-02T21:39:27.097Z",
-      "previousPulledAtDisplay": "Dec 2, 2026, 4:39 PM",
-      "currentPulledAt": "2026-12-02T21:42:56.448Z",
-      "currentPulledAtDisplay": "Dec 2, 2026, 4:42 PM",
       "isBaseline": false,
       "added": [],
       "removed": [],
