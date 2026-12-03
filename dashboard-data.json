@@ -4,8 +4,8 @@
   "dashboardVersion": "v1.11.3",
   "siteUrl": "https://golfnow.atlassian.net",
   "jql": "fixVersion = \"v3001.124.0\" ORDER BY updated DESC",
-  "pulledAt": "2026-12-03T14:14:01.028Z",
-  "pulledAtDisplay": "Dec 3, 2026, 9:14 AM",
+  "pulledAt": "2026-12-03T14:18:57.404Z",
+  "pulledAtDisplay": "Dec 3, 2026, 9:18 AM",
   "total": 24,
   "issues": [
     {
@@ -1809,8 +1809,8 @@
     "queryDescription": "Jira board \"GN Core Platform\" sprint \"2026.8\"",
     "jql": "project = \"CORE\" AND Sprint = \"2026.8\"",
     "jiraFilterUrl": "https://golfnow.atlassian.net/jira/software/c/projects/CORE/boards/75",
-    "pulledAt": "2026-12-03T14:14:01.028Z",
-    "pulledAtDisplay": "Dec 3, 2026, 9:14 AM",
+    "pulledAt": "2026-12-03T14:18:57.404Z",
+    "pulledAtDisplay": "Dec 3, 2026, 9:18 AM",
     "total": 593,
     "mainTotal": 563,
     "subtaskTotal": 30,
@@ -8107,6 +8107,56 @@
         }
       },
       {
+        "key": "CORE-15030",
+        "url": "https://golfnow.atlassian.net/browse/CORE-15030",
+        "summary": "Pro Agenda: add an optional Base URL setting per facility to choose the G1 third-party API tenant",
+        "description": "Background\n\nG1's third-party API runs as several separate tenants, each at its own base URL. Today GNC gets the Pro Agenda base URL from a single global value, PROA_API_URL in CRMInterfaceAttribute. Because of that, GNC can't send different facilities to different tenants.\n\nTenant\n\nURL (G1 DEV / our STG)\n\nStatus\n\ntn000\n\nhttps://thirdparty.tn000.dev.golfnowone.dev\n\nCurrent STG setting\n\ntn001\n\nhttps://thirdparty.tn001.dev.golfnowone.dev\n\nDeployed; needed to test other space configurations\n\ntn002+\n\nhttps://thirdparty.tn002.dev.golfnowone.dev\n\nPlanned\n\nMore tenants are expected in production too, so this isn't only a testing need.\n\nProposed change\n\nAdd an optional Base URL setting to the Pro Agenda interface configuration in GNC, at the location marked by the arrow in the screenshot below.\n\n- Optional: the field can be left empty (null), and existing setups need no data migration.\n\n- Fallback: if the field is empty, keep using PROA_API_URL from CRMInterfaceAttribute, as today.\n\n- Override: if the field is filled in, use it instead of the global value for that facility's Pro Agenda calls.\n\n- Validation: accept only an absolute https:// URL, and normalize the trailing slash so URLs are joined the same way everywhere.\n\nAffected components\n\n- GNC: UI field, save and validation\n\n- Reservation Service: pick the base URL for Pro Agenda calls\n\n- TeeSheet Service: pick the base URL for Pro Agenda calls\n\n- CacheManager: cache the new value and refresh it when it changes, so services don't keep using an old URL\n\nOpen questions\n\n- Is the setting per facility, per interface instance, or per course group? This decides where the column goes in the database.\n\n- Should production restrict values to a list of known tenant URLs, to prevent typos or calls to the wrong environment?\n\nCommunication\n\nThis is blocking G1/Agenda testing in several areas. Please post in #gn-agenda-interface when the ticket is approved and each time it moves to a new environment for testing.",
+        "descriptionHtml": "<h3>Background</h3><p>G1's third-party API runs as several separate <strong>tenants</strong>, each at its own base URL. Today GNC gets the Pro Agenda base URL from a single global value, <code>PROA_API_URL</code> in <code>CRMInterfaceAttribute</code>. Because of that, GNC can't send different facilities to different tenants.</p><div class=\"description-table-wrap\"><table><tr><th><p>Tenant</p></th><th><p>URL (G1 DEV / our STG)</p></th><th><p>Status</p></th></tr><tr><td><p>tn000</p></td><td><p><code>https://thirdparty.tn000.dev.golfnowone.dev</code></p></td><td><p>Current STG setting</p></td></tr><tr><td><p>tn001</p></td><td><p><code>https://thirdparty.tn001.dev.golfnowone.dev</code></p></td><td><p>Deployed; needed to test other space configurations</p></td></tr><tr><td><p>tn002+</p></td><td><p><code>https://thirdparty.tn002.dev.golfnowone.dev</code></p></td><td><p>Planned</p></td></tr></table></div><p>More tenants are expected in production too, so this isn't only a testing need.</p><h3>Proposed change</h3><p>Add an optional <strong>Base URL</strong> setting to the Pro Agenda interface configuration in GNC, at the location marked by the arrow in the screenshot below.</p><div class=\"description-media-group\"><figure class=\"description-media\"><img src=\"assets/jira-media/CORE-15030/786169-image-20261202-181720.png\" alt=\"image-20261202-181720.png\" loading=\"lazy\"><figcaption>image-20261202-181720.png</figcaption></figure></div><ul><li><p><strong>Optional:</strong> the field can be left empty (null), and existing setups need no data migration.</p></li><li><p><strong>Fallback:</strong> if the field is empty, keep using <code>PROA_API_URL</code> from <code>CRMInterfaceAttribute</code>, as today.</p></li><li><p><strong>Override:</strong> if the field is filled in, use it instead of the global value for that facility's Pro Agenda calls.</p></li><li><p><strong>Validation:</strong> accept only an absolute <code>https://</code> URL, and normalize the trailing slash so URLs are joined the same way everywhere.</p></li></ul><h3>Affected components</h3><ul><li><p><strong>GNC:</strong> UI field, save and validation</p></li><li><p><strong>Reservation Service:</strong> pick the base URL for Pro Agenda calls</p></li><li><p><strong>TeeSheet Service:</strong> pick the base URL for Pro Agenda calls</p></li><li><p><strong>CacheManager:</strong> cache the new value and refresh it when it changes, so services don't keep using an old URL</p></li></ul><h3>Open questions</h3><ul><li><p>Is the setting per <strong>facility</strong>, per <strong>interface instance</strong>, or per <strong>course group</strong>? This decides where the column goes in the database.</p></li><li><p>Should production restrict values to a list of known tenant URLs, to prevent typos or calls to the wrong environment?</p></li></ul><h3>Communication</h3><p>This is blocking G1/Agenda testing in several areas. Please post in <strong>#gn-agenda-interface</strong> when the ticket is approved and each time it moves to a new environment for testing.</p>",
+        "descriptionImageCount": 1,
+        "descriptionVideoCount": 0,
+        "descriptionMediaCount": 1,
+        "commentCount": 0,
+        "comments": [],
+        "lastCommentUrl": "",
+        "lastCommentDisplay": "",
+        "lastCommentAuthor": "",
+        "testChecklist": null,
+        "type": "Story",
+        "isSubtask": false,
+        "status": "Planning",
+        "priority": "P3",
+        "assignee": "Alex Wulff",
+        "assigneeAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
+        "assigneeAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
+        "assignedDeveloper": "Unassigned",
+        "assignedDeveloperAccountId": "",
+        "assignedDeveloperAvatarUrl": "",
+        "updated": "2026-12-03T09:11:59.459-0500",
+        "updatedDisplay": "Dec 3, 2026, 9:11 AM",
+        "created": "2026-12-02T13:13:17.902-0500",
+        "createdDisplay": "Dec 2, 2026, 1:13 PM",
+        "components": [],
+        "fixVersions": [],
+        "sprints": [
+          {
+            "name": "2026.8"
+          }
+        ],
+        "sprintNames": [
+          "2026.8"
+        ],
+        "resolution": "",
+        "parent": {
+          "key": "CORE-14268",
+          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
+          "summary": "OpEx",
+          "description": "",
+          "type": "Epic",
+          "status": "Backlog",
+          "priority": "None"
+        }
+      },
+      {
         "key": "CORE-14720",
         "url": "https://golfnow.atlassian.net/browse/CORE-14720",
         "summary": "GNC | Show custom transaction-fee refundability in Course Reservation Edit",
@@ -8407,56 +8457,6 @@
         "updatedDisplay": "Dec 2, 2026, 4:32 PM",
         "created": "2026-12-02T15:55:42.789-0500",
         "createdDisplay": "Dec 2, 2026, 3:55 PM",
-        "components": [],
-        "fixVersions": [],
-        "sprints": [
-          {
-            "name": "2026.8"
-          }
-        ],
-        "sprintNames": [
-          "2026.8"
-        ],
-        "resolution": "",
-        "parent": {
-          "key": "CORE-14268",
-          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
-          "summary": "OpEx",
-          "description": "",
-          "type": "Epic",
-          "status": "Backlog",
-          "priority": "None"
-        }
-      },
-      {
-        "key": "CORE-15030",
-        "url": "https://golfnow.atlassian.net/browse/CORE-15030",
-        "summary": "Pro Agenda: add an optional Base URL setting per facility to choose the G1 third-party API tenant",
-        "description": "Background\n\nG1's third-party API runs as several separate tenants, each at its own base URL. Today GNC gets the Pro Agenda base URL from a single global value, PROA_API_URL in CRMInterfaceAttribute. Because of that, GNC can't send different facilities to different tenants.\n\nTenant\n\nURL (G1 DEV / our STG)\n\nStatus\n\ntn000\n\nhttps://thirdparty.tn000.dev.golfnowone.dev\n\nCurrent STG setting\n\ntn001\n\nhttps://thirdparty.tn001.dev.golfnowone.dev\n\nDeployed; needed to test other space configurations\n\ntn002+\n\nhttps://thirdparty.tn002.dev.golfnowone.dev\n\nPlanned\n\nMore tenants are expected in production too, so this isn't only a testing need.\n\nProposed change\n\nAdd an optional Base URL setting to the Pro Agenda interface configuration in GNC, at the location marked by the arrow in the screenshot below.\n\n- Optional: the field can be left empty (null), and existing setups need no data migration.\n\n- Fallback: if the field is empty, keep using PROA_API_URL from CRMInterfaceAttribute, as today.\n\n- Override: if the field is filled in, use it instead of the global value for that facility's Pro Agenda calls.\n\n- Validation: accept only an absolute https:// URL, and normalize the trailing slash so URLs are joined the same way everywhere.\n\nAffected components\n\n- GNC: UI field, save and validation\n\n- Reservation Service: pick the base URL for Pro Agenda calls\n\n- TeeSheet Service: pick the base URL for Pro Agenda calls\n\n- CacheManager: cache the new value and refresh it when it changes, so services don't keep using an old URL\n\nOpen questions\n\n- Is the setting per facility, per interface instance, or per course group? This decides where the column goes in the database.\n\n- Should production restrict values to a list of known tenant URLs, to prevent typos or calls to the wrong environment?\n\nCommunication\n\nThis is blocking G1/Agenda testing in several areas. Please post in #gn-agenda-interface when the ticket is approved and each time it moves to a new environment for testing.",
-        "descriptionHtml": "<h3>Background</h3><p>G1's third-party API runs as several separate <strong>tenants</strong>, each at its own base URL. Today GNC gets the Pro Agenda base URL from a single global value, <code>PROA_API_URL</code> in <code>CRMInterfaceAttribute</code>. Because of that, GNC can't send different facilities to different tenants.</p><div class=\"description-table-wrap\"><table><tr><th><p>Tenant</p></th><th><p>URL (G1 DEV / our STG)</p></th><th><p>Status</p></th></tr><tr><td><p>tn000</p></td><td><p><code>https://thirdparty.tn000.dev.golfnowone.dev</code></p></td><td><p>Current STG setting</p></td></tr><tr><td><p>tn001</p></td><td><p><code>https://thirdparty.tn001.dev.golfnowone.dev</code></p></td><td><p>Deployed; needed to test other space configurations</p></td></tr><tr><td><p>tn002+</p></td><td><p><code>https://thirdparty.tn002.dev.golfnowone.dev</code></p></td><td><p>Planned</p></td></tr></table></div><p>More tenants are expected in production too, so this isn't only a testing need.</p><h3>Proposed change</h3><p>Add an optional <strong>Base URL</strong> setting to the Pro Agenda interface configuration in GNC, at the location marked by the arrow in the screenshot below.</p><div class=\"description-media-group\"><figure class=\"description-media\"><img src=\"assets/jira-media/CORE-15030/786169-image-20261202-181720.png\" alt=\"image-20261202-181720.png\" loading=\"lazy\"><figcaption>image-20261202-181720.png</figcaption></figure></div><ul><li><p><strong>Optional:</strong> the field can be left empty (null), and existing setups need no data migration.</p></li><li><p><strong>Fallback:</strong> if the field is empty, keep using <code>PROA_API_URL</code> from <code>CRMInterfaceAttribute</code>, as today.</p></li><li><p><strong>Override:</strong> if the field is filled in, use it instead of the global value for that facility's Pro Agenda calls.</p></li><li><p><strong>Validation:</strong> accept only an absolute <code>https://</code> URL, and normalize the trailing slash so URLs are joined the same way everywhere.</p></li></ul><h3>Affected components</h3><ul><li><p><strong>GNC:</strong> UI field, save and validation</p></li><li><p><strong>Reservation Service:</strong> pick the base URL for Pro Agenda calls</p></li><li><p><strong>TeeSheet Service:</strong> pick the base URL for Pro Agenda calls</p></li><li><p><strong>CacheManager:</strong> cache the new value and refresh it when it changes, so services don't keep using an old URL</p></li></ul><h3>Open questions</h3><ul><li><p>Is the setting per <strong>facility</strong>, per <strong>interface instance</strong>, or per <strong>course group</strong>? This decides where the column goes in the database.</p></li><li><p>Should production restrict values to a list of known tenant URLs, to prevent typos or calls to the wrong environment?</p></li></ul><h3>Communication</h3><p>This is blocking G1/Agenda testing in several areas. Please post in <strong>#gn-agenda-interface</strong> when the ticket is approved and each time it moves to a new environment for testing.</p>",
-        "descriptionImageCount": 1,
-        "descriptionVideoCount": 0,
-        "descriptionMediaCount": 1,
-        "commentCount": 0,
-        "comments": [],
-        "lastCommentUrl": "",
-        "lastCommentDisplay": "",
-        "lastCommentAuthor": "",
-        "testChecklist": null,
-        "type": "Story",
-        "isSubtask": false,
-        "status": "Pre Planning",
-        "priority": "P3",
-        "assignee": "Alex Wulff",
-        "assigneeAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
-        "assigneeAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
-        "assignedDeveloper": "Unassigned",
-        "assignedDeveloperAccountId": "",
-        "assignedDeveloperAvatarUrl": "",
-        "updated": "2026-12-02T13:38:26.911-0500",
-        "updatedDisplay": "Dec 2, 2026, 1:38 PM",
-        "created": "2026-12-02T13:13:17.902-0500",
-        "createdDisplay": "Dec 2, 2026, 1:13 PM",
         "components": [],
         "fixVersions": [],
         "sprints": [
@@ -46256,13 +46256,13 @@
   "calendarMenu": {
     "schemaVersion": "hq-calendar/v1",
     "refreshSeconds": 300,
-    "pulledAt": "2026-12-03T14:11:05.106Z",
-    "pulledAtDisplay": "Dec 3, 2026, 9:11 AM",
+    "pulledAt": "2026-12-03T14:16:06.843Z",
+    "pulledAtDisplay": "Dec 3, 2026, 9:16 AM",
     "window": {
-      "start": "2026-10-19T14:11:05.106Z",
-      "end": "2027-06-01T14:11:05.106Z",
-      "startDisplay": "Oct 19, 2026, 10:11 AM",
-      "endDisplay": "Jun 1, 2027, 10:11 AM"
+      "start": "2026-10-19T14:16:06.843Z",
+      "end": "2027-06-01T14:16:06.843Z",
+      "startDisplay": "Oct 19, 2026, 10:16 AM",
+      "endDisplay": "Jun 1, 2027, 10:16 AM"
     },
     "defaultSourceId": "gn-releases",
     "duplicateSourceUrls": false,
@@ -46275,7 +46275,7 @@
         "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases",
         "description": "Default GN Releases Confluence Team Calendar.",
         "status": "loaded",
-        "pulledAt": "2026-12-03T14:11:07.324Z",
+        "pulledAt": "2026-12-03T14:16:09.616Z",
         "eventCount": 80,
         "events": [
           {
@@ -47644,10 +47644,10 @@
     ]
   },
   "pullDiff": {
-    "previousPulledAt": "2026-12-03T14:09:06.039Z",
-    "previousPulledAtDisplay": "Dec 3, 2026, 9:09 AM",
-    "currentPulledAt": "2026-12-03T14:14:01.028Z",
-    "currentPulledAtDisplay": "Dec 3, 2026, 9:14 AM",
+    "previousPulledAt": "2026-12-03T14:14:01.028Z",
+    "previousPulledAtDisplay": "Dec 3, 2026, 9:14 AM",
+    "currentPulledAt": "2026-12-03T14:18:57.404Z",
+    "currentPulledAtDisplay": "Dec 3, 2026, 9:18 AM",
     "isBaseline": false,
     "added": [],
     "removed": [],
@@ -47655,6 +47655,17 @@
     "statusChanges": []
   },
   "pullHistory": [
+    {
+      "previousPulledAt": "2026-12-03T14:14:01.028Z",
+      "previousPulledAtDisplay": "Dec 3, 2026, 9:14 AM",
+      "currentPulledAt": "2026-12-03T14:18:57.404Z",
+      "currentPulledAtDisplay": "Dec 3, 2026, 9:18 AM",
+      "isBaseline": false,
+      "added": [],
+      "removed": [],
+      "updated": [],
+      "statusChanges": []
+    },
     {
       "previousPulledAt": "2026-12-03T14:09:06.039Z",
       "previousPulledAtDisplay": "Dec 3, 2026, 9:09 AM",
@@ -49486,17 +49497,6 @@
       "previousPulledAtDisplay": "Dec 2, 2026, 6:37 PM",
       "currentPulledAt": "2026-12-02T23:43:23.638Z",
       "currentPulledAtDisplay": "Dec 2, 2026, 6:43 PM",
-      "isBaseline": false,
-      "added": [],
-      "removed": [],
-      "updated": [],
-      "statusChanges": []
-    },
-    {
-      "previousPulledAt": "2026-12-02T23:33:57.326Z",
-      "previousPulledAtDisplay": "Dec 2, 2026, 6:33 PM",
-      "currentPulledAt": "2026-12-02T23:37:49.145Z",
-      "currentPulledAtDisplay": "Dec 2, 2026, 6:37 PM",
       "isBaseline": false,
       "added": [],
       "removed": [],
