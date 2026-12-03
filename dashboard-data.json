@@ -4,8 +4,8 @@
   "dashboardVersion": "v1.11.3",
   "siteUrl": "https://golfnow.atlassian.net",
   "jql": "fixVersion = \"v3001.124.0\" ORDER BY updated DESC",
-  "pulledAt": "2026-12-03T21:38:16.057Z",
-  "pulledAtDisplay": "Dec 3, 2026, 4:38 PM",
+  "pulledAt": "2026-12-03T21:43:12.847Z",
+  "pulledAtDisplay": "Dec 3, 2026, 4:43 PM",
   "total": 24,
   "issues": [
     {
@@ -1809,8 +1809,8 @@
     "queryDescription": "Jira board \"GN Core Platform\" sprint \"2026.8\"",
     "jql": "project = \"CORE\" AND Sprint = \"2026.8\"",
     "jiraFilterUrl": "https://golfnow.atlassian.net/jira/software/c/projects/CORE/boards/75",
-    "pulledAt": "2026-12-03T21:38:16.057Z",
-    "pulledAtDisplay": "Dec 3, 2026, 4:38 PM",
+    "pulledAt": "2026-12-03T21:43:12.847Z",
+    "pulledAtDisplay": "Dec 3, 2026, 4:43 PM",
     "total": 595,
     "mainTotal": 565,
     "subtaskTotal": 30,
@@ -8110,8 +8110,8 @@
         "key": "CORE-15072",
         "url": "https://golfnow.atlassian.net/browse/CORE-15072",
         "summary": "Commerce Proxy rejects GolfNow invoices that contain the NYC Reservation Fee",
-        "description": "Problem\n\nCommerce's invoice-by-cart call returns a 400 for tee times at NYC-area facilities:\n\n{\"errorCode\":\"UNKNOWN_ERROR\",\"errorId\":\"a196dff0-4fe8-4f48-916c-dfebeda7ebb3\",\"errorMessages\":\"The request to '/api/invoice/create' is invalid or misconfigured: The GolfNow invoice contains an unsupported item type 'NYC_RESERVATION_FEE'.\",\"status\":400,\"url\":\"my/v1/invoice/by-cart/6b0fdf217e420a36ba8558c5\"}\n\nCORE-14772 (released in v3001.129.0) added the NYC Reservation Fee to GolfNow: key NYC_RESERVATION_FEE, CRM TransactionType 21 with paired tax type 22, TaxClassification RESERVATION_TRNSFEE, display text \"NYC Reservation Fee\", non-refundable. API 2.1 now returns it as a due-online fee item, but the Commerce checkout path doesn't recognize it.\n\nRoot cause\n\n- Commerce Proxy (gn-svc-commerceproxy): InvoiceItemMapper.TryGetItemDefinition only knows a fixed set of item keys (GRNFEE, CARTFEE, TRNFEE, TOURISMFEE, and others), and the invoice is rejected when GolfNow returns any other key. FulfillmentProvider also hard-codes TRNFEE and TOURISMFEE as the only related-fee keys when it validates Prepare.\n\n- GolfNow API 2.1 external checkout (gn-main): after the proxy accepts the fee, Execute sends it to GolfNow as an external charge line item of type NYC_RESERVATION_FEE. ApplyExternalChargeDetailsActivity._externalLineItemTypeMap has no entry for it, so the booking would fail with UnsupportedLineItemType. CORE-14772 covered only the native GolfNow checkout.\n\nNo database changes are needed. The TransactionType rows and the fnTransactionTypeIdMapper entry shipped in CORE-14802.\n\nFix\n\n- Commerce Proxy: map NYC_RESERVATION_FEE as a fee (display name \"NYC Reservation Fee\", tax classification RESERVATION_TRNSFEE), and derive Prepare's component/fee split from the mapper instead of a second hard-coded list.\n\n- gn-main: add NYC_RESERVATION_FEE to the external line item map (TransactionItemType.NycReservationFee, tax code RESERVATION_TRNSFEE).\n\n- Deploy order: gn-main first. The proxy change on its own would move the failure from invoice creation to Execute.\n\nAcceptance criteria\n\n- Invoice by cart for an NYC facility tee time returns 200 with an NYC_RESERVATION_FEE fee item (\"NYC Reservation Fee\", RESERVATION_TRNSFEE) alongside the Convenience Fee.\n\n- Prepare accepts the fee as a related fee item and rejects a request that leaves it out.\n\n- Execute books the tee time, and CRM records an NYC_RESERVATION_FEE charge (plus NYC_RESERVATION_FEE_SALES_TAX when taxed) as non-refundable.\n\n- Tee times without the fee (Convenience Fee only, or with a Tourism Fee) behave as before.\n\nAlso fixed while here\n\nA review of how Commerce Proxy classifies GolfNow invoice items turned up three related problems:\n\n- Optional add-ons removed from the mapper: Charity (CHARITY), Tee Time Protection (CANCELLATIONPROTECTIONFEE), and Weather Protection (WEATHER_PROTECTION_FEE) were mapped as tee time components, which is wrong for all three: they're opt-in charges on top of the rate, and Weather Protection is paid to a vendor. Commerce Proxy never asks GolfNow for them, so they can't appear today. If one ever does, invoice creation now fails clearly as an unsupported item (500) instead of failing the price check or breaking at Execute. Supporting any of them will be its own ticket.\n\n- Convenience Fee due at the course: a course can collect the Convenience Fee at check-in (TransactionFeeDueOnline off). Commerce Proxy always put the whole fee in \"invoice now\" and gave it all to GolfNow. It now takes the online and at-course amounts from GolfNow's invoice, the same way it does for components, and only the online part is distributed to GolfNow.\n\n- Commission at Execute (gn-main): the external checkout finds each line's invoice detail by transaction type ID, but GolfNow's invoice builder never sets that ID on the commission detail, so a booking on a commission rate would fail with InvoiceItemDetailNotFound. The commission line is now matched by its detail type.\n\nSecondary: Commerce Proxy error status codes\n\nThe 400 above was the wrong status: Commerce's request was valid, and the gap was Commerce Proxy's. While fixing it, Commerce Proxy's status codes were reviewed so a failure only returns 400 when the caller's request is at fault. Commerce doesn't act on these status codes, so this is low risk and secondary to the fee fix.\n\n- 500: a GolfNow invoice item type Commerce Proxy doesn't support (this bug's case), and internal checks that should be unreachable.\n\n- 502: GolfNow's invoice doesn't match what was sent to it (tee time, player count, GolfPass, price), invoice distributions that are missing or don't add up, a reversal GolfNow or the course didn't complete, and GolfNow 401, 403, 404, and 429 responses.\n\n- 504: a GolfNow 408.\n\n- 403 (new): the GolfNow API client isn't allowed to override tee time pricing.\n\n- 400 instead of 500: missing item prices, duplicate component or fee keys, and null components no longer crash.\n\n- Rounding: a tee time price that GolfNow rounds differently returns 502. It's 400 only when the price doesn't divide into a per-player price with at most two decimal places.\n\nSubtasks\n\nSubtask\n\nRepo\n\nBranch\n\nDeploy order\n\nCORE-15074\n\ngn-main\n\nfeature/CORE-15074\n\n1\n\nCORE-15073\n\ngn-svc-commerceproxy\n\nfeature/CORE-15073\n\n2\n\nRelated\n\n- CORE-14772: added the NYC Reservation Fee to GolfNow (CORE-14801 code, CORE-14802 database).",
-        "descriptionHtml": "<h3>Problem</h3><p>Commerce's invoice-by-cart call returns a 400 for tee times at NYC-area facilities:</p><pre><code>{&quot;errorCode&quot;:&quot;UNKNOWN_ERROR&quot;,&quot;errorId&quot;:&quot;a196dff0-4fe8-4f48-916c-dfebeda7ebb3&quot;,&quot;errorMessages&quot;:&quot;The request to '/api/invoice/create' is invalid or misconfigured: The GolfNow invoice contains an unsupported item type 'NYC_RESERVATION_FEE'.&quot;,&quot;status&quot;:400,&quot;url&quot;:&quot;my/v1/invoice/by-cart/6b0fdf217e420a36ba8558c5&quot;}</code></pre><p><a href=\"https://golfnow.atlassian.net/browse/CORE-14772\" target=\"_blank\" rel=\"noopener\">CORE-14772</a> (released in v3001.129.0) added the NYC Reservation Fee to GolfNow: key <code>NYC_RESERVATION_FEE</code>, CRM TransactionType 21 with paired tax type 22, TaxClassification <code>RESERVATION_TRNSFEE</code>, display text &quot;NYC Reservation Fee&quot;, non-refundable. API 2.1 now returns it as a due-online fee item, but the Commerce checkout path doesn't recognize it.</p><h3>Root cause</h3><ol><li><p><strong>Commerce Proxy (gn-svc-commerceproxy):</strong> <code>InvoiceItemMapper.TryGetItemDefinition</code> only knows a fixed set of item keys (GRNFEE, CARTFEE, TRNFEE, TOURISMFEE, and others), and the invoice is rejected when GolfNow returns any other key. <code>FulfillmentProvider</code> also hard-codes TRNFEE and TOURISMFEE as the only related-fee keys when it validates Prepare.</p></li><li><p><strong>GolfNow API 2.1 external checkout (gn-main):</strong> after the proxy accepts the fee, Execute sends it to GolfNow as an external charge line item of type <code>NYC_RESERVATION_FEE</code>. <code>ApplyExternalChargeDetailsActivity._externalLineItemTypeMap</code> has no entry for it, so the booking would fail with <code>UnsupportedLineItemType</code>. <a href=\"https://golfnow.atlassian.net/browse/CORE-14772\" target=\"_blank\" rel=\"noopener\">CORE-14772</a> covered only the native GolfNow checkout.</p></li></ol><p>No database changes are needed. The TransactionType rows and the <code>fnTransactionTypeIdMapper</code> entry shipped in <a href=\"https://golfnow.atlassian.net/browse/CORE-14802\" target=\"_blank\" rel=\"noopener\">CORE-14802</a>.</p><h3>Fix</h3><ul><li><p><strong>Commerce Proxy:</strong> map <code>NYC_RESERVATION_FEE</code> as a fee (display name &quot;NYC Reservation Fee&quot;, tax classification <code>RESERVATION_TRNSFEE</code>), and derive Prepare's component/fee split from the mapper instead of a second hard-coded list.</p></li><li><p><strong>gn-main:</strong> add <code>NYC_RESERVATION_FEE</code> to the external line item map (TransactionItemType.NycReservationFee, tax code <code>RESERVATION_TRNSFEE</code>).</p></li><li><p><strong>Deploy order:</strong> gn-main first. The proxy change on its own would move the failure from invoice creation to Execute.</p></li></ul><h3>Acceptance criteria</h3><ul><li><p>Invoice by cart for an NYC facility tee time returns 200 with an <code>NYC_RESERVATION_FEE</code> fee item (&quot;NYC Reservation Fee&quot;, <code>RESERVATION_TRNSFEE</code>) alongside the Convenience Fee.</p></li><li><p>Prepare accepts the fee as a related fee item and rejects a request that leaves it out.</p></li><li><p>Execute books the tee time, and CRM records an <code>NYC_RESERVATION_FEE</code> charge (plus <code>NYC_RESERVATION_FEE_SALES_TAX</code> when taxed) as non-refundable.</p></li><li><p>Tee times without the fee (Convenience Fee only, or with a Tourism Fee) behave as before.</p></li></ul><h3>Also fixed while here</h3><p>A review of how Commerce Proxy classifies GolfNow invoice items turned up three related problems:</p><ul><li><p><strong>Optional add-ons removed from the mapper:</strong> Charity (<code>CHARITY</code>), Tee Time Protection (<code>CANCELLATIONPROTECTIONFEE</code>), and Weather Protection (<code>WEATHER_PROTECTION_FEE</code>) were mapped as tee time components, which is wrong for all three: they're opt-in charges on top of the rate, and Weather Protection is paid to a vendor. Commerce Proxy never asks GolfNow for them, so they can't appear today. If one ever does, invoice creation now fails clearly as an unsupported item (500) instead of failing the price check or breaking at Execute. Supporting any of them will be its own ticket.</p></li><li><p><strong>Convenience Fee due at the course:</strong> a course can collect the Convenience Fee at check-in (<code>TransactionFeeDueOnline</code> off). Commerce Proxy always put the whole fee in &quot;invoice now&quot; and gave it all to GolfNow. It now takes the online and at-course amounts from GolfNow's invoice, the same way it does for components, and only the online part is distributed to GolfNow.</p></li><li><p><strong>Commission at Execute (gn-main):</strong> the external checkout finds each line's invoice detail by transaction type ID, but GolfNow's invoice builder never sets that ID on the commission detail, so a booking on a commission rate would fail with <code>InvoiceItemDetailNotFound</code>. The commission line is now matched by its detail type.</p></li></ul><h3>Secondary: Commerce Proxy error status codes</h3><p>The 400 above was the wrong status: Commerce's request was valid, and the gap was Commerce Proxy's. While fixing it, Commerce Proxy's status codes were reviewed so a failure only returns 400 when the caller's request is at fault. Commerce doesn't act on these status codes, so this is low risk and secondary to the fee fix.</p><ul><li><p><strong>500:</strong> a GolfNow invoice item type Commerce Proxy doesn't support (this bug's case), and internal checks that should be unreachable.</p></li><li><p><strong>502:</strong> GolfNow's invoice doesn't match what was sent to it (tee time, player count, GolfPass, price), invoice distributions that are missing or don't add up, a reversal GolfNow or the course didn't complete, and GolfNow 401, 403, 404, and 429 responses.</p></li><li><p><strong>504:</strong> a GolfNow 408.</p></li><li><p><strong>403 (new):</strong> the GolfNow API client isn't allowed to override tee time pricing.</p></li><li><p><strong>400 instead of 500:</strong> missing item prices, duplicate component or fee keys, and null components no longer crash.</p></li><li><p><strong>Rounding:</strong> a tee time price that GolfNow rounds differently returns 502. It's 400 only when the price doesn't divide into a per-player price with at most two decimal places.</p></li></ul><h3>Subtasks</h3><div class=\"description-table-wrap\"><table><tr><th><p>Subtask</p></th><th><p>Repo</p></th><th><p>Branch</p></th><th><p>Deploy order</p></th></tr><tr><td><p><a href=\"https://golfnow.atlassian.net/browse/CORE-15074\" target=\"_blank\" rel=\"noopener\">CORE-15074</a></p></td><td><p>gn-main</p></td><td><p><code>feature/CORE-15074</code></p></td><td><p>1</p></td></tr><tr><td><p><a href=\"https://golfnow.atlassian.net/browse/CORE-15073\" target=\"_blank\" rel=\"noopener\">CORE-15073</a></p></td><td><p>gn-svc-commerceproxy</p></td><td><p><code>feature/CORE-15073</code></p></td><td><p>2</p></td></tr></table></div><h3>Related</h3><ul><li><p><a href=\"https://golfnow.atlassian.net/browse/CORE-14772\" target=\"_blank\" rel=\"noopener\">CORE-14772</a>: added the NYC Reservation Fee to GolfNow (<a href=\"https://golfnow.atlassian.net/browse/CORE-14801\" target=\"_blank\" rel=\"noopener\">CORE-14801</a> code, <a href=\"https://golfnow.atlassian.net/browse/CORE-14802\" target=\"_blank\" rel=\"noopener\">CORE-14802</a> database).</p></li></ul>",
+        "description": "Problem\n\nCommerce's invoice-by-cart call returns a 400 for tee times at NYC-area facilities:\n\n{\"errorCode\":\"UNKNOWN_ERROR\",\"errorId\":\"a196dff0-4fe8-4f48-916c-dfebeda7ebb3\",\"errorMessages\":\"The request to '/api/invoice/create' is invalid or misconfigured: The GolfNow invoice contains an unsupported item type 'NYC_RESERVATION_FEE'.\",\"status\":400,\"url\":\"my/v1/invoice/by-cart/6b0fdf217e420a36ba8558c5\"}\n\nCORE-14772 (released in v3001.129.0) added the NYC Reservation Fee to GolfNow: key NYC_RESERVATION_FEE, CRM TransactionType 21 with paired tax type 22, TaxClassification RESERVATION_TRNSFEE, display text \"NYC Reservation Fee\", non-refundable. API 2.1 now returns it as a due-online fee item, but the Commerce checkout path doesn't recognize it.\n\nRoot cause\n\n- Commerce Proxy (gn-svc-commerceproxy): InvoiceItemMapper.TryGetItemDefinition only knows a fixed set of item keys (GRNFEE, CARTFEE, TRNFEE, TOURISMFEE, and others), and the invoice is rejected when GolfNow returns any other key. FulfillmentProvider also hard-codes TRNFEE and TOURISMFEE as the only related-fee keys when it validates Prepare.\n\n- GolfNow API 2.1 external checkout (gn-main): after the proxy accepts the fee, Execute sends it to GolfNow as an external charge line item of type NYC_RESERVATION_FEE. ApplyExternalChargeDetailsActivity._externalLineItemTypeMap has no entry for it, so the booking would fail with UnsupportedLineItemType. CORE-14772 covered only the native GolfNow checkout.\n\nNo database changes are needed. The TransactionType rows and the fnTransactionTypeIdMapper entry shipped in CORE-14802.\n\nFix\n\n- Commerce Proxy: map NYC_RESERVATION_FEE as a fee (display name \"NYC Reservation Fee\", tax classification RESERVATION_TRNSFEE), and derive Prepare's component/fee split from the mapper instead of a second hard-coded list.\n\n- gn-main: add NYC_RESERVATION_FEE to the external line item map (TransactionItemType.NycReservationFee, tax code RESERVATION_TRNSFEE).\n\n- Deploy order: gn-main first. The proxy change on its own would move the failure from invoice creation to Execute.\n\nAcceptance criteria\n\n- Invoice by cart for an NYC facility tee time returns 200 with an NYC_RESERVATION_FEE fee item (\"NYC Reservation Fee\", RESERVATION_TRNSFEE) alongside the Convenience Fee.\n\n- Prepare accepts the fee as a related fee item and rejects a request that leaves it out.\n\n- Execute books the tee time, and CRM records an NYC_RESERVATION_FEE charge (plus NYC_RESERVATION_FEE_SALES_TAX when taxed) as non-refundable.\n\n- Tee times without the fee (Convenience Fee only, or with a Tourism Fee) behave as before.\n\nAlso fixed while here\n\nA review of how Commerce Proxy classifies GolfNow invoice items turned up three related problems:\n\n- Optional add-ons removed from the mapper: Charity (CHARITY), Tee Time Protection (CANCELLATIONPROTECTIONFEE), and Weather Protection (WEATHER_PROTECTION_FEE) were mapped as tee time components, which is wrong for all three: they're opt-in charges on top of the rate, and Weather Protection is paid to a vendor. Commerce Proxy never asks GolfNow for them, so they can't appear today. If one ever does, invoice creation now fails clearly as an unsupported item (500) instead of failing the price check or breaking at Execute. Supporting any of them will be its own ticket.\n\n- Convenience Fee due at the course: a course can collect the Convenience Fee at check-in (TransactionFeeDueOnline off). Commerce Proxy always put the whole fee in \"invoice now\" and gave it all to GolfNow. It now takes the online and at-course amounts from GolfNow's invoice, the same way it does for components, and only the online part is distributed to GolfNow.\n\n- Commission at Execute (gn-main): the external checkout finds each line's invoice detail by transaction type ID, but GolfNow's tee time invoice builder never set that ID on the commission detail, so a booking on a commission rate would fail with InvoiceItemDetailNotFound. The builder now sets it (TransactionType 2, COMFEE). New commission rows in CRM.dbo.InvoiceItemDetail get TransactionTypeId = 2 instead of NULL; nothing reads that column for commission today.\n\nSecondary: Commerce Proxy error status codes\n\nThe 400 above was the wrong status: Commerce's request was valid, and the gap was Commerce Proxy's. While fixing it, Commerce Proxy's status codes were reviewed so a failure only returns 400 when the caller's request is at fault. Commerce doesn't act on these status codes, so this is low risk and secondary to the fee fix.\n\n- 500: a GolfNow invoice item type Commerce Proxy doesn't support (this bug's case), and internal checks that should be unreachable.\n\n- 502: GolfNow's invoice doesn't match what was sent to it (tee time, player count, GolfPass, price), invoice distributions that are missing or don't add up, a reversal GolfNow or the course didn't complete, and GolfNow 401, 403, 404, and 429 responses.\n\n- 504: a GolfNow 408.\n\n- 403 (new): the GolfNow API client isn't allowed to override tee time pricing.\n\n- 400 instead of 500: missing item prices, duplicate component or fee keys, and null components no longer crash.\n\n- Rounding: a tee time price that GolfNow rounds differently returns 502. It's 400 only when the price doesn't divide into a per-player price with at most two decimal places.\n\nSubtasks\n\nSubtask\n\nRepo\n\nBranch\n\nDeploy order\n\nCORE-15074\n\ngn-main\n\nfeature/CORE-15074\n\n1\n\nCORE-15073\n\ngn-svc-commerceproxy\n\nfeature/CORE-15073\n\n2\n\nRelated\n\n- CORE-14772: added the NYC Reservation Fee to GolfNow (CORE-14801 code, CORE-14802 database).",
+        "descriptionHtml": "<h3>Problem</h3><p>Commerce's invoice-by-cart call returns a 400 for tee times at NYC-area facilities:</p><pre><code>{&quot;errorCode&quot;:&quot;UNKNOWN_ERROR&quot;,&quot;errorId&quot;:&quot;a196dff0-4fe8-4f48-916c-dfebeda7ebb3&quot;,&quot;errorMessages&quot;:&quot;The request to '/api/invoice/create' is invalid or misconfigured: The GolfNow invoice contains an unsupported item type 'NYC_RESERVATION_FEE'.&quot;,&quot;status&quot;:400,&quot;url&quot;:&quot;my/v1/invoice/by-cart/6b0fdf217e420a36ba8558c5&quot;}</code></pre><p><a href=\"https://golfnow.atlassian.net/browse/CORE-14772\" target=\"_blank\" rel=\"noopener\">CORE-14772</a> (released in v3001.129.0) added the NYC Reservation Fee to GolfNow: key <code>NYC_RESERVATION_FEE</code>, CRM TransactionType 21 with paired tax type 22, TaxClassification <code>RESERVATION_TRNSFEE</code>, display text &quot;NYC Reservation Fee&quot;, non-refundable. API 2.1 now returns it as a due-online fee item, but the Commerce checkout path doesn't recognize it.</p><h3>Root cause</h3><ol><li><p><strong>Commerce Proxy (gn-svc-commerceproxy):</strong> <code>InvoiceItemMapper.TryGetItemDefinition</code> only knows a fixed set of item keys (GRNFEE, CARTFEE, TRNFEE, TOURISMFEE, and others), and the invoice is rejected when GolfNow returns any other key. <code>FulfillmentProvider</code> also hard-codes TRNFEE and TOURISMFEE as the only related-fee keys when it validates Prepare.</p></li><li><p><strong>GolfNow API 2.1 external checkout (gn-main):</strong> after the proxy accepts the fee, Execute sends it to GolfNow as an external charge line item of type <code>NYC_RESERVATION_FEE</code>. <code>ApplyExternalChargeDetailsActivity._externalLineItemTypeMap</code> has no entry for it, so the booking would fail with <code>UnsupportedLineItemType</code>. <a href=\"https://golfnow.atlassian.net/browse/CORE-14772\" target=\"_blank\" rel=\"noopener\">CORE-14772</a> covered only the native GolfNow checkout.</p></li></ol><p>No database changes are needed. The TransactionType rows and the <code>fnTransactionTypeIdMapper</code> entry shipped in <a href=\"https://golfnow.atlassian.net/browse/CORE-14802\" target=\"_blank\" rel=\"noopener\">CORE-14802</a>.</p><h3>Fix</h3><ul><li><p><strong>Commerce Proxy:</strong> map <code>NYC_RESERVATION_FEE</code> as a fee (display name &quot;NYC Reservation Fee&quot;, tax classification <code>RESERVATION_TRNSFEE</code>), and derive Prepare's component/fee split from the mapper instead of a second hard-coded list.</p></li><li><p><strong>gn-main:</strong> add <code>NYC_RESERVATION_FEE</code> to the external line item map (TransactionItemType.NycReservationFee, tax code <code>RESERVATION_TRNSFEE</code>).</p></li><li><p><strong>Deploy order:</strong> gn-main first. The proxy change on its own would move the failure from invoice creation to Execute.</p></li></ul><h3>Acceptance criteria</h3><ul><li><p>Invoice by cart for an NYC facility tee time returns 200 with an <code>NYC_RESERVATION_FEE</code> fee item (&quot;NYC Reservation Fee&quot;, <code>RESERVATION_TRNSFEE</code>) alongside the Convenience Fee.</p></li><li><p>Prepare accepts the fee as a related fee item and rejects a request that leaves it out.</p></li><li><p>Execute books the tee time, and CRM records an <code>NYC_RESERVATION_FEE</code> charge (plus <code>NYC_RESERVATION_FEE_SALES_TAX</code> when taxed) as non-refundable.</p></li><li><p>Tee times without the fee (Convenience Fee only, or with a Tourism Fee) behave as before.</p></li></ul><h3>Also fixed while here</h3><p>A review of how Commerce Proxy classifies GolfNow invoice items turned up three related problems:</p><ul><li><p><strong>Optional add-ons removed from the mapper:</strong> Charity (<code>CHARITY</code>), Tee Time Protection (<code>CANCELLATIONPROTECTIONFEE</code>), and Weather Protection (<code>WEATHER_PROTECTION_FEE</code>) were mapped as tee time components, which is wrong for all three: they're opt-in charges on top of the rate, and Weather Protection is paid to a vendor. Commerce Proxy never asks GolfNow for them, so they can't appear today. If one ever does, invoice creation now fails clearly as an unsupported item (500) instead of failing the price check or breaking at Execute. Supporting any of them will be its own ticket.</p></li><li><p><strong>Convenience Fee due at the course:</strong> a course can collect the Convenience Fee at check-in (<code>TransactionFeeDueOnline</code> off). Commerce Proxy always put the whole fee in &quot;invoice now&quot; and gave it all to GolfNow. It now takes the online and at-course amounts from GolfNow's invoice, the same way it does for components, and only the online part is distributed to GolfNow.</p></li><li><p><strong>Commission at Execute (gn-main):</strong> the external checkout finds each line's invoice detail by transaction type ID, but GolfNow's tee time invoice builder never set that ID on the commission detail, so a booking on a commission rate would fail with <code>InvoiceItemDetailNotFound</code>. The builder now sets it (TransactionType 2, COMFEE). New commission rows in <code>CRM.dbo.InvoiceItemDetail</code> get <code>TransactionTypeId = 2</code> instead of <code>NULL</code>; nothing reads that column for commission today.</p></li></ul><h3>Secondary: Commerce Proxy error status codes</h3><p>The 400 above was the wrong status: Commerce's request was valid, and the gap was Commerce Proxy's. While fixing it, Commerce Proxy's status codes were reviewed so a failure only returns 400 when the caller's request is at fault. Commerce doesn't act on these status codes, so this is low risk and secondary to the fee fix.</p><ul><li><p><strong>500:</strong> a GolfNow invoice item type Commerce Proxy doesn't support (this bug's case), and internal checks that should be unreachable.</p></li><li><p><strong>502:</strong> GolfNow's invoice doesn't match what was sent to it (tee time, player count, GolfPass, price), invoice distributions that are missing or don't add up, a reversal GolfNow or the course didn't complete, and GolfNow 401, 403, 404, and 429 responses.</p></li><li><p><strong>504:</strong> a GolfNow 408.</p></li><li><p><strong>403 (new):</strong> the GolfNow API client isn't allowed to override tee time pricing.</p></li><li><p><strong>400 instead of 500:</strong> missing item prices, duplicate component or fee keys, and null components no longer crash.</p></li><li><p><strong>Rounding:</strong> a tee time price that GolfNow rounds differently returns 502. It's 400 only when the price doesn't divide into a per-player price with at most two decimal places.</p></li></ul><h3>Subtasks</h3><div class=\"description-table-wrap\"><table><tr><th><p>Subtask</p></th><th><p>Repo</p></th><th><p>Branch</p></th><th><p>Deploy order</p></th></tr><tr><td><p><a href=\"https://golfnow.atlassian.net/browse/CORE-15074\" target=\"_blank\" rel=\"noopener\">CORE-15074</a></p></td><td><p>gn-main</p></td><td><p><code>feature/CORE-15074</code></p></td><td><p>1</p></td></tr><tr><td><p><a href=\"https://golfnow.atlassian.net/browse/CORE-15073\" target=\"_blank\" rel=\"noopener\">CORE-15073</a></p></td><td><p>gn-svc-commerceproxy</p></td><td><p><code>feature/CORE-15073</code></p></td><td><p>2</p></td></tr></table></div><h3>Related</h3><ul><li><p><a href=\"https://golfnow.atlassian.net/browse/CORE-14772\" target=\"_blank\" rel=\"noopener\">CORE-14772</a>: added the NYC Reservation Fee to GolfNow (<a href=\"https://golfnow.atlassian.net/browse/CORE-14801\" target=\"_blank\" rel=\"noopener\">CORE-14801</a> code, <a href=\"https://golfnow.atlassian.net/browse/CORE-14802\" target=\"_blank\" rel=\"noopener\">CORE-14802</a> database).</p></li></ul>",
         "descriptionImageCount": 0,
         "descriptionVideoCount": 0,
         "descriptionMediaCount": 0,
@@ -8131,8 +8131,8 @@
         "assignedDeveloper": "Unassigned",
         "assignedDeveloperAccountId": "",
         "assignedDeveloperAvatarUrl": "",
-        "updated": "2026-12-03T16:24:32.771-0500",
-        "updatedDisplay": "Dec 3, 2026, 4:24 PM",
+        "updated": "2026-12-03T16:39:08.191-0500",
+        "updatedDisplay": "Dec 3, 2026, 4:39 PM",
         "created": "2026-12-03T11:44:30.679-0500",
         "createdDisplay": "Dec 3, 2026, 11:44 AM",
         "components": [],
@@ -46359,13 +46359,13 @@
   "calendarMenu": {
     "schemaVersion": "hq-calendar/v1",
     "refreshSeconds": 300,
-    "pulledAt": "2026-12-03T21:36:04.552Z",
-    "pulledAtDisplay": "Dec 3, 2026, 4:36 PM",
+    "pulledAt": "2026-12-03T21:41:02.145Z",
+    "pulledAtDisplay": "Dec 3, 2026, 4:41 PM",
     "window": {
-      "start": "2026-10-19T21:36:04.552Z",
-      "end": "2027-06-01T21:36:04.552Z",
-      "startDisplay": "Oct 19, 2026, 5:36 PM",
-      "endDisplay": "Jun 1, 2027, 5:36 PM"
+      "start": "2026-10-19T21:41:02.144Z",
+      "end": "2027-06-01T21:41:02.144Z",
+      "startDisplay": "Oct 19, 2026, 5:41 PM",
+      "endDisplay": "Jun 1, 2027, 5:41 PM"
     },
     "defaultSourceId": "gn-releases",
     "duplicateSourceUrls": false,
@@ -46378,7 +46378,7 @@
         "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases",
         "description": "Default GN Releases Confluence Team Calendar.",
         "status": "loaded",
-        "pulledAt": "2026-12-03T21:36:06.620Z",
+        "pulledAt": "2026-12-03T21:41:04.527Z",
         "eventCount": 81,
         "events": [
           {
@@ -47266,23 +47266,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20251222T203128Z--1877137642@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "Christmas - US Company Holiday",
-            "start": "2026-12-25T00:00:00.000Z",
-            "end": "2026-12-26T00:00:00.000Z",
-            "startDate": "2026-12-25",
-            "endDate": "2026-12-26",
-            "startDisplay": "Dec 25, 2026",
-            "endDisplay": "Dec 26, 2026",
-            "allDay": true,
-            "type": "Holiday (US)",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20251222T203257Z-1019084408@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47295,6 +47278,23 @@
             "endDisplay": "Dec 26, 2026",
             "allDay": true,
             "type": "Holiday (UK)",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20251222T203128Z--1877137642@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "Christmas - US Company Holiday",
+            "start": "2026-12-25T00:00:00.000Z",
+            "end": "2026-12-26T00:00:00.000Z",
+            "startDate": "2026-12-25",
+            "endDate": "2026-12-26",
+            "startDisplay": "Dec 25, 2026",
+            "endDisplay": "Dec 26, 2026",
+            "allDay": true,
+            "type": "Holiday (US)",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47470,23 +47470,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20261020T201249Z-1327354608@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "Pro Dev/Stage Swap",
-            "start": "2027-02-02T00:00:00.000Z",
-            "end": "2027-02-10T00:00:00.000Z",
-            "startDate": "2027-02-02",
-            "endDate": "2027-02-10",
-            "startDisplay": "Feb 2, 2027",
-            "endDisplay": "Feb 10, 2027",
-            "allDay": true,
-            "type": "Scheduled Maintenance",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20260827T134343Z--5677480@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47499,6 +47482,23 @@
             "endDisplay": "Feb 3, 2027",
             "allDay": true,
             "type": "Pro Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20261020T201249Z-1327354608@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "Pro Dev/Stage Swap",
+            "start": "2027-02-02T00:00:00.000Z",
+            "end": "2027-02-10T00:00:00.000Z",
+            "startDate": "2027-02-02",
+            "endDate": "2027-02-10",
+            "startDisplay": "Feb 2, 2027",
+            "endDisplay": "Feb 10, 2027",
+            "allDay": true,
+            "type": "Scheduled Maintenance",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47764,10 +47764,10 @@
     ]
   },
   "pullDiff": {
-    "previousPulledAt": "2026-12-03T21:33:14.485Z",
-    "previousPulledAtDisplay": "Dec 3, 2026, 4:33 PM",
-    "currentPulledAt": "2026-12-03T21:38:16.057Z",
-    "currentPulledAtDisplay": "Dec 3, 2026, 4:38 PM",
+    "previousPulledAt": "2026-12-03T21:38:16.057Z",
+    "previousPulledAtDisplay": "Dec 3, 2026, 4:38 PM",
+    "currentPulledAt": "2026-12-03T21:43:12.847Z",
+    "currentPulledAtDisplay": "Dec 3, 2026, 4:43 PM",
     "isBaseline": false,
     "added": [],
     "removed": [],
@@ -47775,6 +47775,17 @@
     "statusChanges": []
   },
   "pullHistory": [
+    {
+      "previousPulledAt": "2026-12-03T21:38:16.057Z",
+      "previousPulledAtDisplay": "Dec 3, 2026, 4:38 PM",
+      "currentPulledAt": "2026-12-03T21:43:12.847Z",
+      "currentPulledAtDisplay": "Dec 3, 2026, 4:43 PM",
+      "isBaseline": false,
+      "added": [],
+      "removed": [],
+      "updated": [],
+      "statusChanges": []
+    },
     {
       "previousPulledAt": "2026-12-03T21:33:14.485Z",
       "previousPulledAtDisplay": "Dec 3, 2026, 4:33 PM",
@@ -49606,17 +49617,6 @@
       "previousPulledAtDisplay": "Dec 3, 2026, 2:23 AM",
       "currentPulledAt": "2026-12-03T07:27:47.816Z",
       "currentPulledAtDisplay": "Dec 3, 2026, 2:27 AM",
-      "isBaseline": false,
-      "added": [],
-      "removed": [],
-      "updated": [],
-      "statusChanges": []
-    },
-    {
-      "previousPulledAt": "2026-12-03T07:18:48.293Z",
-      "previousPulledAtDisplay": "Dec 3, 2026, 2:18 AM",
-      "currentPulledAt": "2026-12-03T07:23:57.563Z",
-      "currentPulledAtDisplay": "Dec 3, 2026, 2:23 AM",
       "isBaseline": false,
       "added": [],
       "removed": [],
