@@ -4,8 +4,8 @@
   "dashboardVersion": "v1.11.3",
   "siteUrl": "https://golfnow.atlassian.net",
   "jql": "fixVersion = \"v3001.124.0\" ORDER BY updated DESC",
-  "pulledAt": "2026-12-03T22:57:43.011Z",
-  "pulledAtDisplay": "Dec 3, 2026, 5:57 PM",
+  "pulledAt": "2026-12-03T23:03:14.997Z",
+  "pulledAtDisplay": "Dec 3, 2026, 6:03 PM",
   "total": 24,
   "issues": [
     {
@@ -1809,10 +1809,10 @@
     "queryDescription": "Jira board \"GN Core Platform\" sprint \"2026.8\"",
     "jql": "project = \"CORE\" AND Sprint = \"2026.8\"",
     "jiraFilterUrl": "https://golfnow.atlassian.net/jira/software/c/projects/CORE/boards/75",
-    "pulledAt": "2026-12-03T22:57:43.011Z",
-    "pulledAtDisplay": "Dec 3, 2026, 5:57 PM",
-    "total": 598,
-    "mainTotal": 568,
+    "pulledAt": "2026-12-03T23:03:14.997Z",
+    "pulledAtDisplay": "Dec 3, 2026, 6:03 PM",
+    "total": 599,
+    "mainTotal": 569,
     "subtaskTotal": 30,
     "issues": [
       {
@@ -8104,6 +8104,56 @@
           "type": "Epic",
           "status": "Backlog",
           "priority": "P1"
+        }
+      },
+      {
+        "key": "CORE-15083",
+        "url": "https://golfnow.atlassian.net/browse/CORE-15083",
+        "summary": "Fix the failing pricing framework unit tests in gn-main",
+        "description": "Why\n\nThe pricing framework tests cover how GolfNow builds tee time invoices: greens fees, commission, deposits, markup, the Convenience Fee, and tax. Most of them fail, so they can't catch a regression in that code. Commerce bookings go through the same invoice builder.\n\nFound while adding a commission test for CORE-15072.\n\nCurrent state\n\nIn Framework/GolfNow.Framework.Pricing.UnitTests, 41 of 112 tests fail on develop (one is skipped). They fail the same way without the CORE-15072 changes, so they look like tests written for an older version of the pricing code that were never updated:\n\n- TeeTimeInvoiceItemBuilder_Test (21 failing):\n\n- CalculateSubtotals_* (18): subtotals and deposits come back as $0, or the course deposit calculator is the wrong type.\n\n- BuildDetails_*_DepositPercentage_Negative_Failure and _GreaterThan100Percent_Failure: the builder no longer rejects an invalid deposit percentage.\n\n- BuildDetails_TeeTimePricingCriteria_ValueRate_Failure: the builder now reports Allotment.MarkupFlat before ValueRate.\n\n- PricingCalculator_Test (19 failing) and ManualTaxCalculator_Test.Commit_TeeTimeInvoiceItem_Success (1): the test invoices leave TaxProviderId at 0, which the calculator now rejects with InvalidEnumArgumentException.\n\nScope\n\n- For each failing test, decide whether the test or the code is wrong. Update the test when the code's current behavior is intended, and raise a bug ticket when it isn't (for example, if the builder should still reject a deposit percentage outside 0 to 100%).\n\n- Re-enable or delete the skipped test (CalculateSubtotals_CourseTime_WithCommissionAndMarkup_Success).\n\nAcceptance criteria\n\n- Every test in GolfNow.Framework.Pricing.UnitTests passes, or has a linked bug ticket for code that's wrong.\n\nSubtasks\n\nSubtask\n\nRepo\n\nBranch\n\nCORE-15082\n\ngn-main\n\nfeature/CORE-15082",
+        "descriptionHtml": "<h3>Why</h3><p>The pricing framework tests cover how GolfNow builds tee time invoices: greens fees, commission, deposits, markup, the Convenience Fee, and tax. Most of them fail, so they can't catch a regression in that code. Commerce bookings go through the same invoice builder.</p><p>Found while adding a commission test for <a href=\"https://golfnow.atlassian.net/browse/CORE-15072\" target=\"_blank\" rel=\"noopener\">CORE-15072</a>.</p><h3>Current state</h3><p>In <code>Framework/GolfNow.Framework.Pricing.UnitTests</code>, 41 of 112 tests fail on <code>develop</code> (one is skipped). They fail the same way without the <a href=\"https://golfnow.atlassian.net/browse/CORE-15072\" target=\"_blank\" rel=\"noopener\">CORE-15072</a> changes, so they look like tests written for an older version of the pricing code that were never updated:</p><ul><li><p><code>TeeTimeInvoiceItemBuilder_Test</code> (21 failing):</p><ul><li><p><code>CalculateSubtotals_*</code> (18): subtotals and deposits come back as $0, or the course deposit calculator is the wrong type.</p></li><li><p><code>BuildDetails_*_DepositPercentage_Negative_Failure</code> and <code>_GreaterThan100Percent_Failure</code>: the builder no longer rejects an invalid deposit percentage.</p></li><li><p><code>BuildDetails_TeeTimePricingCriteria_ValueRate_Failure</code>: the builder now reports <code>Allotment.MarkupFlat</code> before <code>ValueRate</code>.</p></li></ul></li><li><p><code>PricingCalculator_Test</code> (19 failing) and <code>ManualTaxCalculator_Test.Commit_TeeTimeInvoiceItem_Success</code> (1): the test invoices leave <code>TaxProviderId</code> at 0, which the calculator now rejects with <code>InvalidEnumArgumentException</code>.</p></li></ul><h3>Scope</h3><ul><li><p>For each failing test, decide whether the test or the code is wrong. Update the test when the code's current behavior is intended, and raise a bug ticket when it isn't (for example, if the builder should still reject a deposit percentage outside 0 to 100%).</p></li><li><p>Re-enable or delete the skipped test (<code>CalculateSubtotals_CourseTime_WithCommissionAndMarkup_Success</code>).</p></li></ul><h3>Acceptance criteria</h3><ul><li><p>Every test in <code>GolfNow.Framework.Pricing.UnitTests</code> passes, or has a linked bug ticket for code that's wrong.</p></li></ul><h3>Subtasks</h3><div class=\"description-table-wrap\"><table><tr><th><p>Subtask</p></th><th><p>Repo</p></th><th><p>Branch</p></th></tr><tr><td><p><a href=\"https://golfnow.atlassian.net/browse/CORE-15082\" target=\"_blank\" rel=\"noopener\">CORE-15082</a></p></td><td><p>gn-main</p></td><td><p><code>feature/CORE-15082</code></p></td></tr></table></div>",
+        "descriptionImageCount": 0,
+        "descriptionVideoCount": 0,
+        "descriptionMediaCount": 0,
+        "commentCount": 0,
+        "comments": [],
+        "lastCommentUrl": "",
+        "lastCommentDisplay": "",
+        "lastCommentAuthor": "",
+        "testChecklist": null,
+        "type": "Task",
+        "isSubtask": false,
+        "status": "Pre Planning",
+        "priority": "None",
+        "assignee": "Tyler Olechnowicz",
+        "assigneeAccountId": "5d2396c1ea26c40c2043fc92",
+        "assigneeAvatarUrl": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/5d2396c1ea26c40c2043fc92/1647fb84-acea-4c3f-b1e8-9a79aa120f8f/32",
+        "assignedDeveloper": "Unassigned",
+        "assignedDeveloperAccountId": "",
+        "assignedDeveloperAvatarUrl": "",
+        "updated": "2026-12-03T17:56:53.020-0500",
+        "updatedDisplay": "Dec 3, 2026, 5:56 PM",
+        "created": "2026-12-03T17:51:38.521-0500",
+        "createdDisplay": "Dec 3, 2026, 5:51 PM",
+        "components": [],
+        "fixVersions": [],
+        "sprints": [
+          {
+            "name": "2026.8"
+          }
+        ],
+        "sprintNames": [
+          "2026.8"
+        ],
+        "resolution": "",
+        "parent": {
+          "key": "CORE-14268",
+          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
+          "summary": "OpEx",
+          "description": "",
+          "type": "Epic",
+          "status": "Backlog",
+          "priority": "None"
         }
       },
       {
@@ -46525,13 +46575,13 @@
   "calendarMenu": {
     "schemaVersion": "hq-calendar/v1",
     "refreshSeconds": 300,
-    "pulledAt": "2026-12-03T22:55:58.293Z",
-    "pulledAtDisplay": "Dec 3, 2026, 5:55 PM",
+    "pulledAt": "2026-12-03T23:01:10.836Z",
+    "pulledAtDisplay": "Dec 3, 2026, 6:01 PM",
     "window": {
-      "start": "2026-10-19T22:55:58.293Z",
-      "end": "2027-06-01T22:55:58.293Z",
-      "startDisplay": "Oct 19, 2026, 6:55 PM",
-      "endDisplay": "Jun 1, 2027, 6:55 PM"
+      "start": "2026-10-19T23:01:10.836Z",
+      "end": "2027-06-01T23:01:10.836Z",
+      "startDisplay": "Oct 19, 2026, 7:01 PM",
+      "endDisplay": "Jun 1, 2027, 7:01 PM"
     },
     "defaultSourceId": "gn-releases",
     "duplicateSourceUrls": false,
@@ -46544,7 +46594,7 @@
         "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases",
         "description": "Default GN Releases Confluence Team Calendar.",
         "status": "loaded",
-        "pulledAt": "2026-12-03T22:55:59.859Z",
+        "pulledAt": "2026-12-03T23:01:13.225Z",
         "eventCount": 81,
         "events": [
           {
@@ -47432,23 +47482,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20251222T203257Z-1019084408@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "Christmas - UK Company Holiday",
-            "start": "2026-12-25T00:00:00.000Z",
-            "end": "2026-12-26T00:00:00.000Z",
-            "startDate": "2026-12-25",
-            "endDate": "2026-12-26",
-            "startDisplay": "Dec 25, 2026",
-            "endDisplay": "Dec 26, 2026",
-            "allDay": true,
-            "type": "Holiday (UK)",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20251222T203128Z--1877137642@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47461,6 +47494,23 @@
             "endDisplay": "Dec 26, 2026",
             "allDay": true,
             "type": "Holiday (US)",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20251222T203257Z-1019084408@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "Christmas - UK Company Holiday",
+            "start": "2026-12-25T00:00:00.000Z",
+            "end": "2026-12-26T00:00:00.000Z",
+            "startDate": "2026-12-25",
+            "endDate": "2026-12-26",
+            "startDisplay": "Dec 25, 2026",
+            "endDisplay": "Dec 26, 2026",
+            "allDay": true,
+            "type": "Holiday (UK)",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47636,23 +47686,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20261020T201249Z-1327354608@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "Pro Dev/Stage Swap",
-            "start": "2027-02-02T00:00:00.000Z",
-            "end": "2027-02-10T00:00:00.000Z",
-            "startDate": "2027-02-02",
-            "endDate": "2027-02-10",
-            "startDisplay": "Feb 2, 2027",
-            "endDisplay": "Feb 10, 2027",
-            "allDay": true,
-            "type": "Scheduled Maintenance",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20260827T134343Z--5677480@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47665,6 +47698,23 @@
             "endDisplay": "Feb 3, 2027",
             "allDay": true,
             "type": "Pro Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20261020T201249Z-1327354608@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "Pro Dev/Stage Swap",
+            "start": "2027-02-02T00:00:00.000Z",
+            "end": "2027-02-10T00:00:00.000Z",
+            "startDate": "2027-02-02",
+            "endDate": "2027-02-10",
+            "startDisplay": "Feb 2, 2027",
+            "endDisplay": "Feb 10, 2027",
+            "allDay": true,
+            "type": "Scheduled Maintenance",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47930,10 +47980,10 @@
     ]
   },
   "pullDiff": {
-    "previousPulledAt": "2026-12-03T22:53:05.058Z",
-    "previousPulledAtDisplay": "Dec 3, 2026, 5:53 PM",
-    "currentPulledAt": "2026-12-03T22:57:43.011Z",
-    "currentPulledAtDisplay": "Dec 3, 2026, 5:57 PM",
+    "previousPulledAt": "2026-12-03T22:57:43.011Z",
+    "previousPulledAtDisplay": "Dec 3, 2026, 5:57 PM",
+    "currentPulledAt": "2026-12-03T23:03:14.997Z",
+    "currentPulledAtDisplay": "Dec 3, 2026, 6:03 PM",
     "isBaseline": false,
     "added": [],
     "removed": [],
@@ -47941,6 +47991,17 @@
     "statusChanges": []
   },
   "pullHistory": [
+    {
+      "previousPulledAt": "2026-12-03T22:57:43.011Z",
+      "previousPulledAtDisplay": "Dec 3, 2026, 5:57 PM",
+      "currentPulledAt": "2026-12-03T23:03:14.997Z",
+      "currentPulledAtDisplay": "Dec 3, 2026, 6:03 PM",
+      "isBaseline": false,
+      "added": [],
+      "removed": [],
+      "updated": [],
+      "statusChanges": []
+    },
     {
       "previousPulledAt": "2026-12-03T22:53:05.058Z",
       "previousPulledAtDisplay": "Dec 3, 2026, 5:53 PM",
@@ -49772,17 +49833,6 @@
       "previousPulledAtDisplay": "Dec 3, 2026, 3:44 AM",
       "currentPulledAt": "2026-12-03T08:48:10.855Z",
       "currentPulledAtDisplay": "Dec 3, 2026, 3:48 AM",
-      "isBaseline": false,
-      "added": [],
-      "removed": [],
-      "updated": [],
-      "statusChanges": []
-    },
-    {
-      "previousPulledAt": "2026-12-03T08:38:01.304Z",
-      "previousPulledAtDisplay": "Dec 3, 2026, 3:38 AM",
-      "currentPulledAt": "2026-12-03T08:44:08.776Z",
-      "currentPulledAtDisplay": "Dec 3, 2026, 3:44 AM",
       "isBaseline": false,
       "added": [],
       "removed": [],
