@@ -4,8 +4,8 @@
   "dashboardVersion": "v1.11.3",
   "siteUrl": "https://golfnow.atlassian.net",
   "jql": "fixVersion = \"v3001.124.0\" ORDER BY updated DESC",
-  "pulledAt": "2026-12-03T22:38:09.517Z",
-  "pulledAtDisplay": "Dec 3, 2026, 5:38 PM",
+  "pulledAt": "2026-12-03T22:43:10.224Z",
+  "pulledAtDisplay": "Dec 3, 2026, 5:43 PM",
   "total": 24,
   "issues": [
     {
@@ -1809,10 +1809,10 @@
     "queryDescription": "Jira board \"GN Core Platform\" sprint \"2026.8\"",
     "jql": "project = \"CORE\" AND Sprint = \"2026.8\"",
     "jiraFilterUrl": "https://golfnow.atlassian.net/jira/software/c/projects/CORE/boards/75",
-    "pulledAt": "2026-12-03T22:38:09.517Z",
-    "pulledAtDisplay": "Dec 3, 2026, 5:38 PM",
-    "total": 597,
-    "mainTotal": 567,
+    "pulledAt": "2026-12-03T22:43:10.224Z",
+    "pulledAtDisplay": "Dec 3, 2026, 5:43 PM",
+    "total": 598,
+    "mainTotal": 568,
     "subtaskTotal": 30,
     "issues": [
       {
@@ -8104,6 +8104,56 @@
           "type": "Epic",
           "status": "Backlog",
           "priority": "P1"
+        }
+      },
+      {
+        "key": "CORE-15080",
+        "url": "https://golfnow.atlassian.net/browse/CORE-15080",
+        "summary": "Add a unit test project to Commerce Proxy API",
+        "description": "Why\n\nCommerce Proxy has no test project, so its invoice and fulfillment logic is verified only by QA and the build. That logic decides how each tee time's money is split between GolfNow and the course and what Commerce can book. Recent fixes in this area (CORE-15072) changed it without automated coverage.\n\nScope\n\n1. Set up the test project\n\n- Add GolfNow.Services.CommerceProxy.Core.Tests (net8.0) to GolfNow.Services.CommerceProxy.sln.\n\n- Use the test framework and mocking library the team prefers. Decide at the start of the work; xUnit with Moq or NSubstitute fits a net8.0 project.\n\n- Add fakes for the dependencies the providers call: the GolfNow API client, the Redis cache service, and the item validator.\n\n- Add a small builder for GolfNow invoice responses (TeeTimeInvoice with DueOnline, DueAtCourse, and TotalDue items, and their distributions), so tests can describe an invoice in a few lines.\n\n- build-script.ps1 builds and publishes only the Web API project. Decide whether the build should run the tests, and add a dotnet test step if so.\n\n2. First tests: the logic with the most risk\n\n- Item mapping: each key InvoiceItemMapper supports maps to the right display name, tax classification, and Component or Fee type, and an unknown key isn't supported.\n\n- Invoice creation: in InvoiceProvider.CreateInvoice:\n\n- The price check, including the fractional-cent per-player case (400) and GolfNow not honoring the override (502).\n\n- The fee split between invoice now and invoice later, including a Convenience Fee collected at the course.\n\n- An unsupported invoice item returns 500.\n\n- Distribution generation: in InvoiceProvider.GenerateDistributions:\n\n- Component distributions split between GolfNow and the course.\n\n- A fee's GolfNow distribution equals its due-online amount.\n\n- Refundability carries through.\n\n- Prepare and Execute validation: in FulfillmentProvider:\n\n- Missing, unexpected, and duplicate components and fees.\n\n- A fee due online for $0 may be left out, and is validated when included.\n\n- Price and tax mismatches.\n\n- Status codes: each FailureKind maps to the documented HTTP status (ProviderResultExtensions).\n\n- Cache keys: in RedisKeyBuilder, a different input gives a different key, sensitive values are hashed, and the cart and context checks work.\n\nOut of scope\n\n- Integration tests against GolfNow, Redis, or a database.\n\n- Controller-level tests beyond the status code mapping.\n\nAcceptance criteria\n\n- The test project builds in the solution, and its tests pass locally (and in the build, if that's added).\n\n- Each area above has tests for its main behavior and its failure cases.\n\n- The README says how to run the tests.\n\nSubtasks\n\nSubtask\n\nRepo\n\nBranch\n\nCORE-15081\n\ngn-svc-commerceproxy\n\nfeature/CORE-15081",
+        "descriptionHtml": "<h3>Why</h3><p>Commerce Proxy has no test project, so its invoice and fulfillment logic is verified only by QA and the build. That logic decides how each tee time's money is split between GolfNow and the course and what Commerce can book. Recent fixes in this area (<a href=\"https://golfnow.atlassian.net/browse/CORE-15072\" target=\"_blank\" rel=\"noopener\">CORE-15072</a>) changed it without automated coverage.</p><h3>Scope</h3><h3>1. Set up the test project</h3><ul><li><p>Add <code>GolfNow.Services.CommerceProxy.Core.Tests</code> (net8.0) to <code>GolfNow.Services.CommerceProxy.sln</code>.</p></li><li><p>Use the test framework and mocking library the team prefers. Decide at the start of the work; xUnit with Moq or NSubstitute fits a net8.0 project.</p></li><li><p>Add fakes for the dependencies the providers call: the GolfNow API client, the Redis cache service, and the item validator.</p></li><li><p>Add a small builder for GolfNow invoice responses (<code>TeeTimeInvoice</code> with <code>DueOnline</code>, <code>DueAtCourse</code>, and <code>TotalDue</code> items, and their distributions), so tests can describe an invoice in a few lines.</p></li><li><p><code>build-script.ps1</code> builds and publishes only the Web API project. Decide whether the build should run the tests, and add a <code>dotnet test</code> step if so.</p></li></ul><h3>2. First tests: the logic with the most risk</h3><ul><li><p><strong>Item mapping:</strong> each key <code>InvoiceItemMapper</code> supports maps to the right display name, tax classification, and Component or Fee type, and an unknown key isn't supported.</p></li><li><p><strong>Invoice creation:</strong> in <code>InvoiceProvider.CreateInvoice</code>:</p><ul><li><p>The price check, including the fractional-cent per-player case (<code>400</code>) and GolfNow not honoring the override (<code>502</code>).</p></li><li><p>The fee split between invoice now and invoice later, including a Convenience Fee collected at the course.</p></li><li><p>An unsupported invoice item returns <code>500</code>.</p></li></ul></li><li><p><strong>Distribution generation:</strong> in <code>InvoiceProvider.GenerateDistributions</code>:</p><ul><li><p>Component distributions split between GolfNow and the course.</p></li><li><p>A fee's GolfNow distribution equals its due-online amount.</p></li><li><p>Refundability carries through.</p></li></ul></li><li><p><strong>Prepare and Execute validation:</strong> in <code>FulfillmentProvider</code>:</p><ul><li><p>Missing, unexpected, and duplicate components and fees.</p></li><li><p>A fee due online for $0 may be left out, and is validated when included.</p></li><li><p>Price and tax mismatches.</p></li></ul></li><li><p><strong>Status codes:</strong> each <code>FailureKind</code> maps to the documented HTTP status (<code>ProviderResultExtensions</code>).</p></li><li><p><strong>Cache keys:</strong> in <code>RedisKeyBuilder</code>, a different input gives a different key, sensitive values are hashed, and the cart and context checks work.</p></li></ul><h3>Out of scope</h3><ul><li><p>Integration tests against GolfNow, Redis, or a database.</p></li><li><p>Controller-level tests beyond the status code mapping.</p></li></ul><h3>Acceptance criteria</h3><ul><li><p>The test project builds in the solution, and its tests pass locally (and in the build, if that's added).</p></li><li><p>Each area above has tests for its main behavior and its failure cases.</p></li><li><p>The README says how to run the tests.</p></li></ul><h3>Subtasks</h3><div class=\"description-table-wrap\"><table><tr><th><p>Subtask</p></th><th><p>Repo</p></th><th><p>Branch</p></th></tr><tr><td><p><a href=\"https://golfnow.atlassian.net/browse/CORE-15081\" target=\"_blank\" rel=\"noopener\">CORE-15081</a></p></td><td><p>gn-svc-commerceproxy</p></td><td><p><code>feature/CORE-15081</code></p></td></tr></table></div>",
+        "descriptionImageCount": 0,
+        "descriptionVideoCount": 0,
+        "descriptionMediaCount": 0,
+        "commentCount": 0,
+        "comments": [],
+        "lastCommentUrl": "",
+        "lastCommentDisplay": "",
+        "lastCommentAuthor": "",
+        "testChecklist": null,
+        "type": "Task",
+        "isSubtask": false,
+        "status": "Pre Planning",
+        "priority": "None",
+        "assignee": "Tyler Olechnowicz",
+        "assigneeAccountId": "5d2396c1ea26c40c2043fc92",
+        "assigneeAvatarUrl": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/5d2396c1ea26c40c2043fc92/1647fb84-acea-4c3f-b1e8-9a79aa120f8f/32",
+        "assignedDeveloper": "Unassigned",
+        "assignedDeveloperAccountId": "",
+        "assignedDeveloperAvatarUrl": "",
+        "updated": "2026-12-03T17:39:54.208-0500",
+        "updatedDisplay": "Dec 3, 2026, 5:39 PM",
+        "created": "2026-12-03T17:39:26.822-0500",
+        "createdDisplay": "Dec 3, 2026, 5:39 PM",
+        "components": [],
+        "fixVersions": [],
+        "sprints": [
+          {
+            "name": "2026.8"
+          }
+        ],
+        "sprintNames": [
+          "2026.8"
+        ],
+        "resolution": "",
+        "parent": {
+          "key": "CORE-13172",
+          "url": "https://golfnow.atlassian.net/browse/CORE-13172",
+          "summary": "Commerce Proxy API",
+          "description": "",
+          "type": "Epic",
+          "status": "Backlog",
+          "priority": "None"
         }
       },
       {
@@ -46475,13 +46525,13 @@
   "calendarMenu": {
     "schemaVersion": "hq-calendar/v1",
     "refreshSeconds": 300,
-    "pulledAt": "2026-12-03T22:36:01.765Z",
-    "pulledAtDisplay": "Dec 3, 2026, 5:36 PM",
+    "pulledAt": "2026-12-03T22:41:09.994Z",
+    "pulledAtDisplay": "Dec 3, 2026, 5:41 PM",
     "window": {
-      "start": "2026-10-19T22:36:01.764Z",
-      "end": "2027-06-01T22:36:01.764Z",
-      "startDisplay": "Oct 19, 2026, 6:36 PM",
-      "endDisplay": "Jun 1, 2027, 6:36 PM"
+      "start": "2026-10-19T22:41:09.994Z",
+      "end": "2027-06-01T22:41:09.994Z",
+      "startDisplay": "Oct 19, 2026, 6:41 PM",
+      "endDisplay": "Jun 1, 2027, 6:41 PM"
     },
     "defaultSourceId": "gn-releases",
     "duplicateSourceUrls": false,
@@ -46494,7 +46544,7 @@
         "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases",
         "description": "Default GN Releases Confluence Team Calendar.",
         "status": "loaded",
-        "pulledAt": "2026-12-03T22:36:03.933Z",
+        "pulledAt": "2026-12-03T22:41:12.297Z",
         "eventCount": 81,
         "events": [
           {
@@ -46872,40 +46922,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20261026T193601Z-1177941235@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "TN001 - v100.62",
-            "start": "2026-11-17T00:00:00.000Z",
-            "end": "2026-11-18T00:00:00.000Z",
-            "startDate": "2026-11-17",
-            "endDate": "2026-11-18",
-            "startDisplay": "Nov 17, 2026",
-            "endDisplay": "Nov 18, 2026",
-            "allDay": true,
-            "type": "Pro Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
-            "id": "20260827T134239Z--1637603159@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "TN000 - v100.62",
-            "start": "2026-11-17T00:00:00.000Z",
-            "end": "2026-11-18T00:00:00.000Z",
-            "startDate": "2026-11-17",
-            "endDate": "2026-11-18",
-            "startDisplay": "Nov 17, 2026",
-            "endDisplay": "Nov 18, 2026",
-            "allDay": true,
-            "type": "Pro Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20260115T221727Z-1802707895@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -46935,6 +46951,40 @@
             "endDisplay": "Nov 18, 2026",
             "allDay": true,
             "type": "Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20261026T193601Z-1177941235@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "TN001 - v100.62",
+            "start": "2026-11-17T00:00:00.000Z",
+            "end": "2026-11-18T00:00:00.000Z",
+            "startDate": "2026-11-17",
+            "endDate": "2026-11-18",
+            "startDisplay": "Nov 17, 2026",
+            "endDisplay": "Nov 18, 2026",
+            "allDay": true,
+            "type": "Pro Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260827T134239Z--1637603159@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "TN000 - v100.62",
+            "start": "2026-11-17T00:00:00.000Z",
+            "end": "2026-11-18T00:00:00.000Z",
+            "startDate": "2026-11-17",
+            "endDate": "2026-11-18",
+            "startDisplay": "Nov 17, 2026",
+            "endDisplay": "Nov 18, 2026",
+            "allDay": true,
+            "type": "Pro Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47450,23 +47500,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20260827T134311Z--1073635477@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "v100.64",
-            "start": "2027-01-06T00:00:00.000Z",
-            "end": "2027-01-07T00:00:00.000Z",
-            "startDate": "2027-01-06",
-            "endDate": "2027-01-07",
-            "startDisplay": "Jan 6, 2027",
-            "endDisplay": "Jan 7, 2027",
-            "allDay": true,
-            "type": "Pro Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20260824T123047Z--1465725421@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47479,6 +47512,23 @@
             "endDisplay": "Jan 7, 2027",
             "allDay": true,
             "type": "Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260827T134311Z--1073635477@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "v100.64",
+            "start": "2027-01-06T00:00:00.000Z",
+            "end": "2027-01-07T00:00:00.000Z",
+            "startDate": "2027-01-06",
+            "endDate": "2027-01-07",
+            "startDisplay": "Jan 6, 2027",
+            "endDisplay": "Jan 7, 2027",
+            "allDay": true,
+            "type": "Pro Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47586,23 +47636,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20260827T134343Z--5677480@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "v100.66",
-            "start": "2027-02-02T00:00:00.000Z",
-            "end": "2027-02-03T00:00:00.000Z",
-            "startDate": "2027-02-02",
-            "endDate": "2027-02-03",
-            "startDisplay": "Feb 2, 2027",
-            "endDisplay": "Feb 3, 2027",
-            "allDay": true,
-            "type": "Pro Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20261020T201249Z-1327354608@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47615,6 +47648,23 @@
             "endDisplay": "Feb 10, 2027",
             "allDay": true,
             "type": "Scheduled Maintenance",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260827T134343Z--5677480@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "v100.66",
+            "start": "2027-02-02T00:00:00.000Z",
+            "end": "2027-02-03T00:00:00.000Z",
+            "startDate": "2027-02-02",
+            "endDate": "2027-02-03",
+            "startDisplay": "Feb 2, 2027",
+            "endDisplay": "Feb 3, 2027",
+            "allDay": true,
+            "type": "Pro Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47880,10 +47930,10 @@
     ]
   },
   "pullDiff": {
-    "previousPulledAt": "2026-12-03T22:32:51.778Z",
-    "previousPulledAtDisplay": "Dec 3, 2026, 5:32 PM",
-    "currentPulledAt": "2026-12-03T22:38:09.517Z",
-    "currentPulledAtDisplay": "Dec 3, 2026, 5:38 PM",
+    "previousPulledAt": "2026-12-03T22:38:09.517Z",
+    "previousPulledAtDisplay": "Dec 3, 2026, 5:38 PM",
+    "currentPulledAt": "2026-12-03T22:43:10.224Z",
+    "currentPulledAtDisplay": "Dec 3, 2026, 5:43 PM",
     "isBaseline": false,
     "added": [],
     "removed": [],
@@ -47891,6 +47941,17 @@
     "statusChanges": []
   },
   "pullHistory": [
+    {
+      "previousPulledAt": "2026-12-03T22:38:09.517Z",
+      "previousPulledAtDisplay": "Dec 3, 2026, 5:38 PM",
+      "currentPulledAt": "2026-12-03T22:43:10.224Z",
+      "currentPulledAtDisplay": "Dec 3, 2026, 5:43 PM",
+      "isBaseline": false,
+      "added": [],
+      "removed": [],
+      "updated": [],
+      "statusChanges": []
+    },
     {
       "previousPulledAt": "2026-12-03T22:32:51.778Z",
       "previousPulledAtDisplay": "Dec 3, 2026, 5:32 PM",
@@ -49722,17 +49783,6 @@
       "previousPulledAtDisplay": "Dec 3, 2026, 3:22 AM",
       "currentPulledAt": "2026-12-03T08:27:50.613Z",
       "currentPulledAtDisplay": "Dec 3, 2026, 3:27 AM",
-      "isBaseline": false,
-      "added": [],
-      "removed": [],
-      "updated": [],
-      "statusChanges": []
-    },
-    {
-      "previousPulledAt": "2026-12-03T08:17:46.262Z",
-      "previousPulledAtDisplay": "Dec 3, 2026, 3:17 AM",
-      "currentPulledAt": "2026-12-03T08:22:59.295Z",
-      "currentPulledAtDisplay": "Dec 3, 2026, 3:22 AM",
       "isBaseline": false,
       "added": [],
       "removed": [],
