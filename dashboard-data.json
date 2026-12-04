@@ -4,8 +4,8 @@
   "dashboardVersion": "v1.11.3",
   "siteUrl": "https://golfnow.atlassian.net",
   "jql": "fixVersion = \"v3001.124.0\" ORDER BY updated DESC",
-  "pulledAt": "2026-12-04T10:08:17.812Z",
-  "pulledAtDisplay": "Dec 4, 2026, 5:08 AM",
+  "pulledAt": "2026-12-04T10:13:47.609Z",
+  "pulledAtDisplay": "Dec 4, 2026, 5:13 AM",
   "total": 24,
   "issues": [
     {
@@ -1809,8 +1809,8 @@
     "queryDescription": "Jira board \"GN Core Platform\" sprint \"2026.8\"",
     "jql": "project = \"CORE\" AND Sprint = \"2026.8\"",
     "jiraFilterUrl": "https://golfnow.atlassian.net/jira/software/c/projects/CORE/boards/75",
-    "pulledAt": "2026-12-04T10:08:17.812Z",
-    "pulledAtDisplay": "Dec 4, 2026, 5:08 AM",
+    "pulledAt": "2026-12-04T10:13:47.609Z",
+    "pulledAtDisplay": "Dec 4, 2026, 5:13 AM",
     "total": 600,
     "mainTotal": 570,
     "subtaskTotal": 30,
@@ -8107,6 +8107,58 @@
         }
       },
       {
+        "key": "CORE-15075",
+        "url": "https://golfnow.atlassian.net/browse/CORE-15075",
+        "summary": "Pro Agenda - Partial Refunds & Split Tenders",
+        "description": "Summary\n\nSend each payment on a Pro Agenda (PROA) booking to Agenda as its own order payment, and refund each payment with its own refund call. This follows CORE-14942 / CORE-14998 (gn-main PR #2447), which sends one payment per order and one refund call per refund. It is outside that PR's scope.  Further, right now we are keeping Partial refunds off.  This will not be doable until this is enabled.\n\nPlan of record:  . It builds on sections 6.2, 6.8, 6.10 and D6 of gn-main’s plans/CORE-14942-proa-improved-refund-support.md.\n\nGoal\n\n- Order: PROATeeSheet.CreateOrderRequest sends one payment entry per tender, numbered from 1: payment-1, payment-2, and so on. Example: a booking paid 50% by gift card and 50% by card gives a payment-1 gift card entry and a payment-2 card entry, each with its own amount, type and reference.\n\n- Refund: a refund sends one POST to {account}/Orders/{orderId}/Refund per payment it touches, each body for that payment's share only. A full refund of the 50/50 order is two calls.\n\nToday\n\n- One payment on the order. The order has a single payment-1 for the course's whole amount, tax included. A split tender is reported as one type, and a card wins.\n\n- One payment item stored. Only the first payment item and the first reference are kept, in the confirmation number {orderId}|{bookingId}|{paymentItemId}|{paymentReferenceId}.\n\n- One refund body. Every refund is one body against that payment item: EntireOrder (15) for a whole refund, or FlatAmount (17) for a partial, capped at Agenda's balance.\n\n- Partial refunds are off by default (PROA:PartialRefundsEnabled). Agenda's docs put them outside the agreed MVP scope.\n\n- Metadata type 91 (InterfaceOrderPaymentItemIds) exists in code and in the DB (CORE-14999) but is not written yet.\n\nAlready decided (CORE-14942)\n\n- One payment entry per tender, with GolfNow doing the split. Agenda receives the amounts already split.\n\n- Each payment is that tender's share of the course amount. The rounding cent goes on the last payment, so the payments add up exactly.\n\n- The confirmation number stays four parts. The map from tender to Agenda payment item, with each payment's reference, goes in metadata 91.\n\n- Each refund request has its own referenceID, which is Agenda's per-order idempotency key. Metadata 92 and 55 record one entry per request.\n\n- Account balance stays blocked as a payment, and is never sent on a refund.\n\nOpen decisions (Agenda / business)\n\n- Where each tender's share comes from. Booking and refund both fill tenders one after another, not by percentage. A $60 gift card / $40 card booking refunded by half gives $50 / $0, not $30 / $20.\n\n- Recommended: send the amounts GolfNow actually credits to each tender, if Agenda accepts them (A1).\n\n- The other option: make GolfNow's split-tender refunds proportional. That is a wider payments change.\n\n- One entry per tender, or per tender type, for example two gift cards. Recommended: per tender, so each keeps its own reference.\n\n- Other tenders, if any can pay the course's share: send them as Unknown, leave them off the order, or refuse them.\n\n- A full refund of a split order: one EntireOrder per payment (if A2 allows it), one EntireOrder for the whole order, or one FlatAmount per payment. FlatAmount is a partial type, so that option needs Agenda's agreement (A3).\n\nQuestions for Agenda\n\n- A1. Will Agenda accept per-payment refund amounts that are not in proportion to the original payments, for example $50 / $0 on a $60 / $40 order? (Asked 2026-11-25; no reply yet.)\n\n- A2. On an order with more than one payment, does one EntireOrder (15) refund every payment, or only the one named by paymentItemID / paymentReferenceID?\n\n- A3. What refund type and body refund one payment item in full, and in part, on a closed order? PaymentItem (23) was rejected in the sandbox; FlatAmount (17) works. Is a split-tender refund inside the agreed scope?\n\n- A4. Does the create-order response list payment.items[] in the order of our payment-N keys? Or does each item carry something we can match on, such as its reference, type or amount?\n\n- A5. Does GET order show a refunded or remaining amount per payment item? We need it to cap each call.\n\n- A6. Are two requests in one refund, for different payments with different referenceIDs, accepted as separate refunds? Is a format such as {refundInvoiceId}-{n} fine?\n\n- A7. When one payment is fully refunded and the other is not yet, does the booking stay paid?\n\nScope\n\nPhase 0: answers first\n\n- Get answers to A1–A7 and decisions 1–4.\n\n- Check that each tender's course distributions exist when the order is built.\n\nPhase 1: one payment entry per tender on the order. It can ship before Phase 2 if A2 confirms one EntireOrder still refunds a multi-payment order whole.\n\n- Carry a list of tenders on the reservation request: type, reference, card data for the card only, and course share. This replaces the card and gift card flags, and is a chance to merge SupplementalPaymentData (CORE-14769).\n\n- Split the course amount across the tenders. The payments must sum exactly to line + taxes. A tender whose share is $0 is left out, without a gap in the numbering.\n\n- Build payment-1…payment-N. A single-tender booking is unchanged.\n\n- Match the response's payment items to the entries (A4). An item that can't be matched fails the booking and runs the existing rollback.\n\n- Write the map to metadata 91. The confirmation number keeps the first payment item, so nothing that reads it changes.\n\n- Rollback refunds: one call, or one per payment (A2), each with that payment's own type.\n\nPhase 2: one refund call per payment\n\n- Refund items: one RefundItem per refund payment with a positive course share, each with its own amount and payment method.\n\n- Payment items: read metadata 91 to find each payment's Agenda payment item and reference.\n\n- An order without 91 still refunds a single payment as today.\n\n- A split refund on such an order throws before anything is sent.\n\n- Requests: send one request per payment, each with its own payment item, reference, payment type and referenceID, and the refund type from decision 4.\n\n- Balance and cap: per payment, from GET order (A5), with a per-payment fallback from metadata 92.\n\n- Whole-refund checks: per payment. Each payment's course share must cover that payment's remainder exactly.\n\n- Recording: one 92 entry and one 55 entry per accepted request.\n\n- One call succeeds and the next fails:\n\n- Stop at the failure, and save the successful calls before the failure marker.\n\n- The InterfaceRefundFailed alert names which payments were refunded.\n\n- The GolfNow refund stands.\n\n- A retry replays the calls that succeeded and sends the rest.\n\nPhase 3: clean-up\n\n- The card-first payment-type rules are then used only for orders without 91. Update or remove them, and the related comments.\n\nAcceptance criteria\n\n- A split gift card + card booking creates an Agenda order with one payment per tender. The payment amounts sum exactly to the order total, and each payment has its own type and reference.\n\n- A single-tender booking and its refunds behave as today.\n\n- Metadata 91 holds each Agenda payment item with its tender and reference.\n\n- A refund of a split order sends one call per payment it touches. Each call has its own payment item, payment type and referenceID, and is capped at that payment's balance.\n\n- A partial failure leaves the successful calls recorded and raises the refund-failed alert. A retry does not refund the same payment twice.\n\n- An order created before this change is still refunded correctly; a split refund on it is refused before anything is sent.\n\nTesting\n\n- Unit tests:\n\n- splitting the order across tenders, including rounding and a $0 share;\n\n- matching the create-order response to the entries;\n\n- the metadata 91 value and its size limit;\n\n- one refund call per payment;\n\n- the per-payment cap and fallback;\n\n- a partial failure and its retry;\n\n- rollbacks on a split order;\n\n- the whole-refund check across every split.\n\n- Agenda sandbox:\n\n- create a split order and check how Agenda lists its payments;\n\n- a full refund, with GET order and Get Booking read after each call;\n\n- a partial refund that touches one tender, then the other;\n\n- a retry of the same refund, which should replay;\n\n- the rollback refund on a split order.\n\nSize and risk\n\n- Phase 1: moderate. About four files, and no DB change, since metadata 91 exists.\n\n- Phase 2: larger. It touches the refund activity, the sender, the balance and cap logic, the whole-refund check, the metadata writes and the failure handling.\n\n- Risk: most of it is in decision 1 and in A2 / A3. Phase 2 should not be built until those are settled.",
+        "descriptionHtml": "<h3>Summary</h3><p>Send each payment on a Pro Agenda (PROA) booking to Agenda as its own order payment, and refund each payment with its own refund call. This follows CORE-14942 / CORE-14998 (gn-main PR #2447), which sends one payment per order and one refund call per refund. It is outside that PR's scope.  Further, right now we are keeping Partial refunds off.  This will not be doable until this is enabled.</p><p><strong>Plan of record:</strong>  . It builds on sections 6.2, 6.8, 6.10 and D6 of gn-main’s <code>plans/CORE-14942-proa-improved-refund-support.md</code>.</p><h3>Goal</h3><ol><li><p><strong>Order:</strong> <code>PROATeeSheet.CreateOrderRequest</code> sends one payment entry per tender, numbered from 1: <code>payment-1</code>, <code>payment-2</code>, and so on. Example: a booking paid 50% by gift card and 50% by card gives a <code>payment-1</code> gift card entry and a <code>payment-2</code> card entry, each with its own amount, type and reference.</p></li><li><p><strong>Refund:</strong> a refund sends one POST to <code>{account}/Orders/{orderId}/Refund</code> per payment it touches, each body for that payment's share only. A full refund of the 50/50 order is two calls.</p></li></ol><h3>Today</h3><ul><li><p><strong>One payment on the order.</strong> The order has a single <code>payment-1</code> for the course's whole amount, tax included. A split tender is reported as one type, and a card wins.</p></li><li><p><strong>One payment item stored.</strong> Only the first payment item and the first reference are kept, in the confirmation number <code>{orderId}|{bookingId}|{paymentItemId}|{paymentReferenceId}</code>.</p></li><li><p><strong>One refund body.</strong> Every refund is one body against that payment item: EntireOrder (15) for a whole refund, or FlatAmount (17) for a partial, capped at Agenda's balance.</p></li><li><p><strong>Partial refunds are off by default</strong> (<code>PROA:PartialRefundsEnabled</code>). Agenda's docs put them outside the agreed MVP scope.</p></li><li><p><strong>Metadata type 91</strong> (<code>InterfaceOrderPaymentItemIds</code>) exists in code and in the DB (CORE-14999) but is not written yet.</p></li></ul><h3>Already decided (CORE-14942)</h3><ul><li><p><strong>One payment entry per tender</strong>, with GolfNow doing the split. Agenda receives the amounts already split.</p></li><li><p><strong>Each payment is that tender's share of the course amount.</strong> The rounding cent goes on the last payment, so the payments add up exactly.</p></li><li><p><strong>The confirmation number stays four parts.</strong> The map from tender to Agenda payment item, with each payment's reference, goes in metadata 91.</p></li><li><p><strong>Each refund request has its own </strong><code>referenceID</code>, which is Agenda's per-order idempotency key. Metadata 92 and 55 record one entry per request.</p></li><li><p><strong>Account balance stays blocked</strong> as a payment, and is never sent on a refund.</p></li></ul><h3>Open decisions (Agenda / business)</h3><ol><li><p><strong>Where each tender's share comes from.</strong> Booking and refund both fill tenders one after another, not by percentage. A $60 gift card / $40 card booking refunded by half gives $50 / $0, not $30 / $20.</p><ul><li><p><strong>Recommended:</strong> send the amounts GolfNow actually credits to each tender, if Agenda accepts them (A1).</p></li><li><p><strong>The other option:</strong> make GolfNow's split-tender refunds proportional. That is a wider payments change.</p></li></ul></li><li><p><strong>One entry per tender, or per tender type</strong>, for example two gift cards. <strong>Recommended:</strong> per tender, so each keeps its own reference.</p></li><li><p><strong>Other tenders, if any can pay the course's share:</strong> send them as <code>Unknown</code>, leave them off the order, or refuse them.</p></li><li><p><strong>A full refund of a split order:</strong> one EntireOrder per payment (if A2 allows it), one EntireOrder for the whole order, or one FlatAmount per payment. FlatAmount is a partial type, so that option needs Agenda's agreement (A3).</p></li></ol><h3>Questions for Agenda</h3><ul><li><p><strong>A1.</strong> Will Agenda accept per-payment refund amounts that are not in proportion to the original payments, for example $50 / $0 on a $60 / $40 order? <em>(Asked 2026-11-25; no reply yet.)</em></p></li><li><p><strong>A2.</strong> On an order with more than one payment, does one EntireOrder (15) refund every payment, or only the one named by <code>paymentItemID</code> / <code>paymentReferenceID</code>?</p></li><li><p><strong>A3.</strong> What refund type and body refund one payment item in full, and in part, on a <strong>closed</strong> order? PaymentItem (23) was rejected in the sandbox; FlatAmount (17) works. Is a split-tender refund inside the agreed scope?</p></li><li><p><strong>A4.</strong> Does the create-order response list <code>payment.items[]</code> in the order of our <code>payment-N</code> keys? Or does each item carry something we can match on, such as its reference, type or amount?</p></li><li><p><strong>A5.</strong> Does GET order show a refunded or remaining amount per payment item? We need it to cap each call.</p></li><li><p><strong>A6.</strong> Are two requests in one refund, for different payments with different <code>referenceID</code>s, accepted as separate refunds? Is a format such as <code>{refundInvoiceId}-{n}</code> fine?</p></li><li><p><strong>A7.</strong> When one payment is fully refunded and the other is not yet, does the booking stay <code>paid</code>?</p></li></ul><h3>Scope</h3><p><strong>Phase 0: answers first</strong></p><ul><li><p>Get answers to A1–A7 and decisions 1–4.</p></li><li><p>Check that each tender's course distributions exist when the order is built.</p></li></ul><p><strong>Phase 1: one payment entry per tender on the order.</strong> It can ship before Phase 2 if A2 confirms one EntireOrder still refunds a multi-payment order whole.</p><ul><li><p>Carry a list of tenders on the reservation request: type, reference, card data for the card only, and course share. This replaces the card and gift card flags, and is a chance to merge SupplementalPaymentData (CORE-14769).</p></li><li><p>Split the course amount across the tenders. The payments must sum exactly to line + taxes. A tender whose share is $0 is left out, without a gap in the numbering.</p></li><li><p>Build <code>payment-1</code>…<code>payment-N</code>. A single-tender booking is unchanged.</p></li><li><p>Match the response's payment items to the entries (A4). An item that can't be matched fails the booking and runs the existing rollback.</p></li><li><p>Write the map to metadata 91. The confirmation number keeps the first payment item, so nothing that reads it changes.</p></li><li><p>Rollback refunds: one call, or one per payment (A2), each with that payment's own type.</p></li></ul><p><strong>Phase 2: one refund call per payment</strong></p><ul><li><p><strong>Refund items:</strong> one <code>RefundItem</code> per refund payment with a positive course share, each with its own amount and payment method.</p></li><li><p><strong>Payment items:</strong> read metadata 91 to find each payment's Agenda payment item and reference.</p><ul><li><p>An order without 91 still refunds a single payment as today.</p></li><li><p>A split refund on such an order throws before anything is sent.</p></li></ul></li><li><p><strong>Requests:</strong> send one request per payment, each with its own payment item, reference, payment type and <code>referenceID</code>, and the refund type from decision 4.</p></li><li><p><strong>Balance and cap:</strong> per payment, from GET order (A5), with a per-payment fallback from metadata 92.</p></li><li><p><strong>Whole-refund checks:</strong> per payment. Each payment's course share must cover that payment's remainder exactly.</p></li><li><p><strong>Recording:</strong> one 92 entry and one 55 entry per accepted request.</p></li><li><p><strong>One call succeeds and the next fails:</strong></p><ul><li><p>Stop at the failure, and save the successful calls before the failure marker.</p></li><li><p>The <code>InterfaceRefundFailed</code> alert names which payments were refunded.</p></li><li><p>The GolfNow refund stands.</p></li><li><p>A retry replays the calls that succeeded and sends the rest.</p></li></ul></li></ul><p><strong>Phase 3: clean-up</strong></p><ul><li><p>The card-first payment-type rules are then used only for orders without 91. Update or remove them, and the related comments.</p></li></ul><h3>Acceptance criteria</h3><ul><li><p>A split gift card + card booking creates an Agenda order with one payment per tender. The payment amounts sum exactly to the order total, and each payment has its own type and reference.</p></li><li><p>A single-tender booking and its refunds behave as today.</p></li><li><p>Metadata 91 holds each Agenda payment item with its tender and reference.</p></li><li><p>A refund of a split order sends one call per payment it touches. Each call has its own payment item, payment type and <code>referenceID</code>, and is capped at that payment's balance.</p></li><li><p>A partial failure leaves the successful calls recorded and raises the refund-failed alert. A retry does not refund the same payment twice.</p></li><li><p>An order created before this change is still refunded correctly; a split refund on it is refused before anything is sent.</p></li></ul><h3>Testing</h3><ul><li><p><strong>Unit tests:</strong></p><ul><li><p>splitting the order across tenders, including rounding and a $0 share;</p></li><li><p>matching the create-order response to the entries;</p></li><li><p>the metadata 91 value and its size limit;</p></li><li><p>one refund call per payment;</p></li><li><p>the per-payment cap and fallback;</p></li><li><p>a partial failure and its retry;</p></li><li><p>rollbacks on a split order;</p></li><li><p>the whole-refund check across every split.</p></li></ul></li><li><p><strong>Agenda sandbox:</strong></p><ul><li><p>create a split order and check how Agenda lists its payments;</p></li><li><p>a full refund, with GET order and Get Booking read after each call;</p></li><li><p>a partial refund that touches one tender, then the other;</p></li><li><p>a retry of the same refund, which should replay;</p></li><li><p>the rollback refund on a split order.</p></li></ul></li></ul><h3>Size and risk</h3><ul><li><p><strong>Phase 1:</strong> moderate. About four files, and no DB change, since metadata 91 exists.</p></li><li><p><strong>Phase 2:</strong> larger. It touches the refund activity, the sender, the balance and cap logic, the whole-refund check, the metadata writes and the failure handling.</p></li><li><p><strong>Risk:</strong> most of it is in decision 1 and in A2 / A3. Phase 2 should not be built until those are settled.</p></li></ul>",
+        "descriptionImageCount": 0,
+        "descriptionVideoCount": 0,
+        "descriptionMediaCount": 0,
+        "commentCount": 0,
+        "comments": [],
+        "lastCommentUrl": "",
+        "lastCommentDisplay": "",
+        "lastCommentAuthor": "",
+        "testChecklist": null,
+        "type": "Story",
+        "isSubtask": false,
+        "status": "Pre Planning",
+        "priority": "None",
+        "assignee": "Unassigned",
+        "assigneeAccountId": "",
+        "assigneeAvatarUrl": "",
+        "assignedDeveloper": "Unassigned",
+        "assignedDeveloperAccountId": "",
+        "assignedDeveloperAvatarUrl": "",
+        "updated": "2026-12-04T05:08:31.174-0500",
+        "updatedDisplay": "Dec 4, 2026, 5:08 AM",
+        "created": "2026-12-03T15:12:36.367-0500",
+        "createdDisplay": "Dec 3, 2026, 3:12 PM",
+        "components": [
+          "GolfNow.Services.Reservation"
+        ],
+        "fixVersions": [],
+        "sprints": [
+          {
+            "name": "2026.8"
+          }
+        ],
+        "sprintNames": [
+          "2026.8"
+        ],
+        "resolution": "",
+        "parent": {
+          "key": "CORE-14268",
+          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
+          "summary": "OpEx",
+          "description": "",
+          "type": "Epic",
+          "status": "Backlog",
+          "priority": "None"
+        }
+      },
+      {
         "key": "CORE-15086",
         "url": "https://golfnow.atlassian.net/browse/CORE-15086",
         "summary": "Upgrade Commerce Proxy API to .NET 10",
@@ -8494,56 +8546,6 @@
         "updatedDisplay": "Dec 3, 2026, 5:05 PM",
         "created": "2026-12-03T16:45:13.185-0500",
         "createdDisplay": "Dec 3, 2026, 4:45 PM",
-        "components": [],
-        "fixVersions": [],
-        "sprints": [
-          {
-            "name": "2026.8"
-          }
-        ],
-        "sprintNames": [
-          "2026.8"
-        ],
-        "resolution": "",
-        "parent": {
-          "key": "CORE-14268",
-          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
-          "summary": "OpEx",
-          "description": "",
-          "type": "Epic",
-          "status": "Backlog",
-          "priority": "None"
-        }
-      },
-      {
-        "key": "CORE-15075",
-        "url": "https://golfnow.atlassian.net/browse/CORE-15075",
-        "summary": "Pro Agenda - Partial Refunds & Split Tenders",
-        "description": "Summary\n\nSend each payment on a Pro Agenda (PROA) booking to Agenda as its own order payment, and refund each payment with its own refund call. This follows CORE-14942 / CORE-14998 (gn-main PR #2447), which sends one payment per order and one refund call per refund. It is outside that PR's scope.  Further, right now we are keeping Partial refunds off.  This will not be doable until this is enabled.\n\nPlan of record:  . It builds on sections 6.2, 6.8, 6.10 and D6 of gn-main’s plans/CORE-14942-proa-improved-refund-support.md.\n\nGoal\n\n- Order: PROATeeSheet.CreateOrderRequest sends one payment entry per tender, numbered from 1: payment-1, payment-2, and so on. Example: a booking paid 50% by gift card and 50% by card gives a payment-1 gift card entry and a payment-2 card entry, each with its own amount, type and reference.\n\n- Refund: a refund sends one POST to {account}/Orders/{orderId}/Refund per payment it touches, each body for that payment's share only. A full refund of the 50/50 order is two calls.\n\nToday\n\n- One payment on the order. The order has a single payment-1 for the course's whole amount, tax included. A split tender is reported as one type, and a card wins.\n\n- One payment item stored. Only the first payment item and the first reference are kept, in the confirmation number {orderId}|{bookingId}|{paymentItemId}|{paymentReferenceId}.\n\n- One refund body. Every refund is one body against that payment item: EntireOrder (15) for a whole refund, or FlatAmount (17) for a partial, capped at Agenda's balance.\n\n- Partial refunds are off by default (PROA:PartialRefundsEnabled). Agenda's docs put them outside the agreed MVP scope.\n\n- Metadata type 91 (InterfaceOrderPaymentItemIds) exists in code and in the DB (CORE-14999) but is not written yet.\n\nAlready decided (CORE-14942)\n\n- One payment entry per tender, with GolfNow doing the split. Agenda receives the amounts already split.\n\n- Each payment is that tender's share of the course amount. The rounding cent goes on the last payment, so the payments add up exactly.\n\n- The confirmation number stays four parts. The map from tender to Agenda payment item, with each payment's reference, goes in metadata 91.\n\n- Each refund request has its own referenceID, which is Agenda's per-order idempotency key. Metadata 92 and 55 record one entry per request.\n\n- Account balance stays blocked as a payment, and is never sent on a refund.\n\nOpen decisions (Agenda / business)\n\n- Where each tender's share comes from. Booking and refund both fill tenders one after another, not by percentage. A $60 gift card / $40 card booking refunded by half gives $50 / $0, not $30 / $20.\n\n- Recommended: send the amounts GolfNow actually credits to each tender, if Agenda accepts them (A1).\n\n- The other option: make GolfNow's split-tender refunds proportional. That is a wider payments change.\n\n- One entry per tender, or per tender type, for example two gift cards. Recommended: per tender, so each keeps its own reference.\n\n- Other tenders, if any can pay the course's share: send them as Unknown, leave them off the order, or refuse them.\n\n- A full refund of a split order: one EntireOrder per payment (if A2 allows it), one EntireOrder for the whole order, or one FlatAmount per payment. FlatAmount is a partial type, so that option needs Agenda's agreement (A3).\n\nQuestions for Agenda\n\n- A1. Will Agenda accept per-payment refund amounts that are not in proportion to the original payments, for example $50 / $0 on a $60 / $40 order? (Asked 2026-11-25; no reply yet.)\n\n- A2. On an order with more than one payment, does one EntireOrder (15) refund every payment, or only the one named by paymentItemID / paymentReferenceID?\n\n- A3. What refund type and body refund one payment item in full, and in part, on a closed order? PaymentItem (23) was rejected in the sandbox; FlatAmount (17) works. Is a split-tender refund inside the agreed scope?\n\n- A4. Does the create-order response list payment.items[] in the order of our payment-N keys? Or does each item carry something we can match on, such as its reference, type or amount?\n\n- A5. Does GET order show a refunded or remaining amount per payment item? We need it to cap each call.\n\n- A6. Are two requests in one refund, for different payments with different referenceIDs, accepted as separate refunds? Is a format such as {refundInvoiceId}-{n} fine?\n\n- A7. When one payment is fully refunded and the other is not yet, does the booking stay paid?\n\nScope\n\nPhase 0: answers first\n\n- Get answers to A1–A7 and decisions 1–4.\n\n- Check that each tender's course distributions exist when the order is built.\n\nPhase 1: one payment entry per tender on the order. It can ship before Phase 2 if A2 confirms one EntireOrder still refunds a multi-payment order whole.\n\n- Carry a list of tenders on the reservation request: type, reference, card data for the card only, and course share. This replaces the card and gift card flags, and is a chance to merge SupplementalPaymentData (CORE-14769).\n\n- Split the course amount across the tenders. The payments must sum exactly to line + taxes. A tender whose share is $0 is left out, without a gap in the numbering.\n\n- Build payment-1…payment-N. A single-tender booking is unchanged.\n\n- Match the response's payment items to the entries (A4). An item that can't be matched fails the booking and runs the existing rollback.\n\n- Write the map to metadata 91. The confirmation number keeps the first payment item, so nothing that reads it changes.\n\n- Rollback refunds: one call, or one per payment (A2), each with that payment's own type.\n\nPhase 2: one refund call per payment\n\n- Refund items: one RefundItem per refund payment with a positive course share, each with its own amount and payment method.\n\n- Payment items: read metadata 91 to find each payment's Agenda payment item and reference.\n\n- An order without 91 still refunds a single payment as today.\n\n- A split refund on such an order throws before anything is sent.\n\n- Requests: send one request per payment, each with its own payment item, reference, payment type and referenceID, and the refund type from decision 4.\n\n- Balance and cap: per payment, from GET order (A5), with a per-payment fallback from metadata 92.\n\n- Whole-refund checks: per payment. Each payment's course share must cover that payment's remainder exactly.\n\n- Recording: one 92 entry and one 55 entry per accepted request.\n\n- One call succeeds and the next fails:\n\n- Stop at the failure, and save the successful calls before the failure marker.\n\n- The InterfaceRefundFailed alert names which payments were refunded.\n\n- The GolfNow refund stands.\n\n- A retry replays the calls that succeeded and sends the rest.\n\nPhase 3: clean-up\n\n- The card-first payment-type rules are then used only for orders without 91. Update or remove them, and the related comments.\n\nAcceptance criteria\n\n- A split gift card + card booking creates an Agenda order with one payment per tender. The payment amounts sum exactly to the order total, and each payment has its own type and reference.\n\n- A single-tender booking and its refunds behave as today.\n\n- Metadata 91 holds each Agenda payment item with its tender and reference.\n\n- A refund of a split order sends one call per payment it touches. Each call has its own payment item, payment type and referenceID, and is capped at that payment's balance.\n\n- A partial failure leaves the successful calls recorded and raises the refund-failed alert. A retry does not refund the same payment twice.\n\n- An order created before this change is still refunded correctly; a split refund on it is refused before anything is sent.\n\nTesting\n\n- Unit tests:\n\n- splitting the order across tenders, including rounding and a $0 share;\n\n- matching the create-order response to the entries;\n\n- the metadata 91 value and its size limit;\n\n- one refund call per payment;\n\n- the per-payment cap and fallback;\n\n- a partial failure and its retry;\n\n- rollbacks on a split order;\n\n- the whole-refund check across every split.\n\n- Agenda sandbox:\n\n- create a split order and check how Agenda lists its payments;\n\n- a full refund, with GET order and Get Booking read after each call;\n\n- a partial refund that touches one tender, then the other;\n\n- a retry of the same refund, which should replay;\n\n- the rollback refund on a split order.\n\nSize and risk\n\n- Phase 1: moderate. About four files, and no DB change, since metadata 91 exists.\n\n- Phase 2: larger. It touches the refund activity, the sender, the balance and cap logic, the whole-refund check, the metadata writes and the failure handling.\n\n- Risk: most of it is in decision 1 and in A2 / A3. Phase 2 should not be built until those are settled.",
-        "descriptionHtml": "<h3>Summary</h3><p>Send each payment on a Pro Agenda (PROA) booking to Agenda as its own order payment, and refund each payment with its own refund call. This follows CORE-14942 / CORE-14998 (gn-main PR #2447), which sends one payment per order and one refund call per refund. It is outside that PR's scope.  Further, right now we are keeping Partial refunds off.  This will not be doable until this is enabled.</p><p><strong>Plan of record:</strong>  . It builds on sections 6.2, 6.8, 6.10 and D6 of gn-main’s <code>plans/CORE-14942-proa-improved-refund-support.md</code>.</p><h3>Goal</h3><ol><li><p><strong>Order:</strong> <code>PROATeeSheet.CreateOrderRequest</code> sends one payment entry per tender, numbered from 1: <code>payment-1</code>, <code>payment-2</code>, and so on. Example: a booking paid 50% by gift card and 50% by card gives a <code>payment-1</code> gift card entry and a <code>payment-2</code> card entry, each with its own amount, type and reference.</p></li><li><p><strong>Refund:</strong> a refund sends one POST to <code>{account}/Orders/{orderId}/Refund</code> per payment it touches, each body for that payment's share only. A full refund of the 50/50 order is two calls.</p></li></ol><h3>Today</h3><ul><li><p><strong>One payment on the order.</strong> The order has a single <code>payment-1</code> for the course's whole amount, tax included. A split tender is reported as one type, and a card wins.</p></li><li><p><strong>One payment item stored.</strong> Only the first payment item and the first reference are kept, in the confirmation number <code>{orderId}|{bookingId}|{paymentItemId}|{paymentReferenceId}</code>.</p></li><li><p><strong>One refund body.</strong> Every refund is one body against that payment item: EntireOrder (15) for a whole refund, or FlatAmount (17) for a partial, capped at Agenda's balance.</p></li><li><p><strong>Partial refunds are off by default</strong> (<code>PROA:PartialRefundsEnabled</code>). Agenda's docs put them outside the agreed MVP scope.</p></li><li><p><strong>Metadata type 91</strong> (<code>InterfaceOrderPaymentItemIds</code>) exists in code and in the DB (CORE-14999) but is not written yet.</p></li></ul><h3>Already decided (CORE-14942)</h3><ul><li><p><strong>One payment entry per tender</strong>, with GolfNow doing the split. Agenda receives the amounts already split.</p></li><li><p><strong>Each payment is that tender's share of the course amount.</strong> The rounding cent goes on the last payment, so the payments add up exactly.</p></li><li><p><strong>The confirmation number stays four parts.</strong> The map from tender to Agenda payment item, with each payment's reference, goes in metadata 91.</p></li><li><p><strong>Each refund request has its own </strong><code>referenceID</code>, which is Agenda's per-order idempotency key. Metadata 92 and 55 record one entry per request.</p></li><li><p><strong>Account balance stays blocked</strong> as a payment, and is never sent on a refund.</p></li></ul><h3>Open decisions (Agenda / business)</h3><ol><li><p><strong>Where each tender's share comes from.</strong> Booking and refund both fill tenders one after another, not by percentage. A $60 gift card / $40 card booking refunded by half gives $50 / $0, not $30 / $20.</p><ul><li><p><strong>Recommended:</strong> send the amounts GolfNow actually credits to each tender, if Agenda accepts them (A1).</p></li><li><p><strong>The other option:</strong> make GolfNow's split-tender refunds proportional. That is a wider payments change.</p></li></ul></li><li><p><strong>One entry per tender, or per tender type</strong>, for example two gift cards. <strong>Recommended:</strong> per tender, so each keeps its own reference.</p></li><li><p><strong>Other tenders, if any can pay the course's share:</strong> send them as <code>Unknown</code>, leave them off the order, or refuse them.</p></li><li><p><strong>A full refund of a split order:</strong> one EntireOrder per payment (if A2 allows it), one EntireOrder for the whole order, or one FlatAmount per payment. FlatAmount is a partial type, so that option needs Agenda's agreement (A3).</p></li></ol><h3>Questions for Agenda</h3><ul><li><p><strong>A1.</strong> Will Agenda accept per-payment refund amounts that are not in proportion to the original payments, for example $50 / $0 on a $60 / $40 order? <em>(Asked 2026-11-25; no reply yet.)</em></p></li><li><p><strong>A2.</strong> On an order with more than one payment, does one EntireOrder (15) refund every payment, or only the one named by <code>paymentItemID</code> / <code>paymentReferenceID</code>?</p></li><li><p><strong>A3.</strong> What refund type and body refund one payment item in full, and in part, on a <strong>closed</strong> order? PaymentItem (23) was rejected in the sandbox; FlatAmount (17) works. Is a split-tender refund inside the agreed scope?</p></li><li><p><strong>A4.</strong> Does the create-order response list <code>payment.items[]</code> in the order of our <code>payment-N</code> keys? Or does each item carry something we can match on, such as its reference, type or amount?</p></li><li><p><strong>A5.</strong> Does GET order show a refunded or remaining amount per payment item? We need it to cap each call.</p></li><li><p><strong>A6.</strong> Are two requests in one refund, for different payments with different <code>referenceID</code>s, accepted as separate refunds? Is a format such as <code>{refundInvoiceId}-{n}</code> fine?</p></li><li><p><strong>A7.</strong> When one payment is fully refunded and the other is not yet, does the booking stay <code>paid</code>?</p></li></ul><h3>Scope</h3><p><strong>Phase 0: answers first</strong></p><ul><li><p>Get answers to A1–A7 and decisions 1–4.</p></li><li><p>Check that each tender's course distributions exist when the order is built.</p></li></ul><p><strong>Phase 1: one payment entry per tender on the order.</strong> It can ship before Phase 2 if A2 confirms one EntireOrder still refunds a multi-payment order whole.</p><ul><li><p>Carry a list of tenders on the reservation request: type, reference, card data for the card only, and course share. This replaces the card and gift card flags, and is a chance to merge SupplementalPaymentData (CORE-14769).</p></li><li><p>Split the course amount across the tenders. The payments must sum exactly to line + taxes. A tender whose share is $0 is left out, without a gap in the numbering.</p></li><li><p>Build <code>payment-1</code>…<code>payment-N</code>. A single-tender booking is unchanged.</p></li><li><p>Match the response's payment items to the entries (A4). An item that can't be matched fails the booking and runs the existing rollback.</p></li><li><p>Write the map to metadata 91. The confirmation number keeps the first payment item, so nothing that reads it changes.</p></li><li><p>Rollback refunds: one call, or one per payment (A2), each with that payment's own type.</p></li></ul><p><strong>Phase 2: one refund call per payment</strong></p><ul><li><p><strong>Refund items:</strong> one <code>RefundItem</code> per refund payment with a positive course share, each with its own amount and payment method.</p></li><li><p><strong>Payment items:</strong> read metadata 91 to find each payment's Agenda payment item and reference.</p><ul><li><p>An order without 91 still refunds a single payment as today.</p></li><li><p>A split refund on such an order throws before anything is sent.</p></li></ul></li><li><p><strong>Requests:</strong> send one request per payment, each with its own payment item, reference, payment type and <code>referenceID</code>, and the refund type from decision 4.</p></li><li><p><strong>Balance and cap:</strong> per payment, from GET order (A5), with a per-payment fallback from metadata 92.</p></li><li><p><strong>Whole-refund checks:</strong> per payment. Each payment's course share must cover that payment's remainder exactly.</p></li><li><p><strong>Recording:</strong> one 92 entry and one 55 entry per accepted request.</p></li><li><p><strong>One call succeeds and the next fails:</strong></p><ul><li><p>Stop at the failure, and save the successful calls before the failure marker.</p></li><li><p>The <code>InterfaceRefundFailed</code> alert names which payments were refunded.</p></li><li><p>The GolfNow refund stands.</p></li><li><p>A retry replays the calls that succeeded and sends the rest.</p></li></ul></li></ul><p><strong>Phase 3: clean-up</strong></p><ul><li><p>The card-first payment-type rules are then used only for orders without 91. Update or remove them, and the related comments.</p></li></ul><h3>Acceptance criteria</h3><ul><li><p>A split gift card + card booking creates an Agenda order with one payment per tender. The payment amounts sum exactly to the order total, and each payment has its own type and reference.</p></li><li><p>A single-tender booking and its refunds behave as today.</p></li><li><p>Metadata 91 holds each Agenda payment item with its tender and reference.</p></li><li><p>A refund of a split order sends one call per payment it touches. Each call has its own payment item, payment type and <code>referenceID</code>, and is capped at that payment's balance.</p></li><li><p>A partial failure leaves the successful calls recorded and raises the refund-failed alert. A retry does not refund the same payment twice.</p></li><li><p>An order created before this change is still refunded correctly; a split refund on it is refused before anything is sent.</p></li></ul><h3>Testing</h3><ul><li><p><strong>Unit tests:</strong></p><ul><li><p>splitting the order across tenders, including rounding and a $0 share;</p></li><li><p>matching the create-order response to the entries;</p></li><li><p>the metadata 91 value and its size limit;</p></li><li><p>one refund call per payment;</p></li><li><p>the per-payment cap and fallback;</p></li><li><p>a partial failure and its retry;</p></li><li><p>rollbacks on a split order;</p></li><li><p>the whole-refund check across every split.</p></li></ul></li><li><p><strong>Agenda sandbox:</strong></p><ul><li><p>create a split order and check how Agenda lists its payments;</p></li><li><p>a full refund, with GET order and Get Booking read after each call;</p></li><li><p>a partial refund that touches one tender, then the other;</p></li><li><p>a retry of the same refund, which should replay;</p></li><li><p>the rollback refund on a split order.</p></li></ul></li></ul><h3>Size and risk</h3><ul><li><p><strong>Phase 1:</strong> moderate. About four files, and no DB change, since metadata 91 exists.</p></li><li><p><strong>Phase 2:</strong> larger. It touches the refund activity, the sender, the balance and cap logic, the whole-refund check, the metadata writes and the failure handling.</p></li><li><p><strong>Risk:</strong> most of it is in decision 1 and in A2 / A3. Phase 2 should not be built until those are settled.</p></li></ul>",
-        "descriptionImageCount": 0,
-        "descriptionVideoCount": 0,
-        "descriptionMediaCount": 0,
-        "commentCount": 0,
-        "comments": [],
-        "lastCommentUrl": "",
-        "lastCommentDisplay": "",
-        "lastCommentAuthor": "",
-        "testChecklist": null,
-        "type": "Story",
-        "isSubtask": false,
-        "status": "Pre Planning",
-        "priority": "None",
-        "assignee": "Unassigned",
-        "assigneeAccountId": "",
-        "assigneeAvatarUrl": "",
-        "assignedDeveloper": "Unassigned",
-        "assignedDeveloperAccountId": "",
-        "assignedDeveloperAvatarUrl": "",
-        "updated": "2026-12-03T17:01:40.436-0500",
-        "updatedDisplay": "Dec 3, 2026, 5:01 PM",
-        "created": "2026-12-03T15:12:36.367-0500",
-        "createdDisplay": "Dec 3, 2026, 3:12 PM",
         "components": [],
         "fixVersions": [],
         "sprints": [
@@ -46630,13 +46632,13 @@
   "calendarMenu": {
     "schemaVersion": "hq-calendar/v1",
     "refreshSeconds": 300,
-    "pulledAt": "2026-12-04T10:05:57.422Z",
-    "pulledAtDisplay": "Dec 4, 2026, 5:05 AM",
+    "pulledAt": "2026-12-04T10:10:59.877Z",
+    "pulledAtDisplay": "Dec 4, 2026, 5:10 AM",
     "window": {
-      "start": "2026-10-20T10:05:57.421Z",
-      "end": "2027-06-02T10:05:57.421Z",
-      "startDisplay": "Oct 20, 2026, 6:05 AM",
-      "endDisplay": "Jun 2, 2027, 6:05 AM"
+      "start": "2026-10-20T10:10:59.876Z",
+      "end": "2027-06-02T10:10:59.876Z",
+      "startDisplay": "Oct 20, 2026, 6:10 AM",
+      "endDisplay": "Jun 2, 2027, 6:10 AM"
     },
     "defaultSourceId": "gn-releases",
     "duplicateSourceUrls": false,
@@ -46649,7 +46651,7 @@
         "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases",
         "description": "Default GN Releases Confluence Team Calendar.",
         "status": "loaded",
-        "pulledAt": "2026-12-04T10:05:59.625Z",
+        "pulledAt": "2026-12-04T10:11:02.998Z",
         "eventCount": 80,
         "events": [
           {
@@ -47010,40 +47012,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20261026T193601Z-1177941235@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "TN001 - v100.62",
-            "start": "2026-11-17T00:00:00.000Z",
-            "end": "2026-11-18T00:00:00.000Z",
-            "startDate": "2026-11-17",
-            "endDate": "2026-11-18",
-            "startDisplay": "Nov 17, 2026",
-            "endDisplay": "Nov 18, 2026",
-            "allDay": true,
-            "type": "Pro Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
-            "id": "20260827T134239Z--1637603159@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "TN000 - v100.62",
-            "start": "2026-11-17T00:00:00.000Z",
-            "end": "2026-11-18T00:00:00.000Z",
-            "startDate": "2026-11-17",
-            "endDate": "2026-11-18",
-            "startDisplay": "Nov 17, 2026",
-            "endDisplay": "Nov 18, 2026",
-            "allDay": true,
-            "type": "Pro Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20260115T221727Z-1802707895@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47073,6 +47041,40 @@
             "endDisplay": "Nov 18, 2026",
             "allDay": true,
             "type": "Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20261026T193601Z-1177941235@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "TN001 - v100.62",
+            "start": "2026-11-17T00:00:00.000Z",
+            "end": "2026-11-18T00:00:00.000Z",
+            "startDate": "2026-11-17",
+            "endDate": "2026-11-18",
+            "startDisplay": "Nov 17, 2026",
+            "endDisplay": "Nov 18, 2026",
+            "allDay": true,
+            "type": "Pro Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260827T134239Z--1637603159@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "TN000 - v100.62",
+            "start": "2026-11-17T00:00:00.000Z",
+            "end": "2026-11-18T00:00:00.000Z",
+            "startDate": "2026-11-17",
+            "endDate": "2026-11-18",
+            "startDisplay": "Nov 17, 2026",
+            "endDisplay": "Nov 18, 2026",
+            "allDay": true,
+            "type": "Pro Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47588,23 +47590,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20260827T134311Z--1073635477@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "v100.64",
-            "start": "2027-01-06T00:00:00.000Z",
-            "end": "2027-01-07T00:00:00.000Z",
-            "startDate": "2027-01-06",
-            "endDate": "2027-01-07",
-            "startDisplay": "Jan 6, 2027",
-            "endDisplay": "Jan 7, 2027",
-            "allDay": true,
-            "type": "Pro Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20260824T123047Z--1465725421@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47617,6 +47602,23 @@
             "endDisplay": "Jan 7, 2027",
             "allDay": true,
             "type": "Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260827T134311Z--1073635477@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "v100.64",
+            "start": "2027-01-06T00:00:00.000Z",
+            "end": "2027-01-07T00:00:00.000Z",
+            "startDate": "2027-01-06",
+            "endDate": "2027-01-07",
+            "startDisplay": "Jan 6, 2027",
+            "endDisplay": "Jan 7, 2027",
+            "allDay": true,
+            "type": "Pro Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -48018,10 +48020,10 @@
     ]
   },
   "pullDiff": {
-    "previousPulledAt": "2026-12-04T10:04:18.999Z",
-    "previousPulledAtDisplay": "Dec 4, 2026, 5:04 AM",
-    "currentPulledAt": "2026-12-04T10:08:17.812Z",
-    "currentPulledAtDisplay": "Dec 4, 2026, 5:08 AM",
+    "previousPulledAt": "2026-12-04T10:08:17.812Z",
+    "previousPulledAtDisplay": "Dec 4, 2026, 5:08 AM",
+    "currentPulledAt": "2026-12-04T10:13:47.609Z",
+    "currentPulledAtDisplay": "Dec 4, 2026, 5:13 AM",
     "isBaseline": false,
     "added": [],
     "removed": [],
@@ -48029,6 +48031,17 @@
     "statusChanges": []
   },
   "pullHistory": [
+    {
+      "previousPulledAt": "2026-12-04T10:08:17.812Z",
+      "previousPulledAtDisplay": "Dec 4, 2026, 5:08 AM",
+      "currentPulledAt": "2026-12-04T10:13:47.609Z",
+      "currentPulledAtDisplay": "Dec 4, 2026, 5:13 AM",
+      "isBaseline": false,
+      "added": [],
+      "removed": [],
+      "updated": [],
+      "statusChanges": []
+    },
     {
       "previousPulledAt": "2026-12-04T10:04:18.999Z",
       "previousPulledAtDisplay": "Dec 4, 2026, 5:04 AM",
@@ -49860,17 +49873,6 @@
       "previousPulledAtDisplay": "Dec 3, 2026, 2:44 PM",
       "currentPulledAt": "2026-12-03T19:48:16.398Z",
       "currentPulledAtDisplay": "Dec 3, 2026, 2:48 PM",
-      "isBaseline": false,
-      "added": [],
-      "removed": [],
-      "updated": [],
-      "statusChanges": []
-    },
-    {
-      "previousPulledAt": "2026-12-03T19:37:59.303Z",
-      "previousPulledAtDisplay": "Dec 3, 2026, 2:37 PM",
-      "currentPulledAt": "2026-12-03T19:44:02.071Z",
-      "currentPulledAtDisplay": "Dec 3, 2026, 2:44 PM",
       "isBaseline": false,
       "added": [],
       "removed": [],
