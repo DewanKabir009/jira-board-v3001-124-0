@@ -4,8 +4,8 @@
   "dashboardVersion": "v1.11.3",
   "siteUrl": "https://golfnow.atlassian.net",
   "jql": "fixVersion = \"v3001.124.0\" ORDER BY updated DESC",
-  "pulledAt": "2026-12-04T20:48:23.930Z",
-  "pulledAtDisplay": "Dec 4, 2026, 3:48 PM",
+  "pulledAt": "2026-12-04T20:54:34.654Z",
+  "pulledAtDisplay": "Dec 4, 2026, 3:54 PM",
   "total": 24,
   "issues": [
     {
@@ -1809,8 +1809,8 @@
     "queryDescription": "Jira board \"GN Core Platform\" sprint \"2026.8\"",
     "jql": "project = \"CORE\" AND Sprint = \"2026.8\"",
     "jiraFilterUrl": "https://golfnow.atlassian.net/jira/software/c/projects/CORE/boards/75",
-    "pulledAt": "2026-12-04T20:48:23.930Z",
-    "pulledAtDisplay": "Dec 4, 2026, 3:48 PM",
+    "pulledAt": "2026-12-04T20:54:34.654Z",
+    "pulledAtDisplay": "Dec 4, 2026, 3:54 PM",
     "total": 600,
     "mainTotal": 570,
     "subtaskTotal": 30,
@@ -8107,6 +8107,56 @@
         }
       },
       {
+        "key": "CORE-14987",
+        "url": "https://golfnow.atlassian.net/browse/CORE-14987",
+        "summary": "More SFMC data points to add to transactional email payload",
+        "description": "New data points to add to SFMC confirmation email payloads\n\n- Field Name: HomeCourse\n\n- DataType: Boolean\n\n- If the booking was made and it is your selected home course, return true\n\n- If the booking was made and it is NOT your selected home course or you do not have a home course selected, return false\n\n- FieldName: PerPlayerRate\n\n- Return the pre-discount per player green fee rate of the tee times selected\n\n- I believe this is BaseSpecialRate from database\n\n- Field Name: TotalDiscounts\n\n- A part of me feels like this already exists but if it does not…\n\n- Return the total amount of discounts applied\n\n- This would be the combination of waived fees, promo codes, loyalty points or any other discount method\n\n- Field Name: PromotionTypes\n\n- This would be a comma separated string of the types of promotions applied\n\n- Examples:\n\n- Waived fees\n\n- GolfPass Points\n\n- the exact promo code name like SUMMERSAVE26, XSAAOOO1\n\n- Field Name: TeeTimeProtectionAmount\n\n- If tee time protection was purchased as a standalone item, return the value\n\n- If tee time protection was not purchased, return null\n\n- Field Name: WaivedFeeDiscountAmount\n\n- This would be the value of the transaction fees that were waived as part of a golfpass benefit\n\n- Field Name: PromoCodeDiscount\n\n- This would be the total amount discounted by way of a promo code\n\n- Field Name: GolfPassPointsDiscount\n\n- This would be the total amount discounted by way of GolfPass points\n\n- Field Name: PaymentTypes\n\n- This would return a comma separated string of the payments used on the transaction\n\n- Example: Visa 4444, Account Credits, Gift Card, Apple Pay, PayPal\n\n- For credit cards use the card type and last four but for the others, you can just list the names\n\n- FieldName: PaymentTypeDetails\n\n- This would return an object that contains the payment type and amount of each that were charged online\n\n- This should support Credit Cards, Gift Cards, Account Credits, Apple Pay and PayPal\n\n- If nothing was paid online, return null for this object\n\n- Potential Sample of a transaction that was Credit Card + Account Credits:\n\n[\n{\n\"PaymentType\": \"Credit Card\",\n\"CardType\": \"Visa\",\n\"LastFour\": 4444,\n\"Amount\": 45.23\n},\n{\n\"PaymentType\": \"Account Credits\",\n\"Amount\": 10.00\n}\n\n]\n\n- Field Name: ProductId\n\n- This would be the ProductId of the active subscription of the user that booked the tee time\n\n- Example: 71\n\n- If they are not an active member, return null\n\n- Field Name: ProductName\n\n- This would be the ProductName from the database for the ProductId above\n\n- Example: GolfPass+\n\n- If they are not an active member, return null\n\n- Field Name: ProductPricingTags\n\n- This would be the Product Tags active for the PPID attached the the customer’s current membership\n\n- Return them in an object that allows SFMC team to parse the data with ease\n\n\"ProductPricingTags\": {\n\"IsComplementary\": false,\n\"IsEmployee\": true,\n\"IsMilitary\": false,\n\"IsStudent\": false,\n\"IsTrial\": false\n},\n\n- Field Name: GolfPass Savings\n\n- This will return a dollar value based on the followoing formula:\n\n- WaivedFeeAmount + GolfPassPointsDiscountAmount + MemberPricingDiscountAmount + GolfPassPromoCodeDiscountAmount\n\n- WaivedFeeAmount = Amount of fees that were waived due to your GolfPass Benefit\n\n- GolfPassPointsDiscounAmount = The amount discounted from redeeming GolfPass points\n\n- MemberPricingDiscountAmount = The amount of discount off the Hot Deal the member priced rate was priced at\n\n- GolfPassPromoCodeDiscountAmount = The discount amount applied from a promo code under CouponId=6375\n\n- If another promo code is used that is not 6375, do not include it in the formula\n\n- If you are not a GolfPass member, send null\n\n- 0 is an applicable number in the formula becuase for example you may not use Golfpass points or GP promo code on every single reservation",
+        "descriptionHtml": "<p>New data points to add to SFMC confirmation email payloads</p><ol><li><p>Field Name: HomeCourse</p><ol><li><p>DataType: Boolean</p></li><li><p>If the booking was made and it is your selected home course, return true</p></li><li><p>If the booking was made and it is NOT your selected home course or you do not have a home course selected, return false</p></li></ol></li><li><p>FieldName: PerPlayerRate</p><ol><li><p>Return the pre-discount per player green fee rate of the tee times selected</p></li><li><p>I believe this is BaseSpecialRate from database</p></li></ol></li><li><p>Field Name: TotalDiscounts</p><ol><li><p>A part of me feels like this already exists but if it does not…</p></li><li><p>Return the total amount of discounts applied</p></li><li><p>This would be the combination of waived fees, promo codes, loyalty points or any other discount method</p></li></ol></li><li><p>Field Name: PromotionTypes</p><ol><li><p>This would be a comma separated string of the types of promotions applied</p></li><li><p>Examples:</p><ol><li><p>Waived fees</p></li><li><p>GolfPass Points</p></li><li><p>the exact promo code name like SUMMERSAVE26, XSAAOOO1</p></li></ol></li></ol></li><li><p>Field Name: TeeTimeProtectionAmount</p><ol><li><p>If tee time protection was purchased as a standalone item, return the value</p></li><li><p>If tee time protection was not purchased, return null</p></li></ol></li><li><p>Field Name: WaivedFeeDiscountAmount</p><ol><li><p>This would be the value of the transaction fees that were waived as part of a golfpass benefit</p></li></ol></li><li><p>Field Name: PromoCodeDiscount</p><ol><li><p>This would be the total amount discounted by way of a promo code</p></li></ol></li><li><p>Field Name: GolfPassPointsDiscount</p><ol><li><p>This would be the total amount discounted by way of GolfPass points</p></li></ol></li><li><p>Field Name: PaymentTypes</p><ol><li><p>This would return a comma separated string of the payments used on the transaction</p></li><li><p>Example: Visa 4444, Account Credits, Gift Card, Apple Pay, PayPal</p></li><li><p>For credit cards use the card type and last four but for the others, you can just list the names</p></li></ol></li><li><p>FieldName: PaymentTypeDetails</p><ol><li><p>This would return an object that contains the payment type and amount of each that were charged online</p></li><li><p>This should support Credit Cards, Gift Cards, Account Credits, Apple Pay and PayPal</p></li><li><p>If nothing was paid online, return null for this object</p></li><li><pre><code>Potential Sample of a transaction that was Credit Card + Account Credits:\n\n[\n{\n&quot;PaymentType&quot;: &quot;Credit Card&quot;,\n&quot;CardType&quot;: &quot;Visa&quot;,\n&quot;LastFour&quot;: 4444,\n&quot;Amount&quot;: 45.23\n},\n{\n&quot;PaymentType&quot;: &quot;Account Credits&quot;,\n&quot;Amount&quot;: 10.00\n}\n\n]</code></pre></li></ol></li><li><p>Field Name: ProductId</p><ol><li><p>This would be the ProductId of the active subscription of the user that booked the tee time</p></li><li><p>Example: 71</p></li><li><p>If they are not an active member, return null</p></li></ol></li><li><p>Field Name: ProductName</p><ol><li><p>This would be the ProductName from the database for the ProductId above</p></li><li><p>Example: GolfPass+</p></li><li><p>If they are not an active member, return null</p></li></ol></li><li><p>Field Name: ProductPricingTags</p><ol><li><p>This would be the Product Tags active for the PPID attached the the customer’s current membership</p></li><li><p>Return them in an object that allows SFMC team to parse the data with ease </p><pre><code>                &quot;ProductPricingTags&quot;: {\n                    &quot;IsComplementary&quot;: false,\n                    &quot;IsEmployee&quot;: true,\n                    &quot;IsMilitary&quot;: false,\n                    &quot;IsStudent&quot;: false,\n                    &quot;IsTrial&quot;: false\n                },</code></pre></li></ol></li><li><p>Field Name: GolfPass Savings</p><ol><li><p>This will return a dollar value based on the followoing formula:</p></li><li><p>WaivedFeeAmount + GolfPassPointsDiscountAmount + MemberPricingDiscountAmount + GolfPassPromoCodeDiscountAmount</p><ol><li><p>WaivedFeeAmount = Amount of fees that were waived due to your GolfPass Benefit</p></li><li><p>GolfPassPointsDiscounAmount = The amount discounted from redeeming GolfPass points</p></li><li><p>MemberPricingDiscountAmount = The amount of discount off the Hot Deal the member priced rate was priced at</p></li><li><p>GolfPassPromoCodeDiscountAmount = The discount amount applied from a promo code under CouponId=6375</p><ol><li><p>If another promo code is used that is not 6375, do not include it in the formula</p></li></ol></li></ol></li><li><p>If you are not a GolfPass member, send null</p></li><li><p>0 is an applicable number in the formula becuase for example you may not use Golfpass points or GP promo code on every single reservation </p></li></ol></li></ol>",
+        "descriptionImageCount": 0,
+        "descriptionVideoCount": 0,
+        "descriptionMediaCount": 0,
+        "commentCount": 0,
+        "comments": [],
+        "lastCommentUrl": "",
+        "lastCommentDisplay": "",
+        "lastCommentAuthor": "",
+        "testChecklist": null,
+        "type": "Story",
+        "isSubtask": false,
+        "status": "Pre Planning",
+        "priority": "P2",
+        "assignee": "Alex Wulff",
+        "assigneeAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
+        "assigneeAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
+        "assignedDeveloper": "Unassigned",
+        "assignedDeveloperAccountId": "",
+        "assignedDeveloperAvatarUrl": "",
+        "updated": "2026-12-04T15:46:38.810-0500",
+        "updatedDisplay": "Dec 4, 2026, 3:46 PM",
+        "created": "2026-11-17T12:37:55.449-0500",
+        "createdDisplay": "Nov 17, 2026, 12:37 PM",
+        "components": [],
+        "fixVersions": [],
+        "sprints": [
+          {
+            "name": "2026.8"
+          }
+        ],
+        "sprintNames": [
+          "2026.8"
+        ],
+        "resolution": "",
+        "parent": {
+          "key": "CORE-14268",
+          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
+          "summary": "OpEx",
+          "description": "",
+          "type": "Epic",
+          "status": "Backlog",
+          "priority": "None"
+        }
+      },
+      {
         "key": "CORE-15075",
         "url": "https://golfnow.atlassian.net/browse/CORE-15075",
         "summary": "Pro Agenda - Partial Refunds & Split Tenders",
@@ -8871,56 +8921,6 @@
         "updatedDisplay": "Dec 2, 2026, 6:17 PM",
         "created": "2026-12-02T18:15:51.916-0500",
         "createdDisplay": "Dec 2, 2026, 6:15 PM",
-        "components": [],
-        "fixVersions": [],
-        "sprints": [
-          {
-            "name": "2026.8"
-          }
-        ],
-        "sprintNames": [
-          "2026.8"
-        ],
-        "resolution": "",
-        "parent": {
-          "key": "CORE-14268",
-          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
-          "summary": "OpEx",
-          "description": "",
-          "type": "Epic",
-          "status": "Backlog",
-          "priority": "None"
-        }
-      },
-      {
-        "key": "CORE-14987",
-        "url": "https://golfnow.atlassian.net/browse/CORE-14987",
-        "summary": "More SFMC data points to add to transactional email payload",
-        "description": "New data points to add to SFMC confirmation email payloads\n\n- Field Name: HomeCourse\n\n- DataType: Boolean\n\n- If the booking was made and it is your selected home course, return true\n\n- If the booking was made and it is NOT your selected home course or you do not have a home course selected, return false\n\n- FieldName: PerPlayerRate\n\n- Return the pre-discount per player green fee rate of the tee times selected\n\n- Field Name: Total Discounts\n\n- Return the total amount of discounts applied\n\n- This would be from waived fees, promo codes and loyalty points",
-        "descriptionHtml": "<p>New data points to add to SFMC confirmation email payloads</p><ol><li><p>Field Name: HomeCourse</p><ol><li><p>DataType: Boolean</p></li><li><p>If the booking was made and it is your selected home course, return true</p></li><li><p>If the booking was made and it is NOT your selected home course or you do not have a home course selected, return false</p></li></ol></li><li><p>FieldName: PerPlayerRate</p><ol><li><p>Return the pre-discount per player green fee rate of the tee times selected</p></li></ol></li><li><p>Field Name: Total Discounts</p><ol><li><p>Return the total amount of discounts applied</p></li><li><p>This would be from waived fees, promo codes and loyalty points</p></li></ol></li></ol>",
-        "descriptionImageCount": 0,
-        "descriptionVideoCount": 0,
-        "descriptionMediaCount": 0,
-        "commentCount": 0,
-        "comments": [],
-        "lastCommentUrl": "",
-        "lastCommentDisplay": "",
-        "lastCommentAuthor": "",
-        "testChecklist": null,
-        "type": "Story",
-        "isSubtask": false,
-        "status": "Pre Planning",
-        "priority": "P2",
-        "assignee": "Alex Wulff",
-        "assigneeAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
-        "assigneeAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
-        "assignedDeveloper": "Unassigned",
-        "assignedDeveloperAccountId": "",
-        "assignedDeveloperAvatarUrl": "",
-        "updated": "2026-12-02T17:19:35.288-0500",
-        "updatedDisplay": "Dec 2, 2026, 5:19 PM",
-        "created": "2026-11-17T12:37:55.449-0500",
-        "createdDisplay": "Nov 17, 2026, 12:37 PM",
         "components": [],
         "fixVersions": [],
         "sprints": [
@@ -46632,13 +46632,13 @@
   "calendarMenu": {
     "schemaVersion": "hq-calendar/v1",
     "refreshSeconds": 300,
-    "pulledAt": "2026-12-04T20:46:25.782Z",
-    "pulledAtDisplay": "Dec 4, 2026, 3:46 PM",
+    "pulledAt": "2026-12-04T20:51:28.104Z",
+    "pulledAtDisplay": "Dec 4, 2026, 3:51 PM",
     "window": {
-      "start": "2026-10-20T20:46:25.782Z",
-      "end": "2027-06-02T20:46:25.782Z",
-      "startDisplay": "Oct 20, 2026, 4:46 PM",
-      "endDisplay": "Jun 2, 2027, 4:46 PM"
+      "start": "2026-10-20T20:51:28.104Z",
+      "end": "2027-06-02T20:51:28.104Z",
+      "startDisplay": "Oct 20, 2026, 4:51 PM",
+      "endDisplay": "Jun 2, 2027, 4:51 PM"
     },
     "defaultSourceId": "gn-releases",
     "duplicateSourceUrls": false,
@@ -46651,7 +46651,7 @@
         "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases",
         "description": "Default GN Releases Confluence Team Calendar.",
         "status": "loaded",
-        "pulledAt": "2026-12-04T20:46:27.791Z",
+        "pulledAt": "2026-12-04T20:51:30.861Z",
         "eventCount": 82,
         "events": [
           {
@@ -47556,23 +47556,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20251222T203257Z-1019084408@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "Christmas - UK Company Holiday",
-            "start": "2026-12-25T00:00:00.000Z",
-            "end": "2026-12-26T00:00:00.000Z",
-            "startDate": "2026-12-25",
-            "endDate": "2026-12-26",
-            "startDisplay": "Dec 25, 2026",
-            "endDisplay": "Dec 26, 2026",
-            "allDay": true,
-            "type": "Holiday (UK)",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20251222T203128Z--1877137642@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47585,6 +47568,23 @@
             "endDisplay": "Dec 26, 2026",
             "allDay": true,
             "type": "Holiday (US)",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20251222T203257Z-1019084408@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "Christmas - UK Company Holiday",
+            "start": "2026-12-25T00:00:00.000Z",
+            "end": "2026-12-26T00:00:00.000Z",
+            "startDate": "2026-12-25",
+            "endDate": "2026-12-26",
+            "startDisplay": "Dec 25, 2026",
+            "endDisplay": "Dec 26, 2026",
+            "allDay": true,
+            "type": "Holiday (UK)",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47760,23 +47760,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20260827T134343Z--5677480@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "v100.66",
-            "start": "2027-02-02T00:00:00.000Z",
-            "end": "2027-02-03T00:00:00.000Z",
-            "startDate": "2027-02-02",
-            "endDate": "2027-02-03",
-            "startDisplay": "Feb 2, 2027",
-            "endDisplay": "Feb 3, 2027",
-            "allDay": true,
-            "type": "Pro Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20261020T201249Z-1327354608@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47789,6 +47772,23 @@
             "endDisplay": "Feb 10, 2027",
             "allDay": true,
             "type": "Scheduled Maintenance",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260827T134343Z--5677480@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "v100.66",
+            "start": "2027-02-02T00:00:00.000Z",
+            "end": "2027-02-03T00:00:00.000Z",
+            "startDate": "2027-02-02",
+            "endDate": "2027-02-03",
+            "startDisplay": "Feb 2, 2027",
+            "endDisplay": "Feb 3, 2027",
+            "allDay": true,
+            "type": "Pro Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -48054,10 +48054,10 @@
     ]
   },
   "pullDiff": {
-    "previousPulledAt": "2026-12-04T20:43:27.880Z",
-    "previousPulledAtDisplay": "Dec 4, 2026, 3:43 PM",
-    "currentPulledAt": "2026-12-04T20:48:23.930Z",
-    "currentPulledAtDisplay": "Dec 4, 2026, 3:48 PM",
+    "previousPulledAt": "2026-12-04T20:48:23.930Z",
+    "previousPulledAtDisplay": "Dec 4, 2026, 3:48 PM",
+    "currentPulledAt": "2026-12-04T20:54:34.654Z",
+    "currentPulledAtDisplay": "Dec 4, 2026, 3:54 PM",
     "isBaseline": false,
     "added": [],
     "removed": [],
@@ -48065,6 +48065,17 @@
     "statusChanges": []
   },
   "pullHistory": [
+    {
+      "previousPulledAt": "2026-12-04T20:48:23.930Z",
+      "previousPulledAtDisplay": "Dec 4, 2026, 3:48 PM",
+      "currentPulledAt": "2026-12-04T20:54:34.654Z",
+      "currentPulledAtDisplay": "Dec 4, 2026, 3:54 PM",
+      "isBaseline": false,
+      "added": [],
+      "removed": [],
+      "updated": [],
+      "statusChanges": []
+    },
     {
       "previousPulledAt": "2026-12-04T20:43:27.880Z",
       "previousPulledAtDisplay": "Dec 4, 2026, 3:43 PM",
@@ -49896,17 +49907,6 @@
       "previousPulledAtDisplay": "Dec 4, 2026, 1:44 AM",
       "currentPulledAt": "2026-12-04T06:48:47.199Z",
       "currentPulledAtDisplay": "Dec 4, 2026, 1:48 AM",
-      "isBaseline": false,
-      "added": [],
-      "removed": [],
-      "updated": [],
-      "statusChanges": []
-    },
-    {
-      "previousPulledAt": "2026-12-04T06:39:13.879Z",
-      "previousPulledAtDisplay": "Dec 4, 2026, 1:39 AM",
-      "currentPulledAt": "2026-12-04T06:44:01.536Z",
-      "currentPulledAtDisplay": "Dec 4, 2026, 1:44 AM",
       "isBaseline": false,
       "added": [],
       "removed": [],
