@@ -4,8 +4,8 @@
   "dashboardVersion": "v1.11.3",
   "siteUrl": "https://golfnow.atlassian.net",
   "jql": "fixVersion = \"v3001.124.0\" ORDER BY updated DESC",
-  "pulledAt": "2026-12-07T18:47:42.366Z",
-  "pulledAtDisplay": "Dec 7, 2026, 1:47 PM",
+  "pulledAt": "2026-12-07T18:53:09.294Z",
+  "pulledAtDisplay": "Dec 7, 2026, 1:53 PM",
   "total": 24,
   "issues": [
     {
@@ -1809,8 +1809,8 @@
     "queryDescription": "Jira board \"GN Core Platform\" sprint \"2026.8\"",
     "jql": "project = \"CORE\" AND Sprint = \"2026.8\"",
     "jiraFilterUrl": "https://golfnow.atlassian.net/jira/software/c/projects/CORE/boards/75",
-    "pulledAt": "2026-12-07T18:47:42.366Z",
-    "pulledAtDisplay": "Dec 7, 2026, 1:47 PM",
+    "pulledAt": "2026-12-07T18:53:09.294Z",
+    "pulledAtDisplay": "Dec 7, 2026, 1:53 PM",
     "total": 603,
     "mainTotal": 573,
     "subtaskTotal": 30,
@@ -8107,6 +8107,56 @@
         }
       },
       {
+        "key": "CORE-15025",
+        "url": "https://golfnow.atlassian.net/browse/CORE-15025",
+        "summary": "Trade AutoLoad | Trade AL days out must always match Course AL days out",
+        "description": "Goal\n\nFor Trade AutoLoad periods, give GNC a \"Days Out Course Sync\" option. When it is on, the Trade days out is set from the chosen Course rate set on save and again every time the AutoLoad runs.\n\nThis must work for Course rate sets that use AutoLoads, Course rate sets that use Tee Sheet Pricing (TSP), and Course rate sets with no AutoLoad at all.\n\n---\nProblem\n\nAt many facilities Trade inventory is posted fewer days out than the course's own inventory (example: Trade at 7 days, Course at 14).\n\nCourses can change their AutoLoad period or edit their days out at any time, so a one-time correction drifts out of alignment.\n\nTSP is a major way courses post inventory without using AutoLoads, so matching only AutoLoad days out would miss those courses.\n\n---\nBusiness Impact\n\n- Sales approved 958 facilities to have Trade matched to Course (Brad Rogers list, Nov 2026).\n\n- Trade times are not posted for the full window the course sells, so trade supply is lost.\n\n- Sales agreements already cover this alignment (per Dan Burquist).\n\n- Requested by Dan Burquist (SVP Sales) via Chris Lipsit as part of phase I.\n\n---\nUI Requirement\n\nScreen: Edit AutoLoad Period for a Trade rate set. Left side of the mockup is today, right side is the new behavior.\n\nWhere it appears\n\n- The checkbox and the drop down appear only on AutoLoads for master (Trade) facilities.\n\n- Course facilities do not see either one.\n\nNew control\n\n- Add a \"Days Out Course Sync\" checkbox on the right side of the screen, under Auto Extend.\n\n- Unchecked: the Days Out field is editable as normal. Nothing else changes.\n\nWhen checked\n\n- The Days Out field greys out and cannot be edited.\n\n- A required Course rate set drop down appears under the checkbox. The user must pick one before saving.\n\n- Each drop down option shows Golf Course Name, Golf Course ID and a Days Out value.\n\n- Course rate set with an AutoLoad: show its current days out number.\n\n- Course rate set using TSP: show the TSP days out value (see Tee Sheet Pricing below).\n\n- Course rate set with no AutoLoad: show \"No Autoload\" as the Days Out value.\n\n---\nSync Behavior\n\nWhen it runs\n\n- On save, when the box is checked.\n\n- Every time the Trade AutoLoad runs, which is once a day by default for each rate set. If sync is enabled on the period, the days out is re-read from the course rate set and saved again before it loads.\n\n- This is a continuous process, not a one-time copy, because the course can change its AutoLoad period or edit its days out value at any time.\n\nCourse rate set with an AutoLoad\n\n- Use the course AutoLoad whose date range includes the current date.\n\n- Use standard AutoLoads only. Do not use Override AutoLoads.\n\n- Why: overrides are typically used to block inventory, which would sync Trade days out to 0.\n\n- Save that AutoLoad's days out number on the Trade period.\n\nCourse rate set using Tee Sheet Pricing\n\n- There is no AutoLoad, so the days out comes from the course's saved TSP inventory (CRMRackTime).\n\n- The value is the furthest day out stored in CRMRackTime, counted from the current day.\n\n- How that value is produced is the dev's call. See Tee Sheet Pricing below.\n\nCourse rate set with no AutoLoad (default fallback)\n\n- If sync is enabled and the selected course rate set has no AutoLoad, set Trade days out to 7.\n\n- Trade days out must never be left empty or 0 because of a missing course AutoLoad.\n\n---\nTee Sheet Pricing: Dev Decides the Approach\n\nTSP courses have no AutoLoad, so we need a days out number for them. The team has two options and has not picked one.\n\nThe dev should look at both and use whichever is easiest for performance and makes the most sense in the code. Either one satisfies this ticket.\n\nOption 1: Calculate and store ahead of time\n\n- A SQL Agent job runs for all TSP facilities, calculates the max days out from CRMRackTime and stores it in a new table.\n\n- When the Trade AutoLoad runs with sync on, it reads the stored value.\n\n- The stored value can also be shown in the UI later (for example in the drop down).\n\nOption 2: Calculate when the Trade AutoLoad runs\n\n- When the Trade AutoLoad runs with sync on and points at a TSP rate set, look at CRMRackTime at that moment and calculate the max days out.\n\n- Nothing new is stored.\n\nEither way\n\n- The result is the same: Trade days out equals the furthest day out the course has saved, counted from today.\n\n- The drop down shows a TSP value, or the same fallback rules below if one cannot be determined.\n\n- Past rack times do not count toward days out.\n\n- Dev to note in the ticket which option was used and why.\n\n---\nAcceptance Criteria\n\n- Checkbox and drop down show only on AutoLoads for master facilities, and are absent for course facilities.\n\n- Checkbox is unchecked by default.\n\n- Unchecked, the Days Out field behaves exactly as it does today.\n\n- Checked, the Days Out field is greyed out and a Course rate set must be selected to save.\n\n- Drop down options show Golf Course Name, Golf Course ID and Days Out; rate sets with no AutoLoad show \"No Autoload\".\n\n- On save, Trade days out equals the days out of the course's standard AutoLoad covering today.\n\n- Override AutoLoads are never used as the source.\n\n- On every AutoLoad run with sync enabled, Trade days out is refreshed from the course rate set.\n\n- If the course changes its days out or its AutoLoad period, Trade picks it up on the next run.\n\n- TSP course rate set: Trade days out equals the max days out found in CRMRackTime, whichever approach the dev chooses.\n\n- Sync on with a course rate set that has no AutoLoad: Trade days out is 7.\n\n---\nTesting\n\nHeavily regression test AutoLoads. This touches the AutoLoad period screen, its save and the daily AutoLoad run, so existing AutoLoad behavior must be proven unchanged.\n\nTest 1: Sync off (regression)\n\n- Open an existing Trade AutoLoad period. Leave Days Out Course Sync unchecked.\n\n- Change Days Out to a new number and save.\n\n- Expected: the new number is saved and nothing else about the period changes.\n\n- Repeat on a Course facility AutoLoad. Expected: no checkbox and no drop down appear, and save works as before.\n\nTest 2: Visibility\n\n- Open an AutoLoad on a master (Trade) facility. Expected: checkbox is visible under Auto Extend.\n\n- Open an AutoLoad on a course facility. Expected: checkbox is not visible.\n\nTest 3: Course rate set with a standard AutoLoad\n\n- Create a course rate set with a standard AutoLoad covering today, Days Out 14.\n\n- Create a Trade rate set with an AutoLoad. Check Days Out Course Sync.\n\n- Expected: Days Out greys out and the drop down appears.\n\n- Select the course rate set. Expected: its option shows name, ID and 14.\n\n- Save. Expected: Trade days out is 14.\n\nTest 4: Course changes (continuous sync)\n\n- With Test 3 set up, edit the course AutoLoad days out from 14 to 21.\n\n- Run the Trade AutoLoad. Expected: Trade days out becomes 21.\n\n- Change the course AutoLoad dates so a different standard AutoLoad covers today with a different days out.\n\n- Run the Trade AutoLoad. Expected: Trade days out matches the AutoLoad covering today.\n\nTest 5: Override AutoLoad is ignored\n\n- On the course rate set, add an Override AutoLoad covering today with Days Out 0.\n\n- Run the Trade AutoLoad. Expected: Trade days out still matches the standard AutoLoad, not 0.\n\nTest 6: Tee Sheet Pricing course\n\n- Use a course rate set on Tee Sheet Pricing with no AutoLoad and rack times saved. Note the furthest day out in CRMRackTime from today.\n\n- On the Trade AutoLoad, check Days Out Course Sync and select that course rate set.\n\n- If the stored-value option is used, make sure the job has run for that rate set first.\n\n- Run the Trade AutoLoad. Expected: Trade days out equals the furthest day out noted in step 1.\n\n- Let the course sync more rack times further out, then run the Trade AutoLoad again. Expected: Trade days out increases to match.\n\nTest 7: No AutoLoad, default 7\n\n- Create a course rate set. Do not create an AutoLoad for it.\n\n- Create a Trade rate set.\n\n- Create an AutoLoad for the Trade rate set and check Days Out Course Sync.\n\n- Open the drop down. Expected: the course rate set shows \"No Autoload\" as its Days Out value.\n\n- Select that course rate set and save.\n\n- Expected: Trade days out is 7, not empty and not 0.\n\n- Run the Trade AutoLoad. Expected: Trade days out stays 7 and inventory loads 7 days out.\n\nTest 8: AutoLoad created later\n\n- Continue from Test 7. Create a standard AutoLoad on the course rate set with Days Out 10.\n\n- Run the Trade AutoLoad. Expected: Trade days out changes from 7 to 10.\n\nTest 9: AutoLoad regression\n\n- Create, edit and save standard and Override AutoLoads for Trade and Course rate sets with sync off.\n\n- Expected: days out, dates, tee times and Auto Extend save and load exactly as before.\n\n- Run AutoLoads. Expected: inventory loads the same number of days as before this change.\n\n---\nOpen Questions\n\n- Which TSP option does the dev pick (stored by SQL Agent job, or calculated at Trade AutoLoad run)?\n\n- If the course has no standard AutoLoad covering today but does have an Override, we assume it counts as no AutoLoad and Trade uses 7. Confirm.\n\n- If a TSP course has no rack times saved, what should Trade days out be? Use the 7 day default?\n\n- How do we turn this on for the 958 approved facilities? Tracked in the GNDS ticket.\n\n- How are excluded facilities identified? Brad is defining a flag with the Salesforce team.\n\n- Is \"Course (non-member) booking window\" the same value as the course's days out?\n\n---\nRelated\n\n- GNDS ticket for the one-time alignment of the approved 958 facilities (to be created).",
+        "descriptionHtml": "<h3>Goal</h3><p>For Trade AutoLoad periods, give GNC a &quot;Days Out Course Sync&quot; option. When it is on, the Trade days out is set from the chosen Course rate set on save and again every time the AutoLoad runs.</p><p>This must work for Course rate sets that use AutoLoads, Course rate sets that use Tee Sheet Pricing (TSP), and Course rate sets with no AutoLoad at all.</p><hr><h3>Problem</h3><p>At many facilities Trade inventory is posted fewer days out than the course's own inventory (example: Trade at 7 days, Course at 14).</p><p>Courses can change their AutoLoad period or edit their days out at any time, so a one-time correction drifts out of alignment.</p><p>TSP is a major way courses post inventory without using AutoLoads, so matching only AutoLoad days out would miss those courses.</p><hr><h3>Business Impact</h3><ul><li><p>Sales approved 958 facilities to have Trade matched to Course (Brad Rogers list, Nov 2026).</p></li><li><p>Trade times are not posted for the full window the course sells, so trade supply is lost.</p></li><li><p>Sales agreements already cover this alignment (per Dan Burquist).</p></li><li><p>Requested by Dan Burquist (SVP Sales) via Chris Lipsit as part of phase I.</p></li></ul><hr><h3>UI Requirement </h3><p>Screen: Edit AutoLoad Period for a Trade rate set. Left side of the mockup is today, right side is the new behavior.</p><div class=\"description-media-group\"><figure class=\"description-media\"><img src=\"assets/jira-media/CORE-15025/785703-image-20261201-150341.png\" alt=\"image-20261201-150341.png\" loading=\"lazy\"><figcaption>image-20261201-150341.png</figcaption></figure></div><p><strong>Where it appears</strong></p><ul><li><p>The checkbox and the drop down appear only on AutoLoads for master (Trade) facilities.</p></li><li><p>Course facilities do not see either one.</p></li></ul><p><strong>New control</strong></p><ul><li><p>Add a &quot;Days Out Course Sync&quot; checkbox on the right side of the screen, under Auto Extend.</p></li><li><p>Unchecked: the Days Out field is editable as normal. Nothing else changes.</p></li></ul><p><strong>When checked</strong></p><ul><li><p>The Days Out field greys out and cannot be edited.</p></li><li><p>A required Course rate set drop down appears under the checkbox. The user must pick one before saving.</p></li><li><p>Each drop down option shows Golf Course Name, Golf Course ID and a Days Out value.</p></li><li><p>Course rate set with an AutoLoad: show its current days out number.</p></li><li><p>Course rate set using TSP: show the TSP days out value (see Tee Sheet Pricing below).</p></li><li><p>Course rate set with no AutoLoad: show &quot;No Autoload&quot; as the Days Out value.</p></li></ul><hr><h3>Sync Behavior</h3><p><strong>When it runs</strong></p><ul><li><p>On save, when the box is checked.</p></li><li><p>Every time the Trade AutoLoad runs, which is once a day by default for each rate set. If sync is enabled on the period, the days out is re-read from the course rate set and saved again before it loads.</p></li><li><p>This is a continuous process, not a one-time copy, because the course can change its AutoLoad period or edit its days out value at any time.</p></li></ul><p><strong>Course rate set with an AutoLoad</strong></p><ul><li><p>Use the course AutoLoad whose date range includes the current date.</p></li><li><p>Use standard AutoLoads only. Do not use Override AutoLoads.</p></li><li><p>Why: overrides are typically used to block inventory, which would sync Trade days out to 0.</p></li><li><p>Save that AutoLoad's days out number on the Trade period.</p></li></ul><p><strong>Course rate set using Tee Sheet Pricing</strong></p><ul><li><p>There is no AutoLoad, so the days out comes from the course's saved TSP inventory (CRMRackTime).</p></li><li><p>The value is the furthest day out stored in CRMRackTime, counted from the current day.</p></li><li><p>How that value is produced is the dev's call. See Tee Sheet Pricing below.</p></li></ul><p><strong>Course rate set with no AutoLoad (default fallback)</strong></p><ul><li><p>If sync is enabled and the selected course rate set has no AutoLoad, set Trade days out to 7.</p></li><li><p>Trade days out must never be left empty or 0 because of a missing course AutoLoad.</p></li></ul><hr><h3>Tee Sheet Pricing: Dev Decides the Approach</h3><p>TSP courses have no AutoLoad, so we need a days out number for them. The team has two options and has not picked one.</p><p>The dev should look at both and use whichever is easiest for performance and makes the most sense in the code. Either one satisfies this ticket.</p><p><strong>Option 1: Calculate and store ahead of time</strong></p><ul><li><p>A SQL Agent job runs for all TSP facilities, calculates the max days out from CRMRackTime and stores it in a new table.</p></li><li><p>When the Trade AutoLoad runs with sync on, it reads the stored value.</p></li><li><p>The stored value can also be shown in the UI later (for example in the drop down).</p></li></ul><p><strong>Option 2: Calculate when the Trade AutoLoad runs</strong></p><ul><li><p>When the Trade AutoLoad runs with sync on and points at a TSP rate set, look at CRMRackTime at that moment and calculate the max days out.</p></li><li><p>Nothing new is stored.</p></li></ul><p><strong>Either way</strong></p><ul><li><p>The result is the same: Trade days out equals the furthest day out the course has saved, counted from today.</p></li><li><p>The drop down shows a TSP value, or the same fallback rules below if one cannot be determined.</p></li><li><p>Past rack times do not count toward days out.</p></li><li><p>Dev to note in the ticket which option was used and why.</p></li></ul><hr><h3>Acceptance Criteria</h3><ul><li><p>Checkbox and drop down show only on AutoLoads for master facilities, and are absent for course facilities.</p></li><li><p>Checkbox is unchecked by default.</p></li><li><p>Unchecked, the Days Out field behaves exactly as it does today.</p></li><li><p>Checked, the Days Out field is greyed out and a Course rate set must be selected to save.</p></li><li><p>Drop down options show Golf Course Name, Golf Course ID and Days Out; rate sets with no AutoLoad show &quot;No Autoload&quot;.</p></li><li><p>On save, Trade days out equals the days out of the course's standard AutoLoad covering today.</p></li><li><p>Override AutoLoads are never used as the source.</p></li><li><p>On every AutoLoad run with sync enabled, Trade days out is refreshed from the course rate set.</p></li><li><p>If the course changes its days out or its AutoLoad period, Trade picks it up on the next run.</p></li><li><p>TSP course rate set: Trade days out equals the max days out found in CRMRackTime, whichever approach the dev chooses.</p></li><li><p>Sync on with a course rate set that has no AutoLoad: Trade days out is 7.</p></li></ul><hr><h3>Testing</h3><p><strong>Heavily regression test AutoLoads.</strong> This touches the AutoLoad period screen, its save and the daily AutoLoad run, so existing AutoLoad behavior must be proven unchanged.</p><p><strong>Test 1: Sync off (regression)</strong></p><ol><li><p>Open an existing Trade AutoLoad period. Leave Days Out Course Sync unchecked.</p></li><li><p>Change Days Out to a new number and save.</p></li><li><p>Expected: the new number is saved and nothing else about the period changes.</p></li><li><p>Repeat on a Course facility AutoLoad. Expected: no checkbox and no drop down appear, and save works as before.</p></li></ol><p><strong>Test 2: Visibility</strong></p><ol><li><p>Open an AutoLoad on a master (Trade) facility. Expected: checkbox is visible under Auto Extend.</p></li><li><p>Open an AutoLoad on a course facility. Expected: checkbox is not visible.</p></li></ol><p><strong>Test 3: Course rate set with a standard AutoLoad</strong></p><ol><li><p>Create a course rate set with a standard AutoLoad covering today, Days Out 14.</p></li><li><p>Create a Trade rate set with an AutoLoad. Check Days Out Course Sync.</p></li><li><p>Expected: Days Out greys out and the drop down appears.</p></li><li><p>Select the course rate set. Expected: its option shows name, ID and 14.</p></li><li><p>Save. Expected: Trade days out is 14.</p></li></ol><p><strong>Test 4: Course changes (continuous sync)</strong></p><ol><li><p>With Test 3 set up, edit the course AutoLoad days out from 14 to 21.</p></li><li><p>Run the Trade AutoLoad. Expected: Trade days out becomes 21.</p></li><li><p>Change the course AutoLoad dates so a different standard AutoLoad covers today with a different days out.</p></li><li><p>Run the Trade AutoLoad. Expected: Trade days out matches the AutoLoad covering today.</p></li></ol><p><strong>Test 5: Override AutoLoad is ignored</strong></p><ol><li><p>On the course rate set, add an Override AutoLoad covering today with Days Out 0.</p></li><li><p>Run the Trade AutoLoad. Expected: Trade days out still matches the standard AutoLoad, not 0.</p></li></ol><p><strong>Test 6: Tee Sheet Pricing course</strong></p><ol><li><p>Use a course rate set on Tee Sheet Pricing with no AutoLoad and rack times saved. Note the furthest day out in CRMRackTime from today.</p></li><li><p>On the Trade AutoLoad, check Days Out Course Sync and select that course rate set.</p></li><li><p>If the stored-value option is used, make sure the job has run for that rate set first.</p></li><li><p>Run the Trade AutoLoad. Expected: Trade days out equals the furthest day out noted in step 1.</p></li><li><p>Let the course sync more rack times further out, then run the Trade AutoLoad again. Expected: Trade days out increases to match.</p></li></ol><p><strong>Test 7: No AutoLoad, default 7</strong></p><ol><li><p>Create a course rate set. Do not create an AutoLoad for it.</p></li><li><p>Create a Trade rate set.</p></li><li><p>Create an AutoLoad for the Trade rate set and check Days Out Course Sync.</p></li><li><p>Open the drop down. Expected: the course rate set shows &quot;No Autoload&quot; as its Days Out value.</p></li><li><p>Select that course rate set and save.</p></li><li><p>Expected: Trade days out is 7, not empty and not 0.</p></li><li><p>Run the Trade AutoLoad. Expected: Trade days out stays 7 and inventory loads 7 days out.</p></li></ol><p><strong>Test 8: AutoLoad created later</strong></p><ol><li><p>Continue from Test 7. Create a standard AutoLoad on the course rate set with Days Out 10.</p></li><li><p>Run the Trade AutoLoad. Expected: Trade days out changes from 7 to 10.</p></li></ol><p><strong>Test 9: AutoLoad regression</strong></p><ol><li><p>Create, edit and save standard and Override AutoLoads for Trade and Course rate sets with sync off.</p></li><li><p>Expected: days out, dates, tee times and Auto Extend save and load exactly as before.</p></li><li><p>Run AutoLoads. Expected: inventory loads the same number of days as before this change.</p></li></ol><hr><h3>Open Questions</h3><ul><li><p>Which TSP option does the dev pick (stored by SQL Agent job, or calculated at Trade AutoLoad run)?</p></li><li><p>If the course has no standard AutoLoad covering today but does have an Override, we assume it counts as no AutoLoad and Trade uses 7. Confirm.</p></li><li><p>If a TSP course has no rack times saved, what should Trade days out be? Use the 7 day default?</p></li><li><p>How do we turn this on for the 958 approved facilities? Tracked in the GNDS ticket.</p></li><li><p>How are excluded facilities identified? Brad is defining a flag with the Salesforce team.</p></li><li><p>Is &quot;Course (non-member) booking window&quot; the same value as the course's days out?</p></li></ul><hr><h3>Related</h3><ul><li><p>GNDS ticket for the one-time alignment of the approved 958 facilities (to be created).</p></li></ul><div class=\"description-media-group\"><figure class=\"description-media\"><img src=\"assets/jira-media/CORE-15025/786131-image-20261201-150341-(587b2697-aa18-427a-925a-9b42659cc5b5).png\" alt=\"image-20261201-150341.png\" loading=\"lazy\"><figcaption>image-20261201-150341.png</figcaption></figure></div>",
+        "descriptionImageCount": 2,
+        "descriptionVideoCount": 0,
+        "descriptionMediaCount": 2,
+        "commentCount": 0,
+        "comments": [],
+        "lastCommentUrl": "",
+        "lastCommentDisplay": "",
+        "lastCommentAuthor": "",
+        "testChecklist": null,
+        "type": "Story",
+        "isSubtask": false,
+        "status": "Analysis",
+        "priority": "P1",
+        "assignee": "Yoel Martin Pardo",
+        "assigneeAccountId": "625571809e7380006fb29599",
+        "assigneeAvatarUrl": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/625571809e7380006fb29599/0884fec7-a707-4919-8f07-c6d0e05dcc62/32",
+        "assignedDeveloper": "Yoel Martin Pardo",
+        "assignedDeveloperAccountId": "625571809e7380006fb29599",
+        "assignedDeveloperAvatarUrl": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/625571809e7380006fb29599/0884fec7-a707-4919-8f07-c6d0e05dcc62/32",
+        "updated": "2026-12-07T13:46:26.511-0500",
+        "updatedDisplay": "Dec 7, 2026, 1:46 PM",
+        "created": "2026-12-01T00:46:05.563-0500",
+        "createdDisplay": "Dec 1, 2026, 12:46 AM",
+        "components": [],
+        "fixVersions": [],
+        "sprints": [
+          {
+            "name": "2026.8"
+          }
+        ],
+        "sprintNames": [
+          "2026.8"
+        ],
+        "resolution": "",
+        "parent": {
+          "key": "CORE-14268",
+          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
+          "summary": "OpEx",
+          "description": "",
+          "type": "Epic",
+          "status": "Backlog",
+          "priority": "None"
+        }
+      },
+      {
         "key": "CORE-15101",
         "url": "https://golfnow.atlassian.net/browse/CORE-15101",
         "summary": "Commerce Proxy: tag each release and hotfix merge to master with its version",
@@ -8131,8 +8181,8 @@
         "assignedDeveloper": "Unassigned",
         "assignedDeveloperAccountId": "",
         "assignedDeveloperAvatarUrl": "",
-        "updated": "2026-12-07T13:42:05.475-0500",
-        "updatedDisplay": "Dec 7, 2026, 1:42 PM",
+        "updated": "2026-12-07T13:50:50.912-0500",
+        "updatedDisplay": "Dec 7, 2026, 1:50 PM",
         "created": "2026-12-07T13:42:02.623-0500",
         "createdDisplay": "Dec 7, 2026, 1:42 PM",
         "components": [],
@@ -9157,56 +9207,6 @@
         "updatedDisplay": "Dec 3, 2026, 5:05 PM",
         "created": "2026-12-03T16:45:13.185-0500",
         "createdDisplay": "Dec 3, 2026, 4:45 PM",
-        "components": [],
-        "fixVersions": [],
-        "sprints": [
-          {
-            "name": "2026.8"
-          }
-        ],
-        "sprintNames": [
-          "2026.8"
-        ],
-        "resolution": "",
-        "parent": {
-          "key": "CORE-14268",
-          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
-          "summary": "OpEx",
-          "description": "",
-          "type": "Epic",
-          "status": "Backlog",
-          "priority": "None"
-        }
-      },
-      {
-        "key": "CORE-15025",
-        "url": "https://golfnow.atlassian.net/browse/CORE-15025",
-        "summary": "Trade AutoLoad | Trade AL days out must always match Course AL days out",
-        "description": "Goal\n\nFor Trade AutoLoad periods, give GNC a \"Days Out Course Sync\" option. When it is on, the Trade days out is set from the chosen Course rate set on save and again every time the AutoLoad runs.\n\nThis must work for Course rate sets that use AutoLoads, Course rate sets that use Tee Sheet Pricing (TSP), and Course rate sets with no AutoLoad at all.\n\n---\nProblem\n\nAt many facilities Trade inventory is posted fewer days out than the course's own inventory (example: Trade at 7 days, Course at 14).\n\nCourses can change their AutoLoad period or edit their days out at any time, so a one-time correction drifts out of alignment.\n\nTSP is a major way courses post inventory without using AutoLoads, so matching only AutoLoad days out would miss those courses.\n\n---\nBusiness Impact\n\n- Sales approved 958 facilities to have Trade matched to Course (Brad Rogers list, Nov 2026).\n\n- Trade times are not posted for the full window the course sells, so trade supply is lost.\n\n- Sales agreements already cover this alignment (per Dan Burquist).\n\n- Requested by Dan Burquist (SVP Sales) via Chris Lipsit as part of phase I.\n\n---\nUI Requirement\n\nScreen: Edit AutoLoad Period for a Trade rate set. Left side of the mockup is today, right side is the new behavior.\n\nWhere it appears\n\n- The checkbox and the drop down appear only on AutoLoads for master (Trade) facilities.\n\n- Course facilities do not see either one.\n\nNew control\n\n- Add a \"Days Out Course Sync\" checkbox on the right side of the screen, under Auto Extend.\n\n- Unchecked: the Days Out field is editable as normal. Nothing else changes.\n\nWhen checked\n\n- The Days Out field greys out and cannot be edited.\n\n- A required Course rate set drop down appears under the checkbox. The user must pick one before saving.\n\n- Each drop down option shows Golf Course Name, Golf Course ID and a Days Out value.\n\n- Course rate set with an AutoLoad: show its current days out number.\n\n- Course rate set using TSP: show the TSP days out value (see Tee Sheet Pricing below).\n\n- Course rate set with no AutoLoad: show \"No Autoload\" as the Days Out value.\n\n---\nSync Behavior\n\nWhen it runs\n\n- On save, when the box is checked.\n\n- Every time the Trade AutoLoad runs, which is once a day by default for each rate set. If sync is enabled on the period, the days out is re-read from the course rate set and saved again before it loads.\n\n- This is a continuous process, not a one-time copy, because the course can change its AutoLoad period or edit its days out value at any time.\n\nCourse rate set with an AutoLoad\n\n- Use the course AutoLoad whose date range includes the current date.\n\n- Use standard AutoLoads only. Do not use Override AutoLoads.\n\n- Why: overrides are typically used to block inventory, which would sync Trade days out to 0.\n\n- Save that AutoLoad's days out number on the Trade period.\n\nCourse rate set using Tee Sheet Pricing\n\n- There is no AutoLoad, so the days out comes from the course's saved TSP inventory (CRMRackTime).\n\n- The value is the furthest day out stored in CRMRackTime, counted from the current day.\n\n- How that value is produced is the dev's call. See Tee Sheet Pricing below.\n\nCourse rate set with no AutoLoad (default fallback)\n\n- If sync is enabled and the selected course rate set has no AutoLoad, set Trade days out to 7.\n\n- Trade days out must never be left empty or 0 because of a missing course AutoLoad.\n\n---\nTee Sheet Pricing: Dev Decides the Approach\n\nTSP courses have no AutoLoad, so we need a days out number for them. The team has two options and has not picked one.\n\nThe dev should look at both and use whichever is easiest for performance and makes the most sense in the code. Either one satisfies this ticket.\n\nOption 1: Calculate and store ahead of time\n\n- A SQL Agent job runs for all TSP facilities, calculates the max days out from CRMRackTime and stores it in a new table.\n\n- When the Trade AutoLoad runs with sync on, it reads the stored value.\n\n- The stored value can also be shown in the UI later (for example in the drop down).\n\nOption 2: Calculate when the Trade AutoLoad runs\n\n- When the Trade AutoLoad runs with sync on and points at a TSP rate set, look at CRMRackTime at that moment and calculate the max days out.\n\n- Nothing new is stored.\n\nEither way\n\n- The result is the same: Trade days out equals the furthest day out the course has saved, counted from today.\n\n- The drop down shows a TSP value, or the same fallback rules below if one cannot be determined.\n\n- Past rack times do not count toward days out.\n\n- Dev to note in the ticket which option was used and why.\n\n---\nAcceptance Criteria\n\n- Checkbox and drop down show only on AutoLoads for master facilities, and are absent for course facilities.\n\n- Checkbox is unchecked by default.\n\n- Unchecked, the Days Out field behaves exactly as it does today.\n\n- Checked, the Days Out field is greyed out and a Course rate set must be selected to save.\n\n- Drop down options show Golf Course Name, Golf Course ID and Days Out; rate sets with no AutoLoad show \"No Autoload\".\n\n- On save, Trade days out equals the days out of the course's standard AutoLoad covering today.\n\n- Override AutoLoads are never used as the source.\n\n- On every AutoLoad run with sync enabled, Trade days out is refreshed from the course rate set.\n\n- If the course changes its days out or its AutoLoad period, Trade picks it up on the next run.\n\n- TSP course rate set: Trade days out equals the max days out found in CRMRackTime, whichever approach the dev chooses.\n\n- Sync on with a course rate set that has no AutoLoad: Trade days out is 7.\n\n- A rate set intentionally at 365 days (travel) is never matched to the course value.\n\n- Facilities Sales marks as excluded are never changed.\n\n---\nTesting\n\nHeavily regression test AutoLoads. This touches the AutoLoad period screen, its save and the daily AutoLoad run, so existing AutoLoad behavior must be proven unchanged.\n\nTest 1: Sync off (regression)\n\n- Open an existing Trade AutoLoad period. Leave Days Out Course Sync unchecked.\n\n- Change Days Out to a new number and save.\n\n- Expected: the new number is saved and nothing else about the period changes.\n\n- Repeat on a Course facility AutoLoad. Expected: no checkbox and no drop down appear, and save works as before.\n\nTest 2: Visibility\n\n- Open an AutoLoad on a master (Trade) facility. Expected: checkbox is visible under Auto Extend.\n\n- Open an AutoLoad on a course facility. Expected: checkbox is not visible.\n\nTest 3: Course rate set with a standard AutoLoad\n\n- Create a course rate set with a standard AutoLoad covering today, Days Out 14.\n\n- Create a Trade rate set with an AutoLoad. Check Days Out Course Sync.\n\n- Expected: Days Out greys out and the drop down appears.\n\n- Select the course rate set. Expected: its option shows name, ID and 14.\n\n- Save. Expected: Trade days out is 14.\n\nTest 4: Course changes (continuous sync)\n\n- With Test 3 set up, edit the course AutoLoad days out from 14 to 21.\n\n- Run the Trade AutoLoad. Expected: Trade days out becomes 21.\n\n- Change the course AutoLoad dates so a different standard AutoLoad covers today with a different days out.\n\n- Run the Trade AutoLoad. Expected: Trade days out matches the AutoLoad covering today.\n\nTest 5: Override AutoLoad is ignored\n\n- On the course rate set, add an Override AutoLoad covering today with Days Out 0.\n\n- Run the Trade AutoLoad. Expected: Trade days out still matches the standard AutoLoad, not 0.\n\nTest 6: Tee Sheet Pricing course\n\n- Use a course rate set on Tee Sheet Pricing with no AutoLoad and rack times saved. Note the furthest day out in CRMRackTime from today.\n\n- On the Trade AutoLoad, check Days Out Course Sync and select that course rate set.\n\n- If the stored-value option is used, make sure the job has run for that rate set first.\n\n- Run the Trade AutoLoad. Expected: Trade days out equals the furthest day out noted in step 1.\n\n- Let the course sync more rack times further out, then run the Trade AutoLoad again. Expected: Trade days out increases to match.\n\nTest 7: No AutoLoad, default 7\n\n- Create a course rate set. Do not create an AutoLoad for it.\n\n- Create a Trade rate set.\n\n- Create an AutoLoad for the Trade rate set and check Days Out Course Sync.\n\n- Open the drop down. Expected: the course rate set shows \"No Autoload\" as its Days Out value.\n\n- Select that course rate set and save.\n\n- Expected: Trade days out is 7, not empty and not 0.\n\n- Run the Trade AutoLoad. Expected: Trade days out stays 7 and inventory loads 7 days out.\n\nTest 8: AutoLoad created later\n\n- Continue from Test 7. Create a standard AutoLoad on the course rate set with Days Out 10.\n\n- Run the Trade AutoLoad. Expected: Trade days out changes from 7 to 10.\n\nTest 9: AutoLoad regression\n\n- Create, edit and save standard and Override AutoLoads for Trade and Course rate sets with sync off.\n\n- Expected: days out, dates, tee times and Auto Extend save and load exactly as before.\n\n- Run AutoLoads. Expected: inventory loads the same number of days as before this change.\n\n---\nOpen Questions\n\n- Which TSP option does the dev pick (stored by SQL Agent job, or calculated at Trade AutoLoad run)?\n\n- If the course has no standard AutoLoad covering today but does have an Override, we assume it counts as no AutoLoad and Trade uses 7. Confirm.\n\n- If a TSP course has no rack times saved, what should Trade days out be? Use the 7 day default?\n\n- How do we turn this on for the 958 approved facilities? Tracked in the GNDS ticket.\n\n- How are excluded facilities identified? Brad is defining a flag with the Salesforce team.\n\n- Is \"Course (non-member) booking window\" the same value as the course's days out?\n\n---\nRelated\n\n- GNDS ticket for the one-time alignment of the approved 958 facilities (to be created).",
-        "descriptionHtml": "<h3>Goal</h3><p>For Trade AutoLoad periods, give GNC a &quot;Days Out Course Sync&quot; option. When it is on, the Trade days out is set from the chosen Course rate set on save and again every time the AutoLoad runs.</p><p>This must work for Course rate sets that use AutoLoads, Course rate sets that use Tee Sheet Pricing (TSP), and Course rate sets with no AutoLoad at all.</p><hr><h3>Problem</h3><p>At many facilities Trade inventory is posted fewer days out than the course's own inventory (example: Trade at 7 days, Course at 14).</p><p>Courses can change their AutoLoad period or edit their days out at any time, so a one-time correction drifts out of alignment.</p><p>TSP is a major way courses post inventory without using AutoLoads, so matching only AutoLoad days out would miss those courses.</p><hr><h3>Business Impact</h3><ul><li><p>Sales approved 958 facilities to have Trade matched to Course (Brad Rogers list, Nov 2026).</p></li><li><p>Trade times are not posted for the full window the course sells, so trade supply is lost.</p></li><li><p>Sales agreements already cover this alignment (per Dan Burquist).</p></li><li><p>Requested by Dan Burquist (SVP Sales) via Chris Lipsit as part of phase I.</p></li></ul><hr><h3>UI Requirement </h3><p>Screen: Edit AutoLoad Period for a Trade rate set. Left side of the mockup is today, right side is the new behavior.</p><div class=\"description-media-group\"><figure class=\"description-media\"><img src=\"assets/jira-media/CORE-15025/785703-image-20261201-150341.png\" alt=\"image-20261201-150341.png\" loading=\"lazy\"><figcaption>image-20261201-150341.png</figcaption></figure></div><p><strong>Where it appears</strong></p><ul><li><p>The checkbox and the drop down appear only on AutoLoads for master (Trade) facilities.</p></li><li><p>Course facilities do not see either one.</p></li></ul><p><strong>New control</strong></p><ul><li><p>Add a &quot;Days Out Course Sync&quot; checkbox on the right side of the screen, under Auto Extend.</p></li><li><p>Unchecked: the Days Out field is editable as normal. Nothing else changes.</p></li></ul><p><strong>When checked</strong></p><ul><li><p>The Days Out field greys out and cannot be edited.</p></li><li><p>A required Course rate set drop down appears under the checkbox. The user must pick one before saving.</p></li><li><p>Each drop down option shows Golf Course Name, Golf Course ID and a Days Out value.</p></li><li><p>Course rate set with an AutoLoad: show its current days out number.</p></li><li><p>Course rate set using TSP: show the TSP days out value (see Tee Sheet Pricing below).</p></li><li><p>Course rate set with no AutoLoad: show &quot;No Autoload&quot; as the Days Out value.</p></li></ul><hr><h3>Sync Behavior</h3><p><strong>When it runs</strong></p><ul><li><p>On save, when the box is checked.</p></li><li><p>Every time the Trade AutoLoad runs, which is once a day by default for each rate set. If sync is enabled on the period, the days out is re-read from the course rate set and saved again before it loads.</p></li><li><p>This is a continuous process, not a one-time copy, because the course can change its AutoLoad period or edit its days out value at any time.</p></li></ul><p><strong>Course rate set with an AutoLoad</strong></p><ul><li><p>Use the course AutoLoad whose date range includes the current date.</p></li><li><p>Use standard AutoLoads only. Do not use Override AutoLoads.</p></li><li><p>Why: overrides are typically used to block inventory, which would sync Trade days out to 0.</p></li><li><p>Save that AutoLoad's days out number on the Trade period.</p></li></ul><p><strong>Course rate set using Tee Sheet Pricing</strong></p><ul><li><p>There is no AutoLoad, so the days out comes from the course's saved TSP inventory (CRMRackTime).</p></li><li><p>The value is the furthest day out stored in CRMRackTime, counted from the current day.</p></li><li><p>How that value is produced is the dev's call. See Tee Sheet Pricing below.</p></li></ul><p><strong>Course rate set with no AutoLoad (default fallback)</strong></p><ul><li><p>If sync is enabled and the selected course rate set has no AutoLoad, set Trade days out to 7.</p></li><li><p>Trade days out must never be left empty or 0 because of a missing course AutoLoad.</p></li></ul><hr><h3>Tee Sheet Pricing: Dev Decides the Approach</h3><p>TSP courses have no AutoLoad, so we need a days out number for them. The team has two options and has not picked one.</p><p>The dev should look at both and use whichever is easiest for performance and makes the most sense in the code. Either one satisfies this ticket.</p><p><strong>Option 1: Calculate and store ahead of time</strong></p><ul><li><p>A SQL Agent job runs for all TSP facilities, calculates the max days out from CRMRackTime and stores it in a new table.</p></li><li><p>When the Trade AutoLoad runs with sync on, it reads the stored value.</p></li><li><p>The stored value can also be shown in the UI later (for example in the drop down).</p></li></ul><p><strong>Option 2: Calculate when the Trade AutoLoad runs</strong></p><ul><li><p>When the Trade AutoLoad runs with sync on and points at a TSP rate set, look at CRMRackTime at that moment and calculate the max days out.</p></li><li><p>Nothing new is stored.</p></li></ul><p><strong>Either way</strong></p><ul><li><p>The result is the same: Trade days out equals the furthest day out the course has saved, counted from today.</p></li><li><p>The drop down shows a TSP value, or the same fallback rules below if one cannot be determined.</p></li><li><p>Past rack times do not count toward days out.</p></li><li><p>Dev to note in the ticket which option was used and why.</p></li></ul><hr><h3>Acceptance Criteria</h3><ul><li><p>Checkbox and drop down show only on AutoLoads for master facilities, and are absent for course facilities.</p></li><li><p>Checkbox is unchecked by default.</p></li><li><p>Unchecked, the Days Out field behaves exactly as it does today.</p></li><li><p>Checked, the Days Out field is greyed out and a Course rate set must be selected to save.</p></li><li><p>Drop down options show Golf Course Name, Golf Course ID and Days Out; rate sets with no AutoLoad show &quot;No Autoload&quot;.</p></li><li><p>On save, Trade days out equals the days out of the course's standard AutoLoad covering today.</p></li><li><p>Override AutoLoads are never used as the source.</p></li><li><p>On every AutoLoad run with sync enabled, Trade days out is refreshed from the course rate set.</p></li><li><p>If the course changes its days out or its AutoLoad period, Trade picks it up on the next run.</p></li><li><p>TSP course rate set: Trade days out equals the max days out found in CRMRackTime, whichever approach the dev chooses.</p></li><li><p>Sync on with a course rate set that has no AutoLoad: Trade days out is 7.</p></li><li><p>A rate set intentionally at 365 days (travel) is never matched to the course value.</p></li><li><p>Facilities Sales marks as excluded are never changed.</p></li></ul><hr><h3>Testing</h3><p><strong>Heavily regression test AutoLoads.</strong> This touches the AutoLoad period screen, its save and the daily AutoLoad run, so existing AutoLoad behavior must be proven unchanged.</p><p><strong>Test 1: Sync off (regression)</strong></p><ol><li><p>Open an existing Trade AutoLoad period. Leave Days Out Course Sync unchecked.</p></li><li><p>Change Days Out to a new number and save.</p></li><li><p>Expected: the new number is saved and nothing else about the period changes.</p></li><li><p>Repeat on a Course facility AutoLoad. Expected: no checkbox and no drop down appear, and save works as before.</p></li></ol><p><strong>Test 2: Visibility</strong></p><ol><li><p>Open an AutoLoad on a master (Trade) facility. Expected: checkbox is visible under Auto Extend.</p></li><li><p>Open an AutoLoad on a course facility. Expected: checkbox is not visible.</p></li></ol><p><strong>Test 3: Course rate set with a standard AutoLoad</strong></p><ol><li><p>Create a course rate set with a standard AutoLoad covering today, Days Out 14.</p></li><li><p>Create a Trade rate set with an AutoLoad. Check Days Out Course Sync.</p></li><li><p>Expected: Days Out greys out and the drop down appears.</p></li><li><p>Select the course rate set. Expected: its option shows name, ID and 14.</p></li><li><p>Save. Expected: Trade days out is 14.</p></li></ol><p><strong>Test 4: Course changes (continuous sync)</strong></p><ol><li><p>With Test 3 set up, edit the course AutoLoad days out from 14 to 21.</p></li><li><p>Run the Trade AutoLoad. Expected: Trade days out becomes 21.</p></li><li><p>Change the course AutoLoad dates so a different standard AutoLoad covers today with a different days out.</p></li><li><p>Run the Trade AutoLoad. Expected: Trade days out matches the AutoLoad covering today.</p></li></ol><p><strong>Test 5: Override AutoLoad is ignored</strong></p><ol><li><p>On the course rate set, add an Override AutoLoad covering today with Days Out 0.</p></li><li><p>Run the Trade AutoLoad. Expected: Trade days out still matches the standard AutoLoad, not 0.</p></li></ol><p><strong>Test 6: Tee Sheet Pricing course</strong></p><ol><li><p>Use a course rate set on Tee Sheet Pricing with no AutoLoad and rack times saved. Note the furthest day out in CRMRackTime from today.</p></li><li><p>On the Trade AutoLoad, check Days Out Course Sync and select that course rate set.</p></li><li><p>If the stored-value option is used, make sure the job has run for that rate set first.</p></li><li><p>Run the Trade AutoLoad. Expected: Trade days out equals the furthest day out noted in step 1.</p></li><li><p>Let the course sync more rack times further out, then run the Trade AutoLoad again. Expected: Trade days out increases to match.</p></li></ol><p><strong>Test 7: No AutoLoad, default 7</strong></p><ol><li><p>Create a course rate set. Do not create an AutoLoad for it.</p></li><li><p>Create a Trade rate set.</p></li><li><p>Create an AutoLoad for the Trade rate set and check Days Out Course Sync.</p></li><li><p>Open the drop down. Expected: the course rate set shows &quot;No Autoload&quot; as its Days Out value.</p></li><li><p>Select that course rate set and save.</p></li><li><p>Expected: Trade days out is 7, not empty and not 0.</p></li><li><p>Run the Trade AutoLoad. Expected: Trade days out stays 7 and inventory loads 7 days out.</p></li></ol><p><strong>Test 8: AutoLoad created later</strong></p><ol><li><p>Continue from Test 7. Create a standard AutoLoad on the course rate set with Days Out 10.</p></li><li><p>Run the Trade AutoLoad. Expected: Trade days out changes from 7 to 10.</p></li></ol><p><strong>Test 9: AutoLoad regression</strong></p><ol><li><p>Create, edit and save standard and Override AutoLoads for Trade and Course rate sets with sync off.</p></li><li><p>Expected: days out, dates, tee times and Auto Extend save and load exactly as before.</p></li><li><p>Run AutoLoads. Expected: inventory loads the same number of days as before this change.</p></li></ol><hr><h3>Open Questions</h3><ul><li><p>Which TSP option does the dev pick (stored by SQL Agent job, or calculated at Trade AutoLoad run)?</p></li><li><p>If the course has no standard AutoLoad covering today but does have an Override, we assume it counts as no AutoLoad and Trade uses 7. Confirm.</p></li><li><p>If a TSP course has no rack times saved, what should Trade days out be? Use the 7 day default?</p></li><li><p>How do we turn this on for the 958 approved facilities? Tracked in the GNDS ticket.</p></li><li><p>How are excluded facilities identified? Brad is defining a flag with the Salesforce team.</p></li><li><p>Is &quot;Course (non-member) booking window&quot; the same value as the course's days out?</p></li></ul><hr><h3>Related</h3><ul><li><p>GNDS ticket for the one-time alignment of the approved 958 facilities (to be created).</p></li></ul><div class=\"description-media-group\"><figure class=\"description-media\"><img src=\"assets/jira-media/CORE-15025/786131-image-20261201-150341-(587b2697-aa18-427a-925a-9b42659cc5b5).png\" alt=\"image-20261201-150341.png\" loading=\"lazy\"><figcaption>image-20261201-150341.png</figcaption></figure></div>",
-        "descriptionImageCount": 2,
-        "descriptionVideoCount": 0,
-        "descriptionMediaCount": 2,
-        "commentCount": 0,
-        "comments": [],
-        "lastCommentUrl": "",
-        "lastCommentDisplay": "",
-        "lastCommentAuthor": "",
-        "testChecklist": null,
-        "type": "Story",
-        "isSubtask": false,
-        "status": "Analysis",
-        "priority": "P1",
-        "assignee": "Yoel Martin Pardo",
-        "assigneeAccountId": "625571809e7380006fb29599",
-        "assigneeAvatarUrl": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/625571809e7380006fb29599/0884fec7-a707-4919-8f07-c6d0e05dcc62/32",
-        "assignedDeveloper": "Yoel Martin Pardo",
-        "assignedDeveloperAccountId": "625571809e7380006fb29599",
-        "assignedDeveloperAvatarUrl": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/625571809e7380006fb29599/0884fec7-a707-4919-8f07-c6d0e05dcc62/32",
-        "updated": "2026-12-03T16:45:22.434-0500",
-        "updatedDisplay": "Dec 3, 2026, 4:45 PM",
-        "created": "2026-12-01T00:46:05.563-0500",
-        "createdDisplay": "Dec 1, 2026, 12:46 AM",
         "components": [],
         "fixVersions": [],
         "sprints": [
@@ -46816,13 +46816,13 @@
   "calendarMenu": {
     "schemaVersion": "hq-calendar/v1",
     "refreshSeconds": 300,
-    "pulledAt": "2026-12-07T18:45:44.083Z",
-    "pulledAtDisplay": "Dec 7, 2026, 1:45 PM",
+    "pulledAt": "2026-12-07T18:50:48.631Z",
+    "pulledAtDisplay": "Dec 7, 2026, 1:50 PM",
     "window": {
-      "start": "2026-10-23T18:45:44.083Z",
-      "end": "2027-06-05T18:45:44.083Z",
-      "startDisplay": "Oct 23, 2026, 2:45 PM",
-      "endDisplay": "Jun 5, 2027, 2:45 PM"
+      "start": "2026-10-23T18:50:48.631Z",
+      "end": "2027-06-05T18:50:48.631Z",
+      "startDisplay": "Oct 23, 2026, 2:50 PM",
+      "endDisplay": "Jun 5, 2027, 2:50 PM"
     },
     "defaultSourceId": "gn-releases",
     "duplicateSourceUrls": false,
@@ -46835,7 +46835,7 @@
         "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases",
         "description": "Default GN Releases Confluence Team Calendar.",
         "status": "loaded",
-        "pulledAt": "2026-12-07T18:45:46.216Z",
+        "pulledAt": "2026-12-07T18:50:50.978Z",
         "eventCount": 82,
         "events": [
           {
@@ -47179,40 +47179,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20261026T193601Z-1177941235@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "TN001 - v100.62",
-            "start": "2026-11-17T00:00:00.000Z",
-            "end": "2026-11-18T00:00:00.000Z",
-            "startDate": "2026-11-17",
-            "endDate": "2026-11-18",
-            "startDisplay": "Nov 17, 2026",
-            "endDisplay": "Nov 18, 2026",
-            "allDay": true,
-            "type": "Pro Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
-            "id": "20260827T134239Z--1637603159@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "TN000 - v100.62",
-            "start": "2026-11-17T00:00:00.000Z",
-            "end": "2026-11-18T00:00:00.000Z",
-            "startDate": "2026-11-17",
-            "endDate": "2026-11-18",
-            "startDisplay": "Nov 17, 2026",
-            "endDisplay": "Nov 18, 2026",
-            "allDay": true,
-            "type": "Pro Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20260115T221727Z-1802707895@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47242,6 +47208,40 @@
             "endDisplay": "Nov 18, 2026",
             "allDay": true,
             "type": "Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20261026T193601Z-1177941235@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "TN001 - v100.62",
+            "start": "2026-11-17T00:00:00.000Z",
+            "end": "2026-11-18T00:00:00.000Z",
+            "startDate": "2026-11-17",
+            "endDate": "2026-11-18",
+            "startDisplay": "Nov 17, 2026",
+            "endDisplay": "Nov 18, 2026",
+            "allDay": true,
+            "type": "Pro Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260827T134239Z--1637603159@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "TN000 - v100.62",
+            "start": "2026-11-17T00:00:00.000Z",
+            "end": "2026-11-18T00:00:00.000Z",
+            "startDate": "2026-11-17",
+            "endDate": "2026-11-18",
+            "startDisplay": "Nov 17, 2026",
+            "endDisplay": "Nov 18, 2026",
+            "allDay": true,
+            "type": "Pro Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47740,23 +47740,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20251222T203128Z--1877137642@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "Christmas - US Company Holiday",
-            "start": "2026-12-25T00:00:00.000Z",
-            "end": "2026-12-26T00:00:00.000Z",
-            "startDate": "2026-12-25",
-            "endDate": "2026-12-26",
-            "startDisplay": "Dec 25, 2026",
-            "endDisplay": "Dec 26, 2026",
-            "allDay": true,
-            "type": "Holiday (US)",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20251222T203257Z-1019084408@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47769,6 +47752,23 @@
             "endDisplay": "Dec 26, 2026",
             "allDay": true,
             "type": "Holiday (UK)",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20251222T203128Z--1877137642@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "Christmas - US Company Holiday",
+            "start": "2026-12-25T00:00:00.000Z",
+            "end": "2026-12-26T00:00:00.000Z",
+            "startDate": "2026-12-25",
+            "endDate": "2026-12-26",
+            "startDisplay": "Dec 25, 2026",
+            "endDisplay": "Dec 26, 2026",
+            "allDay": true,
+            "type": "Holiday (US)",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47808,23 +47808,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20260827T134311Z--1073635477@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "v100.64",
-            "start": "2027-01-06T00:00:00.000Z",
-            "end": "2027-01-07T00:00:00.000Z",
-            "startDate": "2027-01-06",
-            "endDate": "2027-01-07",
-            "startDisplay": "Jan 6, 2027",
-            "endDisplay": "Jan 7, 2027",
-            "allDay": true,
-            "type": "Pro Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20260824T123047Z--1465725421@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47837,6 +47820,23 @@
             "endDisplay": "Jan 7, 2027",
             "allDay": true,
             "type": "Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260827T134311Z--1073635477@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "v100.64",
+            "start": "2027-01-06T00:00:00.000Z",
+            "end": "2027-01-07T00:00:00.000Z",
+            "startDate": "2027-01-06",
+            "endDate": "2027-01-07",
+            "startDisplay": "Jan 6, 2027",
+            "endDisplay": "Jan 7, 2027",
+            "allDay": true,
+            "type": "Pro Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -48238,10 +48238,10 @@
     ]
   },
   "pullDiff": {
-    "previousPulledAt": "2026-12-07T18:42:57.592Z",
-    "previousPulledAtDisplay": "Dec 7, 2026, 1:42 PM",
-    "currentPulledAt": "2026-12-07T18:47:42.366Z",
-    "currentPulledAtDisplay": "Dec 7, 2026, 1:47 PM",
+    "previousPulledAt": "2026-12-07T18:47:42.366Z",
+    "previousPulledAtDisplay": "Dec 7, 2026, 1:47 PM",
+    "currentPulledAt": "2026-12-07T18:53:09.294Z",
+    "currentPulledAtDisplay": "Dec 7, 2026, 1:53 PM",
     "isBaseline": false,
     "added": [],
     "removed": [],
@@ -48249,6 +48249,17 @@
     "statusChanges": []
   },
   "pullHistory": [
+    {
+      "previousPulledAt": "2026-12-07T18:47:42.366Z",
+      "previousPulledAtDisplay": "Dec 7, 2026, 1:47 PM",
+      "currentPulledAt": "2026-12-07T18:53:09.294Z",
+      "currentPulledAtDisplay": "Dec 7, 2026, 1:53 PM",
+      "isBaseline": false,
+      "added": [],
+      "removed": [],
+      "updated": [],
+      "statusChanges": []
+    },
     {
       "previousPulledAt": "2026-12-07T18:42:57.592Z",
       "previousPulledAtDisplay": "Dec 7, 2026, 1:42 PM",
@@ -50080,17 +50091,6 @@
       "previousPulledAtDisplay": "Dec 6, 2026, 11:42 PM",
       "currentPulledAt": "2026-12-07T04:48:56.472Z",
       "currentPulledAtDisplay": "Dec 6, 2026, 11:48 PM",
-      "isBaseline": false,
-      "added": [],
-      "removed": [],
-      "updated": [],
-      "statusChanges": []
-    },
-    {
-      "previousPulledAt": "2026-12-07T04:39:08.147Z",
-      "previousPulledAtDisplay": "Dec 6, 2026, 11:39 PM",
-      "currentPulledAt": "2026-12-07T04:42:48.652Z",
-      "currentPulledAtDisplay": "Dec 6, 2026, 11:42 PM",
       "isBaseline": false,
       "added": [],
       "removed": [],
