@@ -4,8 +4,8 @@
   "dashboardVersion": "v1.11.3",
   "siteUrl": "https://golfnow.atlassian.net",
   "jql": "fixVersion = \"v3001.124.0\" ORDER BY updated DESC",
-  "pulledAt": "2026-12-07T19:08:09.555Z",
-  "pulledAtDisplay": "Dec 7, 2026, 2:08 PM",
+  "pulledAt": "2026-12-07T19:12:43.744Z",
+  "pulledAtDisplay": "Dec 7, 2026, 2:12 PM",
   "total": 24,
   "issues": [
     {
@@ -1809,8 +1809,8 @@
     "queryDescription": "Jira board \"GN Core Platform\" sprint \"2026.8\"",
     "jql": "project = \"CORE\" AND Sprint = \"2026.8\"",
     "jiraFilterUrl": "https://golfnow.atlassian.net/jira/software/c/projects/CORE/boards/75",
-    "pulledAt": "2026-12-07T19:08:09.555Z",
-    "pulledAtDisplay": "Dec 7, 2026, 2:08 PM",
+    "pulledAt": "2026-12-07T19:12:43.744Z",
+    "pulledAtDisplay": "Dec 7, 2026, 2:12 PM",
     "total": 603,
     "mainTotal": 573,
     "subtaskTotal": 30,
@@ -8110,16 +8110,32 @@
         "key": "CORE-15101",
         "url": "https://golfnow.atlassian.net/browse/CORE-15101",
         "summary": "Commerce Proxy: tag each release and hotfix merge to master with its version",
-        "description": "Background\n\ngn-svc-commerceproxy releases are not tagged. The repo has only v3001.110.0 and v3001.111.0, both created by hand in 2025. Nothing in the repo or its shared workflows tags a release when its pull request merges to master:\n\n- aws-ec2-prd.yml calls the shared PRD workflow with CREATE_GITHUB_RELEASE set from a manual input. A pull request merge has no such input, so it evaluates to false and no release or tag is created.\n\n- Creating a GitHub release from that workflow is also not a safe fix, because aws-ecs-prd.yml deploys to production when a release is published.\n\nRelease branches were also deleted by the repo's auto-delete setting after merge. With the branches gone, tags are the record of what shipped. The missing tags for 3001.112.0 through 3001.132.0 were back-filled by hand on each release's merge commit on master.\n\nScope\n\n- Add a workflow that, when a pull request from a release/* or hotfix/* branch merges to master, creates the tag v<version> on the merge commit (for release/3001.133.0, the tag v3001.133.0).\n\n- The workflow creates only the tag. It does not create a GitHub release, so it cannot trigger the production ECS deploy.\n\n- Skip quietly when the tag already exists, so a re-run or a manual release does not fail.\n\n- Ignore pull requests that are closed without merging, and merges from other branches.\n\nAcceptance criteria\n\n- Merging a release/<version> or hotfix/<version> pull request to master creates v<version> on the merge commit.\n\n- A merge from any other branch creates no tag.\n\n- A pull request closed without merging creates no tag.\n\n- Re-running the workflow, or merging when the tag already exists, does not fail.\n\n- No GitHub release is created and aws-ecs-prd.yml is not triggered.",
-        "descriptionHtml": "<h3>Background</h3><p>gn-svc-commerceproxy releases are not tagged. The repo has only <code>v3001.110.0</code> and <code>v3001.111.0</code>, both created by hand in 2025. Nothing in the repo or its shared workflows tags a release when its pull request merges to <code>master</code>:</p><ul><li><p><code>aws-ec2-prd.yml</code> calls the shared PRD workflow with <code>CREATE_GITHUB_RELEASE</code> set from a manual input. A pull request merge has no such input, so it evaluates to <code>false</code> and no release or tag is created.</p></li><li><p>Creating a GitHub release from that workflow is also not a safe fix, because <code>aws-ecs-prd.yml</code> deploys to production when a release is published.</p></li></ul><p>Release branches were also deleted by the repo's auto-delete setting after merge. With the branches gone, tags are the record of what shipped. The missing tags for 3001.112.0 through 3001.132.0 were back-filled by hand on each release's merge commit on <code>master</code>.</p><h3>Scope</h3><ul><li><p>Add a workflow that, when a pull request from a <code>release/*</code> or <code>hotfix/*</code> branch merges to <code>master</code>, creates the tag <code>v&lt;version&gt;</code> on the merge commit (for <code>release/3001.133.0</code>, the tag <code>v3001.133.0</code>).</p></li><li><p>The workflow creates only the tag. It does not create a GitHub release, so it cannot trigger the production ECS deploy.</p></li><li><p>Skip quietly when the tag already exists, so a re-run or a manual release does not fail.</p></li><li><p>Ignore pull requests that are closed without merging, and merges from other branches.</p></li></ul><h3>Acceptance criteria</h3><ul><li><p>Merging a <code>release/&lt;version&gt;</code> or <code>hotfix/&lt;version&gt;</code> pull request to <code>master</code> creates <code>v&lt;version&gt;</code> on the merge commit.</p></li><li><p>A merge from any other branch creates no tag.</p></li><li><p>A pull request closed without merging creates no tag.</p></li><li><p>Re-running the workflow, or merging when the tag already exists, does not fail.</p></li><li><p>No GitHub release is created and <code>aws-ecs-prd.yml</code> is not triggered.</p></li></ul>",
+        "description": "Background\n\nCommerce Proxy API releases are not tagged in GitHub. The repository has only two release tags, v3001.110.0 and v3001.111.0, both created by hand in 2025. Nothing tags a release when its pull request is merged to the main line of the code, so there is no label on the exact version that shipped.\n\nCreating a GitHub release for each version is not a safe fix, because publishing a release deploys the service to production.\n\nRelease branches in this repository were also being deleted automatically after merge. With the branches gone, tags are the only record of what shipped. The missing tags for 3001.112.0 through 3001.132.0 were back-filled by hand on each release's merge commit.\n\nScope\n\n- When a release or hotfix pull request is merged to the main line of the code, tag the merge with its version (for the release/3001.133.0 branch, the tag v3001.133.0).\n\n- Create only the tag. Do not create a GitHub release, so the tagging can never trigger a production deployment.\n\n- Do nothing, without failing, when the tag already exists.\n\n- Do nothing for pull requests that are closed without merging, and for merges from any other branch.\n\nAcceptance criteria\n\n- Merging a release or hotfix pull request to the main line creates the matching version tag on the merge.\n\n- A merge from any other branch creates no tag.\n\n- A pull request closed without merging creates no tag.\n\n- Re-running the tagging, or merging when the tag already exists, does not fail.\n\n- No GitHub release is created and no production deployment starts.\n\nTechnical notes\n\nFor the developer or Claude session picking this up.\n\n- Where it lives: a new workflow, .github/workflows/tag-release.yml, in gn-svc-commerceproxy. It runs on pull_request closed events for master, only when the pull request was merged and its head branch starts with release/ or hotfix/. The tag is v plus everything after the first / in the branch name, and a name that is not a dotted version number fails the job.\n\n- Why not a GitHub release: aws-ecs-prd.yml deploys to production when a release is published, so the workflow creates the tag through the Git refs API and nothing else.\n\n- Why nothing was tagged before: aws-ec2-prd.yml calls the shared PRD workflow with CREATE_GITHUB_RELEASE set from a manual input. A pull request merge has no such input, so it evaluates to false.\n\n- Back-fill: tags v3001.112.0 through v3001.132.0 were created by hand on each release's merge commit on master. Repository auto-delete of merged branches was turned off.\n\n- Pull request: GolfNowEng/gn-svc-commerceproxy#110, subtask CORE-15102.\n\nSubtasks\n\nKey\n\nRepo\n\nCORE-15102\n\ngn-svc-commerceproxy",
+        "descriptionHtml": "<h3>Background</h3><p>Commerce Proxy API releases are not tagged in GitHub. The repository has only two release tags, <code>v3001.110.0</code> and <code>v3001.111.0</code>, both created by hand in 2025. Nothing tags a release when its pull request is merged to the main line of the code, so there is no label on the exact version that shipped.</p><p>Creating a GitHub release for each version is not a safe fix, because publishing a release deploys the service to production.</p><p>Release branches in this repository were also being deleted automatically after merge. With the branches gone, tags are the only record of what shipped. The missing tags for 3001.112.0 through 3001.132.0 were back-filled by hand on each release's merge commit.</p><h3>Scope</h3><ul><li><p>When a release or hotfix pull request is merged to the main line of the code, tag the merge with its version (for the <code>release/3001.133.0</code> branch, the tag <code>v3001.133.0</code>).</p></li><li><p>Create only the tag. Do not create a GitHub release, so the tagging can never trigger a production deployment.</p></li><li><p>Do nothing, without failing, when the tag already exists.</p></li><li><p>Do nothing for pull requests that are closed without merging, and for merges from any other branch.</p></li></ul><h3>Acceptance criteria</h3><ul><li><p>Merging a release or hotfix pull request to the main line creates the matching version tag on the merge.</p></li><li><p>A merge from any other branch creates no tag.</p></li><li><p>A pull request closed without merging creates no tag.</p></li><li><p>Re-running the tagging, or merging when the tag already exists, does not fail.</p></li><li><p>No GitHub release is created and no production deployment starts.</p></li></ul><h3>Technical notes</h3><p>For the developer or Claude session picking this up.</p><ul><li><p><strong>Where it lives:</strong> a new workflow, <code>.github/workflows/tag-release.yml</code>, in gn-svc-commerceproxy. It runs on <code>pull_request</code> <code>closed</code> events for <code>master</code>, only when the pull request was merged and its head branch starts with <code>release/</code> or <code>hotfix/</code>. The tag is <code>v</code> plus everything after the first <code>/</code> in the branch name, and a name that is not a dotted version number fails the job.</p></li><li><p><strong>Why not a GitHub release:</strong> <code>aws-ecs-prd.yml</code> deploys to production when a release is published, so the workflow creates the tag through the Git refs API and nothing else.</p></li><li><p><strong>Why nothing was tagged before:</strong> <code>aws-ec2-prd.yml</code> calls the shared PRD workflow with <code>CREATE_GITHUB_RELEASE</code> set from a manual input. A pull request merge has no such input, so it evaluates to <code>false</code>.</p></li><li><p><strong>Back-fill:</strong> tags <code>v3001.112.0</code> through <code>v3001.132.0</code> were created by hand on each release's merge commit on <code>master</code>. Repository auto-delete of merged branches was turned off.</p></li><li><p><strong>Pull request:</strong> GolfNowEng/gn-svc-commerceproxy#110, subtask CORE-15102.</p></li></ul><h3>Subtasks</h3><div class=\"description-table-wrap\"><table><tr><th><p>Key</p></th><th><p>Repo</p></th></tr><tr><td><p><a href=\"https://golfnow.atlassian.net/browse/CORE-15102\" target=\"_blank\" rel=\"noopener\">CORE-15102</a></p></td><td><p>gn-svc-commerceproxy</p></td></tr></table></div>",
         "descriptionImageCount": 0,
         "descriptionVideoCount": 0,
         "descriptionMediaCount": 0,
-        "commentCount": 0,
-        "comments": [],
-        "lastCommentUrl": "",
-        "lastCommentDisplay": "",
-        "lastCommentAuthor": "",
+        "commentCount": 1,
+        "comments": [
+          {
+            "id": "1255084",
+            "url": "https://golfnow.atlassian.net/browse/CORE-15101?focusedCommentId=1255084",
+            "author": "Tyler Olechnowicz",
+            "authorAccountId": "5d2396c1ea26c40c2043fc92",
+            "authorAvatarUrl": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/5d2396c1ea26c40c2043fc92/1647fb84-acea-4c3f-b1e8-9a79aa120f8f/32",
+            "created": "2026-12-07T14:06:59.284-0500",
+            "createdDisplay": "Dec 7, 2026, 2:06 PM",
+            "updated": "2026-12-07T14:06:59.284-0500",
+            "updatedDisplay": "",
+            "hasMedia": false,
+            "mediaCount": 0,
+            "body": "QA Testing: There is nothing for QA to test on this ticket. The change adds a GitHub Actions workflow that tags a release when its pull request merges to master. It does not change anything deployed, so there is no behavior to exercise in a test environment. It is verified by watching the next release merge to master create the matching version tag.",
+            "bodyHtml": "<p><strong>QA Testing:</strong> There is nothing for QA to test on this ticket. The change adds a GitHub Actions workflow that tags a release when its pull request merges to <code>master</code>. It does not change anything deployed, so there is no behavior to exercise in a test environment. It is verified by watching the next release merge to <code>master</code> create the matching version tag.</p>"
+          }
+        ],
+        "lastCommentUrl": "https://golfnow.atlassian.net/browse/CORE-15101?focusedCommentId=1255084",
+        "lastCommentDisplay": "Dec 7, 2026, 2:06 PM",
+        "lastCommentAuthor": "Tyler Olechnowicz",
         "testChecklist": null,
         "type": "Task",
         "isSubtask": false,
@@ -8131,8 +8147,8 @@
         "assignedDeveloper": "Tyler Olechnowicz",
         "assignedDeveloperAccountId": "5d2396c1ea26c40c2043fc92",
         "assignedDeveloperAvatarUrl": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/5d2396c1ea26c40c2043fc92/1647fb84-acea-4c3f-b1e8-9a79aa120f8f/32",
-        "updated": "2026-12-07T14:01:23.857-0500",
-        "updatedDisplay": "Dec 7, 2026, 2:01 PM",
+        "updated": "2026-12-07T14:06:59.284-0500",
+        "updatedDisplay": "Dec 7, 2026, 2:06 PM",
         "created": "2026-12-07T13:42:02.623-0500",
         "createdDisplay": "Dec 7, 2026, 1:42 PM",
         "components": [
@@ -8141,6 +8157,56 @@
         "fixVersions": [
           "v3001.133.0"
         ],
+        "sprints": [
+          {
+            "name": "2026.8"
+          }
+        ],
+        "sprintNames": [
+          "2026.8"
+        ],
+        "resolution": "",
+        "parent": {
+          "key": "CORE-14268",
+          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
+          "summary": "OpEx",
+          "description": "",
+          "type": "Epic",
+          "status": "Backlog",
+          "priority": "None"
+        }
+      },
+      {
+        "key": "CORE-15099",
+        "url": "https://golfnow.atlassian.net/browse/CORE-15099",
+        "summary": "Mass cancellation: refund transaction and NYC reservation fees on scheduled-payment (pay-later) reservations",
+        "description": "Background\n\nCORE-14954 made the Mass Cancel tool refund the transaction fee and the NYC reservation fee along with the greens fee, when those fees are refundable. That works for reservations that are paid in full.\n\nIt does not work for pay-later reservations, where part of the price is paid at booking and the rest is charged later through a scheduled payment. For those reservations the refund process cannot tell which part of each fee is refundable, so Mass Cancel deliberately leaves the transaction fee and the NYC reservation fee out. Refunding them without that check could return a fee that is not refundable. As a result, a pay-later reservation that is mass canceled keeps both fees charged, and Member Care refunds them by hand.\n\nThis is a known, accepted limit of CORE-14954, not a regression. Copilot raised it on the 3001.132.0 release PR (GolfNowEng/gn-main#2462).\n\nWhy this is not urgent\n\nScheduled payments are not enabled in production today, so no reservation takes this path. The work is a prerequisite for re-enabling scheduled payments.\n\nScope\n\n- For pay-later reservations, limit each refund to the refundable portion of each charge, the same rule the standard refund process already applies.\n\n- Once that limit is in place, let Mass Cancel refund the transaction fee and the NYC reservation fee on pay-later reservations, along with the sales tax on those fees.\n\n- Check whether choosing not to submit the refund (the Submit Refund option in Mass Cancel) is honored for pay-later reservations. The CORE-14954 analysis suggests it is ignored there.\n\nAcceptance criteria\n\n- A pay-later Mass Cancel refunds the transaction fee and the NYC reservation fee, and the sales tax on them, only up to the refundable amount of each charge.\n\n- A fee that is not refundable is never refunded for a pay-later reservation.\n\n- Reservations that are partly paid and partly scheduled are covered by automated tests that use the production fee settings.\n\n- A DEV end-to-end run with a real pay-later reservation passes. DEV has none today, so one has to be set up.\n\n- Customer cancellations through the GolfNow API 2.1 are unchanged.\n\nTechnical notes\n\nFor the developer or Claude session picking this up.\n\n- Where the limit sits today: BuildScheduledPaymentRefundActivity sizes each paid charge from ChargeDetail.Amount and does not use the loaded distributions to cap amounts. To avoid refunding a non-refundable transaction fee, CORE-14954 filters fee types by Context.Typical for mass cancellation in that activity (IsMassCancellation ? Context.Typical : adjustment.ExecutionContext). Mass cancel itself runs in Context.CallCenter, and the standard refund workflow sizes refunds from RefundableRemaining, so it is not affected.\n\n- The change: in BuildScheduledPaymentRefundActivity, cap the amounts requested for each paid and scheduled charge by its refundable distribution (IsRefundable). The distributions are already loaded into the scheduled-payment state in InitializationActivity. Then remove the Typical override.\n\n- Taxes: BuildScheduledPaymentTaxRefundActivity adds a tax type only when its fee is in the refund request, so the tax follows once the fee is included.\n\n- Tests: use production RefundContexts values (TRNFEE and NYC_RESERVATION_FEE = 4) in a part-paid, part-scheduled reservation.\n\n- Plan doc: plans/CORE-14954-mass-cancel-transaction-fee-refund-analysis.md (finding F9, task 11, and the pay-later risk row) treats this work as optional. This ticket supersedes that conditional: the work is now required before scheduled payments are re-enabled. Where the plan and this ticket disagree, follow this ticket.\n\n- Submit Refund: the check in RefundProvider.cs sits only on the non-scheduled branch, which is why the option may be ignored for pay-later reservations.\n\nSubtasks\n\nKey\n\nRepo\n\nCORE-15100\n\ngn-main\n\nRelated\n\n- CORE-14954: introduced the Mass Cancel fee refund and the guard on this path.\n\n- TTSUPPORT-7476: the original support request.\n\n- GolfNowEng/gn-main#2462: the 3001.132.0 release PR where Copilot raised it.",
+        "descriptionHtml": "<h3>Background</h3><p><a href=\"https://golfnow.atlassian.net/browse/CORE-14954\" target=\"_blank\" rel=\"noopener\">CORE-14954</a> made the Mass Cancel tool refund the transaction fee and the NYC reservation fee along with the greens fee, when those fees are refundable. That works for reservations that are paid in full.</p><p>It does not work for pay-later reservations, where part of the price is paid at booking and the rest is charged later through a scheduled payment. For those reservations the refund process cannot tell which part of each fee is refundable, so Mass Cancel deliberately leaves the transaction fee and the NYC reservation fee out. Refunding them without that check could return a fee that is not refundable. As a result, a pay-later reservation that is mass canceled keeps both fees charged, and Member Care refunds them by hand.</p><p>This is a known, accepted limit of CORE-14954, not a regression. Copilot raised it on the 3001.132.0 release PR (GolfNowEng/gn-main#2462).</p><h3>Why this is not urgent</h3><p>Scheduled payments are not enabled in production today, so no reservation takes this path. The work is a prerequisite for re-enabling scheduled payments.</p><h3>Scope</h3><ul><li><p>For pay-later reservations, limit each refund to the refundable portion of each charge, the same rule the standard refund process already applies.</p></li><li><p>Once that limit is in place, let Mass Cancel refund the transaction fee and the NYC reservation fee on pay-later reservations, along with the sales tax on those fees.</p></li><li><p>Check whether choosing not to submit the refund (the Submit Refund option in Mass Cancel) is honored for pay-later reservations. The CORE-14954 analysis suggests it is ignored there.</p></li></ul><h3>Acceptance criteria</h3><ul><li><p>A pay-later Mass Cancel refunds the transaction fee and the NYC reservation fee, and the sales tax on them, only up to the refundable amount of each charge.</p></li><li><p>A fee that is not refundable is never refunded for a pay-later reservation.</p></li><li><p>Reservations that are partly paid and partly scheduled are covered by automated tests that use the production fee settings.</p></li><li><p>A DEV end-to-end run with a real pay-later reservation passes. DEV has none today, so one has to be set up.</p></li><li><p>Customer cancellations through the GolfNow API 2.1 are unchanged.</p></li></ul><h3>Technical notes</h3><p>For the developer or Claude session picking this up.</p><ul><li><p><strong>Where the limit sits today:</strong> <code>BuildScheduledPaymentRefundActivity</code> sizes each paid charge from <code>ChargeDetail.Amount</code> and does not use the loaded distributions to cap amounts. To avoid refunding a non-refundable transaction fee, CORE-14954 filters fee types by <code>Context.Typical</code> for mass cancellation in that activity (<code>IsMassCancellation ? Context.Typical : adjustment.ExecutionContext</code>). Mass cancel itself runs in <code>Context.CallCenter</code>, and the standard refund workflow sizes refunds from <code>RefundableRemaining</code>, so it is not affected.</p></li><li><p><strong>The change:</strong> in <code>BuildScheduledPaymentRefundActivity</code>, cap the amounts requested for each paid and scheduled charge by its refundable distribution (<code>IsRefundable</code>). The distributions are already loaded into the scheduled-payment state in <code>InitializationActivity</code>. Then remove the <code>Typical</code> override.</p></li><li><p><strong>Taxes:</strong> <code>BuildScheduledPaymentTaxRefundActivity</code> adds a tax type only when its fee is in the refund request, so the tax follows once the fee is included.</p></li><li><p><strong>Tests:</strong> use production <code>RefundContexts</code> values (<code>TRNFEE</code> and <code>NYC_RESERVATION_FEE</code> = 4) in a part-paid, part-scheduled reservation.</p></li><li><p><strong>Plan doc:</strong> <code>plans/CORE-14954-mass-cancel-transaction-fee-refund-analysis.md</code> (finding F9, task 11, and the pay-later risk row) treats this work as optional. This ticket supersedes that conditional: the work is now required before scheduled payments are re-enabled. Where the plan and this ticket disagree, follow this ticket.</p></li><li><p><strong>Submit Refund:</strong> the check in <code>RefundProvider.cs</code> sits only on the non-scheduled branch, which is why the option may be ignored for pay-later reservations.</p></li></ul><h3>Subtasks</h3><div class=\"description-table-wrap\"><table><tr><th><p>Key</p></th><th><p>Repo</p></th></tr><tr><td><p><a href=\"https://golfnow.atlassian.net/browse/CORE-15100\" target=\"_blank\" rel=\"noopener\">CORE-15100</a></p></td><td><p>gn-main</p></td></tr></table></div><h3>Related</h3><ul><li><p><a href=\"https://golfnow.atlassian.net/browse/CORE-14954\" target=\"_blank\" rel=\"noopener\">CORE-14954</a>: introduced the Mass Cancel fee refund and the guard on this path.</p></li><li><p><a href=\"https://golfnow.atlassian.net/browse/TTSUPPORT-7476\" target=\"_blank\" rel=\"noopener\">TTSUPPORT-7476</a>: the original support request.</p></li><li><p>GolfNowEng/gn-main#2462: the 3001.132.0 release PR where Copilot raised it.</p></li></ul>",
+        "descriptionImageCount": 0,
+        "descriptionVideoCount": 0,
+        "descriptionMediaCount": 0,
+        "commentCount": 0,
+        "comments": [],
+        "lastCommentUrl": "",
+        "lastCommentDisplay": "",
+        "lastCommentAuthor": "",
+        "testChecklist": null,
+        "type": "Story",
+        "isSubtask": false,
+        "status": "Pre Planning",
+        "priority": "None",
+        "assignee": "Unassigned",
+        "assigneeAccountId": "",
+        "assigneeAvatarUrl": "",
+        "assignedDeveloper": "Unassigned",
+        "assignedDeveloperAccountId": "",
+        "assignedDeveloperAvatarUrl": "",
+        "updated": "2026-12-07T14:06:08.356-0500",
+        "updatedDisplay": "Dec 7, 2026, 2:06 PM",
+        "created": "2026-12-07T13:03:51.407-0500",
+        "createdDisplay": "Dec 7, 2026, 1:03 PM",
+        "components": [],
+        "fixVersions": [],
         "sprints": [
           {
             "name": "2026.8"
@@ -8258,56 +8324,6 @@
           "key": "CORE-13172",
           "url": "https://golfnow.atlassian.net/browse/CORE-13172",
           "summary": "Commerce Proxy API",
-          "description": "",
-          "type": "Epic",
-          "status": "Backlog",
-          "priority": "None"
-        }
-      },
-      {
-        "key": "CORE-15099",
-        "url": "https://golfnow.atlassian.net/browse/CORE-15099",
-        "summary": "Mass cancellation: refund transaction and NYC reservation fees on scheduled-payment (pay-later) reservations",
-        "description": "Background\n\nCORE-14954 made Mass Cancel refund the transaction fee and the NYC reservation fee when their distributions are refundable. It does that by running mass cancel in the CallCenter refund context. The standard refund workflow sizes each refund from RefundableRemaining, so it never refunds a non-refundable amount.\n\nThe scheduled-payment (pay-later) refund workflow cannot do that. BuildScheduledPaymentRefundActivity sizes each paid charge from ChargeDetail.Amount and does not use the loaded distributions to cap amounts. To avoid refunding a non-refundable transaction fee, CORE-14954 keeps mass cancel on the Typical fee-type filter in that workflow (IsMassCancellation ? Context.Typical : adjustment.ExecutionContext). As a result, a pay-later reservation that is mass canceled keeps its transaction fee and NYC reservation fee charged, and Member Care refunds them by hand.\n\nCopilot raised this on the 3001.132.0 release PR (GolfNowEng/gn-main#2462). It is a known, accepted limit of CORE-14954 (finding F9 in plans/CORE-14954-mass-cancel-transaction-fee-refund-analysis.md), not a regression.\n\nThis ticket supersedes the conditional in plans/CORE-14954-mass-cancel-transaction-fee-refund-analysis.md (F9, task 11, and the \"pay-later mass cancels\" risk row), which treats this work as optional. Scheduled payments are not enabled in production, and the work is now required before they are re-enabled. Where the plan and this ticket disagree, follow this ticket.\n\nWhy this is not urgent\n\nScheduled payments are not enabled in production today, so no reservation takes this path. The work is a prerequisite for re-enabling scheduled payments.\n\nScope\n\n- In BuildScheduledPaymentRefundActivity, cap the amounts requested for each paid and scheduled charge by that charge's refundable distribution (IsRefundable), the same rule the standard workflow applies through RefundableRemaining. The distributions are already loaded into the scheduled-payment state (InitializationActivity).\n\n- Then remove the Typical fee-type override for mass cancellation in that activity, so call-center eligibility is kept and the transaction fee and NYC reservation fee are refunded where refundable.\n\n- Keep the tax side consistent: BuildScheduledPaymentTaxRefundActivity adds a tax type only when its fee is in the refund request.\n\n- Check whether SubmitRefund = false is honored on the scheduled-payment path. The CORE-14954 analysis notes it appears to be ignored there.\n\nAcceptance criteria\n\n- A pay-later mass cancel refunds the transaction fee and the NYC reservation fee, and their taxes, only up to the refundable amount of each charge.\n\n- A fee whose distribution is not refundable is never refunded on this path.\n\n- Part-paid and part-scheduled reservations are covered by unit tests with production RefundContexts values (TRNFEE and NYC_RESERVATION_FEE = 4).\n\n- A DEV end-to-end run with a real pay-later reservation, which DEV has none of today.\n\n- API 2.1 customer cancellations (Typical) are unchanged.\n\nSubtasks\n\nKey\n\nRepo\n\nCORE-15100\n\ngn-main\n\nRelated\n\n- CORE-14954: introduced the mass cancel fee refund and the Typical guard on this path.\n\n- TTSUPPORT-7476: the original support request.\n\n- GolfNowEng/gn-main#2462: the 3001.132.0 release PR where Copilot raised it.",
-        "descriptionHtml": "<h3>Background</h3><p><a href=\"https://golfnow.atlassian.net/browse/CORE-14954\" target=\"_blank\" rel=\"noopener\">CORE-14954</a> made Mass Cancel refund the transaction fee and the NYC reservation fee when their distributions are refundable. It does that by running mass cancel in the <code>CallCenter</code> refund context. The standard refund workflow sizes each refund from <code>RefundableRemaining</code>, so it never refunds a non-refundable amount.</p><p>The scheduled-payment (pay-later) refund workflow cannot do that. <code>BuildScheduledPaymentRefundActivity</code> sizes each paid charge from <code>ChargeDetail.Amount</code> and does not use the loaded distributions to cap amounts. To avoid refunding a non-refundable transaction fee, CORE-14954 keeps mass cancel on the <code>Typical</code> fee-type filter in that workflow (<code>IsMassCancellation ? Context.Typical : adjustment.ExecutionContext</code>). As a result, a pay-later reservation that is mass canceled keeps its transaction fee and NYC reservation fee charged, and Member Care refunds them by hand.</p><p>Copilot raised this on the 3001.132.0 release PR (GolfNowEng/gn-main#2462). It is a known, accepted limit of CORE-14954 (finding F9 in <code>plans/CORE-14954-mass-cancel-transaction-fee-refund-analysis.md</code>), not a regression.</p><p>This ticket supersedes the conditional in <code>plans/CORE-14954-mass-cancel-transaction-fee-refund-analysis.md</code> (F9, task 11, and the &quot;pay-later mass cancels&quot; risk row), which treats this work as optional. Scheduled payments are not enabled in production, and the work is now required before they are re-enabled. Where the plan and this ticket disagree, follow this ticket.</p><h3>Why this is not urgent</h3><p>Scheduled payments are not enabled in production today, so no reservation takes this path. The work is a prerequisite for re-enabling scheduled payments.</p><h3>Scope</h3><ul><li><p>In <code>BuildScheduledPaymentRefundActivity</code>, cap the amounts requested for each paid and scheduled charge by that charge's refundable distribution (<code>IsRefundable</code>), the same rule the standard workflow applies through <code>RefundableRemaining</code>. The distributions are already loaded into the scheduled-payment state (<code>InitializationActivity</code>).</p></li><li><p>Then remove the <code>Typical</code> fee-type override for mass cancellation in that activity, so call-center eligibility is kept and the transaction fee and NYC reservation fee are refunded where refundable.</p></li><li><p>Keep the tax side consistent: <code>BuildScheduledPaymentTaxRefundActivity</code> adds a tax type only when its fee is in the refund request.</p></li><li><p>Check whether <code>SubmitRefund = false</code> is honored on the scheduled-payment path. The CORE-14954 analysis notes it appears to be ignored there.</p></li></ul><h3>Acceptance criteria</h3><ul><li><p>A pay-later mass cancel refunds the transaction fee and the NYC reservation fee, and their taxes, only up to the refundable amount of each charge.</p></li><li><p>A fee whose distribution is not refundable is never refunded on this path.</p></li><li><p>Part-paid and part-scheduled reservations are covered by unit tests with production <code>RefundContexts</code> values (<code>TRNFEE</code> and <code>NYC_RESERVATION_FEE</code> = 4).</p></li><li><p>A DEV end-to-end run with a real pay-later reservation, which DEV has none of today.</p></li><li><p>API 2.1 customer cancellations (<code>Typical</code>) are unchanged.</p></li></ul><h3>Subtasks</h3><div class=\"description-table-wrap\"><table><tr><th><p>Key</p></th><th><p>Repo</p></th></tr><tr><td><p><a href=\"https://golfnow.atlassian.net/browse/CORE-15100\" target=\"_blank\" rel=\"noopener\">CORE-15100</a></p></td><td><p>gn-main</p></td></tr></table></div><h3>Related</h3><ul><li><p><a href=\"https://golfnow.atlassian.net/browse/CORE-14954\" target=\"_blank\" rel=\"noopener\">CORE-14954</a>: introduced the mass cancel fee refund and the <code>Typical</code> guard on this path.</p></li><li><p><a href=\"https://golfnow.atlassian.net/browse/TTSUPPORT-7476\" target=\"_blank\" rel=\"noopener\">TTSUPPORT-7476</a>: the original support request.</p></li><li><p>GolfNowEng/gn-main#2462: the 3001.132.0 release PR where Copilot raised it.</p></li></ul>",
-        "descriptionImageCount": 0,
-        "descriptionVideoCount": 0,
-        "descriptionMediaCount": 0,
-        "commentCount": 0,
-        "comments": [],
-        "lastCommentUrl": "",
-        "lastCommentDisplay": "",
-        "lastCommentAuthor": "",
-        "testChecklist": null,
-        "type": "Story",
-        "isSubtask": false,
-        "status": "Pre Planning",
-        "priority": "None",
-        "assignee": "Unassigned",
-        "assigneeAccountId": "",
-        "assigneeAvatarUrl": "",
-        "assignedDeveloper": "Unassigned",
-        "assignedDeveloperAccountId": "",
-        "assignedDeveloperAvatarUrl": "",
-        "updated": "2026-12-07T13:14:18.920-0500",
-        "updatedDisplay": "Dec 7, 2026, 1:14 PM",
-        "created": "2026-12-07T13:03:51.407-0500",
-        "createdDisplay": "Dec 7, 2026, 1:03 PM",
-        "components": [],
-        "fixVersions": [],
-        "sprints": [
-          {
-            "name": "2026.8"
-          }
-        ],
-        "sprintNames": [
-          "2026.8"
-        ],
-        "resolution": "",
-        "parent": {
-          "key": "CORE-14268",
-          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
-          "summary": "OpEx",
           "description": "",
           "type": "Epic",
           "status": "Backlog",
@@ -46820,13 +46836,13 @@
   "calendarMenu": {
     "schemaVersion": "hq-calendar/v1",
     "refreshSeconds": 300,
-    "pulledAt": "2026-12-07T19:05:47.054Z",
-    "pulledAtDisplay": "Dec 7, 2026, 2:05 PM",
+    "pulledAt": "2026-12-07T19:10:42.226Z",
+    "pulledAtDisplay": "Dec 7, 2026, 2:10 PM",
     "window": {
-      "start": "2026-10-23T19:05:47.054Z",
-      "end": "2027-06-05T19:05:47.054Z",
-      "startDisplay": "Oct 23, 2026, 3:05 PM",
-      "endDisplay": "Jun 5, 2027, 3:05 PM"
+      "start": "2026-10-23T19:10:42.225Z",
+      "end": "2027-06-05T19:10:42.225Z",
+      "startDisplay": "Oct 23, 2026, 3:10 PM",
+      "endDisplay": "Jun 5, 2027, 3:10 PM"
     },
     "defaultSourceId": "gn-releases",
     "duplicateSourceUrls": false,
@@ -46839,7 +46855,7 @@
         "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases",
         "description": "Default GN Releases Confluence Team Calendar.",
         "status": "loaded",
-        "pulledAt": "2026-12-07T19:05:49.020Z",
+        "pulledAt": "2026-12-07T19:10:44.308Z",
         "eventCount": 82,
         "events": [
           {
@@ -47948,23 +47964,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20260827T134343Z--5677480@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "v100.66",
-            "start": "2027-02-02T00:00:00.000Z",
-            "end": "2027-02-03T00:00:00.000Z",
-            "startDate": "2027-02-02",
-            "endDate": "2027-02-03",
-            "startDisplay": "Feb 2, 2027",
-            "endDisplay": "Feb 3, 2027",
-            "allDay": true,
-            "type": "Pro Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20261020T201249Z-1327354608@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47977,6 +47976,23 @@
             "endDisplay": "Feb 10, 2027",
             "allDay": true,
             "type": "Scheduled Maintenance",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260827T134343Z--5677480@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "v100.66",
+            "start": "2027-02-02T00:00:00.000Z",
+            "end": "2027-02-03T00:00:00.000Z",
+            "startDate": "2027-02-02",
+            "endDate": "2027-02-03",
+            "startDisplay": "Feb 2, 2027",
+            "endDisplay": "Feb 3, 2027",
+            "allDay": true,
+            "type": "Pro Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -48242,10 +48258,10 @@
     ]
   },
   "pullDiff": {
-    "previousPulledAt": "2026-12-07T19:03:57.415Z",
-    "previousPulledAtDisplay": "Dec 7, 2026, 2:03 PM",
-    "currentPulledAt": "2026-12-07T19:08:09.555Z",
-    "currentPulledAtDisplay": "Dec 7, 2026, 2:08 PM",
+    "previousPulledAt": "2026-12-07T19:08:09.555Z",
+    "previousPulledAtDisplay": "Dec 7, 2026, 2:08 PM",
+    "currentPulledAt": "2026-12-07T19:12:43.744Z",
+    "currentPulledAtDisplay": "Dec 7, 2026, 2:12 PM",
     "isBaseline": false,
     "added": [],
     "removed": [],
@@ -48253,6 +48269,17 @@
     "statusChanges": []
   },
   "pullHistory": [
+    {
+      "previousPulledAt": "2026-12-07T19:08:09.555Z",
+      "previousPulledAtDisplay": "Dec 7, 2026, 2:08 PM",
+      "currentPulledAt": "2026-12-07T19:12:43.744Z",
+      "currentPulledAtDisplay": "Dec 7, 2026, 2:12 PM",
+      "isBaseline": false,
+      "added": [],
+      "removed": [],
+      "updated": [],
+      "statusChanges": []
+    },
     {
       "previousPulledAt": "2026-12-07T19:03:57.415Z",
       "previousPulledAtDisplay": "Dec 7, 2026, 2:03 PM",
@@ -50084,17 +50111,6 @@
       "previousPulledAtDisplay": "Dec 7, 2026, 12:08 AM",
       "currentPulledAt": "2026-12-07T05:13:50.189Z",
       "currentPulledAtDisplay": "Dec 7, 2026, 12:13 AM",
-      "isBaseline": false,
-      "added": [],
-      "removed": [],
-      "updated": [],
-      "statusChanges": []
-    },
-    {
-      "previousPulledAt": "2026-12-07T04:57:43.448Z",
-      "previousPulledAtDisplay": "Dec 6, 2026, 11:57 PM",
-      "currentPulledAt": "2026-12-07T05:08:50.291Z",
-      "currentPulledAtDisplay": "Dec 7, 2026, 12:08 AM",
       "isBaseline": false,
       "added": [],
       "removed": [],
