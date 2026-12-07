@@ -4,8 +4,8 @@
   "dashboardVersion": "v1.11.3",
   "siteUrl": "https://golfnow.atlassian.net",
   "jql": "fixVersion = \"v3001.124.0\" ORDER BY updated DESC",
-  "pulledAt": "2026-12-07T18:42:57.592Z",
-  "pulledAtDisplay": "Dec 7, 2026, 1:42 PM",
+  "pulledAt": "2026-12-07T18:47:42.366Z",
+  "pulledAtDisplay": "Dec 7, 2026, 1:47 PM",
   "total": 24,
   "issues": [
     {
@@ -1809,10 +1809,10 @@
     "queryDescription": "Jira board \"GN Core Platform\" sprint \"2026.8\"",
     "jql": "project = \"CORE\" AND Sprint = \"2026.8\"",
     "jiraFilterUrl": "https://golfnow.atlassian.net/jira/software/c/projects/CORE/boards/75",
-    "pulledAt": "2026-12-07T18:42:57.592Z",
-    "pulledAtDisplay": "Dec 7, 2026, 1:42 PM",
-    "total": 602,
-    "mainTotal": 572,
+    "pulledAt": "2026-12-07T18:47:42.366Z",
+    "pulledAtDisplay": "Dec 7, 2026, 1:47 PM",
+    "total": 603,
+    "mainTotal": 573,
     "subtaskTotal": 30,
     "issues": [
       {
@@ -8104,6 +8104,56 @@
           "type": "Epic",
           "status": "Backlog",
           "priority": "P1"
+        }
+      },
+      {
+        "key": "CORE-15101",
+        "url": "https://golfnow.atlassian.net/browse/CORE-15101",
+        "summary": "Commerce Proxy: tag each release and hotfix merge to master with its version",
+        "description": "Background\n\ngn-svc-commerceproxy releases are not tagged. The repo has only v3001.110.0 and v3001.111.0, both created by hand in 2025. Nothing in the repo or its shared workflows tags a release when its pull request merges to master:\n\n- aws-ec2-prd.yml calls the shared PRD workflow with CREATE_GITHUB_RELEASE set from a manual input. A pull request merge has no such input, so it evaluates to false and no release or tag is created.\n\n- Creating a GitHub release from that workflow is also not a safe fix, because aws-ecs-prd.yml deploys to production when a release is published.\n\nRelease branches were also deleted by the repo's auto-delete setting after merge. With the branches gone, tags are the record of what shipped. The missing tags for 3001.112.0 through 3001.132.0 were back-filled by hand on each release's merge commit on master.\n\nScope\n\n- Add a workflow that, when a pull request from a release/* or hotfix/* branch merges to master, creates the tag v<version> on the merge commit (for release/3001.133.0, the tag v3001.133.0).\n\n- The workflow creates only the tag. It does not create a GitHub release, so it cannot trigger the production ECS deploy.\n\n- Skip quietly when the tag already exists, so a re-run or a manual release does not fail.\n\n- Ignore pull requests that are closed without merging, and merges from other branches.\n\nAcceptance criteria\n\n- Merging a release/<version> or hotfix/<version> pull request to master creates v<version> on the merge commit.\n\n- A merge from any other branch creates no tag.\n\n- A pull request closed without merging creates no tag.\n\n- Re-running the workflow, or merging when the tag already exists, does not fail.\n\n- No GitHub release is created and aws-ecs-prd.yml is not triggered.",
+        "descriptionHtml": "<h3>Background</h3><p>gn-svc-commerceproxy releases are not tagged. The repo has only <code>v3001.110.0</code> and <code>v3001.111.0</code>, both created by hand in 2025. Nothing in the repo or its shared workflows tags a release when its pull request merges to <code>master</code>:</p><ul><li><p><code>aws-ec2-prd.yml</code> calls the shared PRD workflow with <code>CREATE_GITHUB_RELEASE</code> set from a manual input. A pull request merge has no such input, so it evaluates to <code>false</code> and no release or tag is created.</p></li><li><p>Creating a GitHub release from that workflow is also not a safe fix, because <code>aws-ecs-prd.yml</code> deploys to production when a release is published.</p></li></ul><p>Release branches were also deleted by the repo's auto-delete setting after merge. With the branches gone, tags are the record of what shipped. The missing tags for 3001.112.0 through 3001.132.0 were back-filled by hand on each release's merge commit on <code>master</code>.</p><h3>Scope</h3><ul><li><p>Add a workflow that, when a pull request from a <code>release/*</code> or <code>hotfix/*</code> branch merges to <code>master</code>, creates the tag <code>v&lt;version&gt;</code> on the merge commit (for <code>release/3001.133.0</code>, the tag <code>v3001.133.0</code>).</p></li><li><p>The workflow creates only the tag. It does not create a GitHub release, so it cannot trigger the production ECS deploy.</p></li><li><p>Skip quietly when the tag already exists, so a re-run or a manual release does not fail.</p></li><li><p>Ignore pull requests that are closed without merging, and merges from other branches.</p></li></ul><h3>Acceptance criteria</h3><ul><li><p>Merging a <code>release/&lt;version&gt;</code> or <code>hotfix/&lt;version&gt;</code> pull request to <code>master</code> creates <code>v&lt;version&gt;</code> on the merge commit.</p></li><li><p>A merge from any other branch creates no tag.</p></li><li><p>A pull request closed without merging creates no tag.</p></li><li><p>Re-running the workflow, or merging when the tag already exists, does not fail.</p></li><li><p>No GitHub release is created and <code>aws-ecs-prd.yml</code> is not triggered.</p></li></ul>",
+        "descriptionImageCount": 0,
+        "descriptionVideoCount": 0,
+        "descriptionMediaCount": 0,
+        "commentCount": 0,
+        "comments": [],
+        "lastCommentUrl": "",
+        "lastCommentDisplay": "",
+        "lastCommentAuthor": "",
+        "testChecklist": null,
+        "type": "Story",
+        "isSubtask": false,
+        "status": "Pre Planning",
+        "priority": "None",
+        "assignee": "Unassigned",
+        "assigneeAccountId": "",
+        "assigneeAvatarUrl": "",
+        "assignedDeveloper": "Unassigned",
+        "assignedDeveloperAccountId": "",
+        "assignedDeveloperAvatarUrl": "",
+        "updated": "2026-12-07T13:42:05.475-0500",
+        "updatedDisplay": "Dec 7, 2026, 1:42 PM",
+        "created": "2026-12-07T13:42:02.623-0500",
+        "createdDisplay": "Dec 7, 2026, 1:42 PM",
+        "components": [],
+        "fixVersions": [],
+        "sprints": [
+          {
+            "name": "2026.8"
+          }
+        ],
+        "sprintNames": [
+          "2026.8"
+        ],
+        "resolution": "",
+        "parent": {
+          "key": "CORE-14268",
+          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
+          "summary": "OpEx",
+          "description": "",
+          "type": "Epic",
+          "status": "Backlog",
+          "priority": "None"
         }
       },
       {
@@ -46766,13 +46816,13 @@
   "calendarMenu": {
     "schemaVersion": "hq-calendar/v1",
     "refreshSeconds": 300,
-    "pulledAt": "2026-12-07T18:40:58.425Z",
-    "pulledAtDisplay": "Dec 7, 2026, 1:40 PM",
+    "pulledAt": "2026-12-07T18:45:44.083Z",
+    "pulledAtDisplay": "Dec 7, 2026, 1:45 PM",
     "window": {
-      "start": "2026-10-23T18:40:58.424Z",
-      "end": "2027-06-05T18:40:58.424Z",
-      "startDisplay": "Oct 23, 2026, 2:40 PM",
-      "endDisplay": "Jun 5, 2027, 2:40 PM"
+      "start": "2026-10-23T18:45:44.083Z",
+      "end": "2027-06-05T18:45:44.083Z",
+      "startDisplay": "Oct 23, 2026, 2:45 PM",
+      "endDisplay": "Jun 5, 2027, 2:45 PM"
     },
     "defaultSourceId": "gn-releases",
     "duplicateSourceUrls": false,
@@ -46785,7 +46835,7 @@
         "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases",
         "description": "Default GN Releases Confluence Team Calendar.",
         "status": "loaded",
-        "pulledAt": "2026-12-07T18:41:00.408Z",
+        "pulledAt": "2026-12-07T18:45:46.216Z",
         "eventCount": 82,
         "events": [
           {
@@ -47129,40 +47179,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20260115T221727Z-1802707895@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "GN: v3001.131.0",
-            "start": "2026-11-17T00:00:00.000Z",
-            "end": "2026-11-18T00:00:00.000Z",
-            "startDate": "2026-11-17",
-            "endDate": "2026-11-18",
-            "startDisplay": "Nov 17, 2026",
-            "endDisplay": "Nov 18, 2026",
-            "allDay": true,
-            "type": "Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
-            "id": "20260217T182437Z--918076334@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "FinTech Release v7681.023.0",
-            "start": "2026-11-17T00:00:00.000Z",
-            "end": "2026-11-18T00:00:00.000Z",
-            "startDate": "2026-11-17",
-            "endDate": "2026-11-18",
-            "startDisplay": "Nov 17, 2026",
-            "endDisplay": "Nov 18, 2026",
-            "allDay": true,
-            "type": "Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20261026T193601Z-1177941235@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47192,6 +47208,40 @@
             "endDisplay": "Nov 18, 2026",
             "allDay": true,
             "type": "Pro Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260115T221727Z-1802707895@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "GN: v3001.131.0",
+            "start": "2026-11-17T00:00:00.000Z",
+            "end": "2026-11-18T00:00:00.000Z",
+            "startDate": "2026-11-17",
+            "endDate": "2026-11-18",
+            "startDisplay": "Nov 17, 2026",
+            "endDisplay": "Nov 18, 2026",
+            "allDay": true,
+            "type": "Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260217T182437Z--918076334@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "FinTech Release v7681.023.0",
+            "start": "2026-11-17T00:00:00.000Z",
+            "end": "2026-11-18T00:00:00.000Z",
+            "startDate": "2026-11-17",
+            "endDate": "2026-11-18",
+            "startDisplay": "Nov 17, 2026",
+            "endDisplay": "Nov 18, 2026",
+            "allDay": true,
+            "type": "Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47758,23 +47808,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20260824T123047Z--1465725421@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "GN: v3001.133.0",
-            "start": "2027-01-06T00:00:00.000Z",
-            "end": "2027-01-07T00:00:00.000Z",
-            "startDate": "2027-01-06",
-            "endDate": "2027-01-07",
-            "startDisplay": "Jan 6, 2027",
-            "endDisplay": "Jan 7, 2027",
-            "allDay": true,
-            "type": "Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20260827T134311Z--1073635477@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47787,6 +47820,23 @@
             "endDisplay": "Jan 7, 2027",
             "allDay": true,
             "type": "Pro Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260824T123047Z--1465725421@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "GN: v3001.133.0",
+            "start": "2027-01-06T00:00:00.000Z",
+            "end": "2027-01-07T00:00:00.000Z",
+            "startDate": "2027-01-06",
+            "endDate": "2027-01-07",
+            "startDisplay": "Jan 6, 2027",
+            "endDisplay": "Jan 7, 2027",
+            "allDay": true,
+            "type": "Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -48188,10 +48238,10 @@
     ]
   },
   "pullDiff": {
-    "previousPulledAt": "2026-12-07T18:37:58.806Z",
-    "previousPulledAtDisplay": "Dec 7, 2026, 1:37 PM",
-    "currentPulledAt": "2026-12-07T18:42:57.592Z",
-    "currentPulledAtDisplay": "Dec 7, 2026, 1:42 PM",
+    "previousPulledAt": "2026-12-07T18:42:57.592Z",
+    "previousPulledAtDisplay": "Dec 7, 2026, 1:42 PM",
+    "currentPulledAt": "2026-12-07T18:47:42.366Z",
+    "currentPulledAtDisplay": "Dec 7, 2026, 1:47 PM",
     "isBaseline": false,
     "added": [],
     "removed": [],
@@ -48199,6 +48249,17 @@
     "statusChanges": []
   },
   "pullHistory": [
+    {
+      "previousPulledAt": "2026-12-07T18:42:57.592Z",
+      "previousPulledAtDisplay": "Dec 7, 2026, 1:42 PM",
+      "currentPulledAt": "2026-12-07T18:47:42.366Z",
+      "currentPulledAtDisplay": "Dec 7, 2026, 1:47 PM",
+      "isBaseline": false,
+      "added": [],
+      "removed": [],
+      "updated": [],
+      "statusChanges": []
+    },
     {
       "previousPulledAt": "2026-12-07T18:37:58.806Z",
       "previousPulledAtDisplay": "Dec 7, 2026, 1:37 PM",
@@ -50030,17 +50091,6 @@
       "previousPulledAtDisplay": "Dec 6, 2026, 11:39 PM",
       "currentPulledAt": "2026-12-07T04:42:48.652Z",
       "currentPulledAtDisplay": "Dec 6, 2026, 11:42 PM",
-      "isBaseline": false,
-      "added": [],
-      "removed": [],
-      "updated": [],
-      "statusChanges": []
-    },
-    {
-      "previousPulledAt": "2026-12-07T04:32:47.823Z",
-      "previousPulledAtDisplay": "Dec 6, 2026, 11:32 PM",
-      "currentPulledAt": "2026-12-07T04:39:08.147Z",
-      "currentPulledAtDisplay": "Dec 6, 2026, 11:39 PM",
       "isBaseline": false,
       "added": [],
       "removed": [],
