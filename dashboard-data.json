@@ -4,8 +4,8 @@
   "dashboardVersion": "v1.11.3",
   "siteUrl": "https://golfnow.atlassian.net",
   "jql": "fixVersion = \"v3001.124.0\" ORDER BY updated DESC",
-  "pulledAt": "2026-12-07T15:48:01.558Z",
-  "pulledAtDisplay": "Dec 7, 2026, 10:48 AM",
+  "pulledAt": "2026-12-07T15:54:42.173Z",
+  "pulledAtDisplay": "Dec 7, 2026, 10:54 AM",
   "total": 24,
   "issues": [
     {
@@ -1809,8 +1809,8 @@
     "queryDescription": "Jira board \"GN Core Platform\" sprint \"2026.8\"",
     "jql": "project = \"CORE\" AND Sprint = \"2026.8\"",
     "jiraFilterUrl": "https://golfnow.atlassian.net/jira/software/c/projects/CORE/boards/75",
-    "pulledAt": "2026-12-07T15:48:01.558Z",
-    "pulledAtDisplay": "Dec 7, 2026, 10:48 AM",
+    "pulledAt": "2026-12-07T15:54:42.173Z",
+    "pulledAtDisplay": "Dec 7, 2026, 10:54 AM",
     "total": 601,
     "mainTotal": 571,
     "subtaskTotal": 30,
@@ -8107,6 +8107,95 @@
         }
       },
       {
+        "key": "CORE-14942",
+        "url": "https://golfnow.atlassian.net/browse/CORE-14942",
+        "summary": "Improved refund support for Pro Agenda ",
+        "description": "We need to support the callback to Pro Agenda when a refund is submitted so the Agenda Order can be updated with applicable refunded amounts. This is very similar to what we do with Vendor Service Orders, G1 and Tee Times.\n\n- Pro Agenda Doc: https://golfnow.atlassian.net/wiki/spaces/GC/pages/11767840788/Refund+Order+Process+and+Request+Body+Details\n\n- Expected:\n\n- When a refund is submitted through one of the following endpoints, we need to callback to Agenda using their ThirdParty API\n\n- G1 UI - POST {{api-base-url}}/InternalGolfNowApi.svc/internal/reservation/adjust\n\n- GN Customer Facing UI - PUT {{api-base-url}}/GolfNowAPI.svc/rest/customers/{{EmailAddress}}/reservation-details/419824627?cancellationReasonId=1\n\n- G1 UI - https://api.gnsvc.com/InternalGolfNowApi.svc/internal/coursecancellation\n\n- GNC Directly\n\n- Any scenario where a credit card refund is submitted successfully, the callback needs to happen. Whether it is inside or outside cancellation policy\n\n- If an amount is refunded to Account Balance, do not send the callback to Agenda\n\n- Testing:\n\n- Test full refunds - Happy path\n\n- Test partial refunds - This might not be supported yet from Agenda side\n\n- Confirm/validate all tests with Agenda team in #gn-agenda-interface slack channel\n\n- Match the testing cases done with VendorService refunds",
+        "descriptionHtml": "<p>We need to support the callback to Pro Agenda when a refund is submitted so the Agenda Order can be updated with applicable refunded amounts. This is very similar to what we do with Vendor Service Orders, G1 and Tee Times. </p><ul><li><p>Pro Agenda Doc: <a href=\"https://golfnow.atlassian.net/wiki/spaces/GC/pages/11767840788/Refund+Order+Process+and+Request+Body+Details\" target=\"_blank\" rel=\"noopener\">https://golfnow.atlassian.net/wiki/spaces/GC/pages/11767840788/Refund+Order+Process+and+Request+Body+Details</a></p></li><li><p>Expected:</p><ul><li><p>When a refund is submitted through one of the following endpoints, we need to callback to Agenda using their ThirdParty API</p><ul><li><p>G1 UI - POST {{api-base-url}}/InternalGolfNowApi.svc/internal/reservation/adjust</p></li><li><p>GN Customer Facing UI - PUT {{api-base-url}}/GolfNowAPI.svc/rest/customers/{{EmailAddress}}/reservation-details/419824627?cancellationReasonId=1</p></li><li><p>G1 UI - <a href=\"https://api.gnsvc.com/InternalGolfNowApi.svc/internal/coursecancellation\" target=\"_blank\" rel=\"noopener\">https://api.gnsvc.com/InternalGolfNowApi.svc/internal/coursecancellation</a></p></li><li><p>GNC Directly</p></li></ul></li><li><p>Any scenario where a credit card refund is submitted successfully, the callback needs to happen. Whether it is inside or outside cancellation policy</p></li><li><p>If an amount is refunded to Account Balance, do not send the callback to Agenda</p></li></ul></li><li><p>Testing:</p><ul><li><p>Test full refunds - Happy path</p></li><li><p>Test partial refunds - This might not be supported yet from Agenda side</p></li><li><p>Confirm/validate all tests with Agenda team in #gn-agenda-interface slack channel</p></li><li><p>Match the testing cases done with VendorService refunds </p></li></ul></li></ul>",
+        "descriptionImageCount": 0,
+        "descriptionVideoCount": 0,
+        "descriptionMediaCount": 0,
+        "commentCount": 2,
+        "comments": [
+          {
+            "id": "1250190",
+            "url": "https://golfnow.atlassian.net/browse/CORE-14942?focusedCommentId=1250190",
+            "author": "Alex Wulff",
+            "authorAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
+            "authorAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
+            "created": "2026-11-25T06:05:19.546-0500",
+            "createdDisplay": "Nov 25, 2026, 6:05 AM",
+            "updated": "2026-11-25T06:05:19.546-0500",
+            "updatedDisplay": "",
+            "hasMedia": false,
+            "mediaCount": 0,
+            "body": "Business - Followup work recommendation\n\nWhile testing my logging changes for interfaces (PROA specifically) I stumbled on a problem that extends to additional TeeSheets and some other components.  Attached is an AI plan ( ) for addressing this.\n\nSummary\nSome code builds an exception just to log it, without throwing it. An exception that was never thrown has no TargetSite and no stack trace. CRMDataAccess.LogError reads TargetSite to build the error log's PageName, so it hits a NullReferenceException internally. LogError catches that itself, so the row is still written and nothing reaches the caller. But the PageName shows \"Unknown on {host}\" instead of the class and method, there is no stack trace, and a debugger set to break on all exceptions stops on it.\n\nFound during PROA sandbox testing under CORE-14998. The PROA warning log was fixed there by throwing and catching the exception before logging it.\n\nAffected: tee sheets (all go through CRMDataAccess.LogError)\n\n- EZLinksTeeOffTeesheet.cs line 482: WARNING EZLTMinMaxFlex (min and max flex fee both $0)\n\n- EZLinksTeeOffTeesheet.cs lines 537, 561, 586: WARNING EZLTDueAtCourse ($0.00 due at course on a non-trade time)\n\n- EZLinksTeeOffTeesheet.cs line 603: Fatal\n\n- EZLinksTeeSheet.cs lines 457, 474, 496, 1946, 2210: Fatal\n\n- Each Fatal log builds a new TeeSheetException from a caught EZLinksException and doesn't keep the original as the inner exception, so the original stack trace is lost as well.\n\nAffected: other callers of CRMDataAccess.LogError\n\n- DotNet2/AutoLoad/Console.cs lines 91, 95\n\n- DotNet2/CRM/domain/Customer/Customer.cs line 819\n\n- DotNet2/CRM/Web/res_eml/eml_search.aspx.cs lines 74, 91\n\n- DotNet2/CRMAPI/API/App_Code/URLRewriter.cs line 164\n\n- TeeTimesAPI CancellationProcessor.cs lines 575, 595\n\nNeeds checking\n\n- ProcessYesmailUpdates/EmailUpdate.cs line 193 passes an exception it never threw to a LogError method that isn't defined in the repo. It may come from a referenced assembly. Find out which logger it uses.\n\n- DBL.SQLDataAccess.DataAccess.LogError reads TargetSite with no try/catch, so an exception that was never thrown would make it throw to its caller. No callers were found. Suggest removing it.\n\nNot affected\n\n- Callers that use LogServiceProxy, the Notification LogHelper or BaseLogger. These loggers don't read TargetSite, so nothing throws. The only loss is the stack trace, which is expected for an exception that was never thrown.\n\nOptions\n\n- Fix each caller: throw and catch the exception before logging it (as PROA does now), using a shared helper in GolfNow.Framework.TeeSheets. For the Fatal logs, also keep the caught EZLinksException as the inner exception.\n\n- Make CRMDataAccess.LogError null-safe when reading TargetSite, keeping the \"Unknown\" fallback. This is a one-line change and the logged rows stay the same. It covers every caller, but CRMDataAccess is shared widely and needs its own review and deployment.\n\n- Both (recommended): fix the tee sheet callers first, since they log real booking failures, then make the CRMDataAccess check a separate change.\n\nSteps\n\n- Decide on the option.\n\n- Tee sheets: add a shared helper, update the 10 EZL and EZLT calls, keep the inner exception on the Fatal logs, and unit test the helper.\n\n- Decide whether the other CRMDataAccess callers get changed or are left to option 2.\n\n- Find out which logger the Yesmail LogError uses.\n\n- Decide whether to remove DBL DataAccess.LogError.\n\n- Manual check in DEV: trigger an EZLT $0.00 due-at-course warning and an EZL booking failure, and confirm the CRM error log PageName shows the class and method instead of \"Unknown\".",
+            "bodyHtml": "<h3>Business - Followup work recommendation</h3><p>While testing my logging changes for interfaces (PROA specifically) I stumbled on a problem that extends to additional TeeSheets and some other components.  Attached is an AI plan ( ) for addressing this. </p><p>Summary<br>Some code builds an exception just to log it, without throwing it. An exception that was never thrown has no TargetSite and no stack trace. CRMDataAccess.LogError reads TargetSite to build the error log's PageName, so it hits a NullReferenceException internally. LogError catches that itself, so the row is still written and nothing reaches the caller. But the PageName shows &quot;Unknown on {host}&quot; instead of the class and method, there is no stack trace, and a debugger set to break on all exceptions stops on it.</p><p>Found during PROA sandbox testing under CORE-14998. The PROA warning log was fixed there by throwing and catching the exception before logging it.</p><p>Affected: tee sheets (all go through CRMDataAccess.LogError)</p><ul><li><p>EZLinksTeeOffTeesheet.cs line 482: WARNING EZLTMinMaxFlex (min and max flex fee both $0)</p></li><li><p>EZLinksTeeOffTeesheet.cs lines 537, 561, 586: WARNING EZLTDueAtCourse ($0.00 due at course on a non-trade time)</p></li><li><p>EZLinksTeeOffTeesheet.cs line 603: Fatal</p></li><li><p>EZLinksTeeSheet.cs lines 457, 474, 496, 1946, 2210: Fatal</p></li><li><p>Each Fatal log builds a new TeeSheetException from a caught EZLinksException and doesn't keep the original as the inner exception, so the original stack trace is lost as well.</p></li></ul><p>Affected: other callers of CRMDataAccess.LogError</p><ul><li><p>DotNet2/AutoLoad/Console.cs lines 91, 95</p></li><li><p>DotNet2/CRM/domain/Customer/Customer.cs line 819</p></li><li><p>DotNet2/CRM/Web/res_eml/eml_search.aspx.cs lines 74, 91</p></li><li><p>DotNet2/CRMAPI/API/App_Code/URLRewriter.cs line 164</p></li><li><p>TeeTimesAPI CancellationProcessor.cs lines 575, 595</p></li></ul><p>Needs checking</p><ul><li><p>ProcessYesmailUpdates/EmailUpdate.cs line 193 passes an exception it never threw to a LogError method that isn't defined in the repo. It may come from a referenced assembly. Find out which logger it uses.</p></li><li><p>DBL.SQLDataAccess.DataAccess.LogError reads TargetSite with no try/catch, so an exception that was never thrown would make it throw to its caller. No callers were found. Suggest removing it.</p></li></ul><p>Not affected</p><ul><li><p>Callers that use LogServiceProxy, the Notification LogHelper or BaseLogger. These loggers don't read TargetSite, so nothing throws. The only loss is the stack trace, which is expected for an exception that was never thrown.</p></li></ul><p>Options</p><ol><li><p>Fix each caller: throw and catch the exception before logging it (as PROA does now), using a shared helper in GolfNow.Framework.TeeSheets. For the Fatal logs, also keep the caught EZLinksException as the inner exception.</p></li><li><p>Make CRMDataAccess.LogError null-safe when reading TargetSite, keeping the &quot;Unknown&quot; fallback. This is a one-line change and the logged rows stay the same. It covers every caller, but CRMDataAccess is shared widely and needs its own review and deployment.</p></li><li><p>Both (recommended): fix the tee sheet callers first, since they log real booking failures, then make the CRMDataAccess check a separate change.</p></li></ol><p>Steps</p><ul><li><p>Decide on the option.</p></li><li><p>Tee sheets: add a shared helper, update the 10 EZL and EZLT calls, keep the inner exception on the Fatal logs, and unit test the helper.</p></li><li><p>Decide whether the other CRMDataAccess callers get changed or are left to option 2.</p></li><li><p>Find out which logger the Yesmail LogError uses.</p></li><li><p>Decide whether to remove DBL DataAccess.LogError.</p></li><li><p>Manual check in DEV: trigger an EZLT $0.00 due-at-course warning and an EZL booking failure, and confirm the CRM error log PageName shows the class and method instead of &quot;Unknown&quot;.</p></li></ul>"
+          },
+          {
+            "id": "1253477",
+            "url": "https://golfnow.atlassian.net/browse/CORE-14942?focusedCommentId=1253477",
+            "author": "Alex Wulff",
+            "authorAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
+            "authorAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
+            "created": "2026-12-03T07:18:03.389-0500",
+            "createdDisplay": "Dec 3, 2026, 7:18 AM",
+            "updated": "2026-12-03T07:23:44.249-0500",
+            "updatedDisplay": "Dec 3, 2026, 7:23 AM",
+            "hasMedia": false,
+            "mediaCount": 0,
+            "body": "Test plan: Pro Agenda refund support\n\nThe full test plan is in gn-main at plans/CORE-14942-PROA-Refund-Tests.md, on the CORE-14998 branch (PR #2447). The plan of record is plans/CORE-14942-proa-improved-refund-support.md.  The testing plan is also attached here:  .\n\nSetup: a PROA facility in DEV with the Agenda sandbox; PROA:PartialRefundsEnabled off (the agreed scope); TeeSheetErrorLoggingEnabled = 1; the CORE-14999 DB patch applied. After each test, check the Agenda order (refunds and balance after refunds), the Agenda booking status, reservation metadata 55 and 92, Reservation.TeeSheetErrorLog, and GNC ReservationEdit.\n\nUnit tests (2026-12-03): Reservation service PROA suites 861 of 861 pass. GolfNow API 2.1 380 of 386 pass; the 6 failures come from the local environment. GNC 6 of 6 pass.\n\nAlready passed in the sandbox:\n\n- Full refund, sent to Agenda as EntireOrder, from each entry point:\n\n- GNC;\n\n- G1 internal/reservation/adjust;\n\n- the customer reservation-details PUT;\n\n- G1 internal/coursecancellation, including a booking the course had already cancelled.\n\n- Gift card refund. It is sent as a gift card.\n\n- Course share. Only the course's share is sent.\n\n- Refund without cancellation. The booking stays active at Agenda.\n\n- Partial refund with the setting off. It is refused before any money moves and the error shows in GNC. A full refund of the same order afterwards succeeds.\n\n- Partial refunds with the setting on:\n\n- a series of partials ends fully refunded;\n\n- a refund larger than the balance is capped at it;\n\n- a resent request is replayed by Agenda and not applied twice.\n\n- Retry. After a forced timeout the refund is retried and is not duplicated.\n\n- Booking-only reservations (hot deal, due at course). Nothing is sent. Cancel Booking leaves the booking cancelled at Agenda, not deleted.\n\n- Failed reservation. The booking is deleted at Agenda.\n\n- Transfer button. Disabled in GNC for PROA.\n\n- CORE-14999 DB patch. Apply and rollback both work.\n\nStill to run by hand (unit tested only so far):\n\n- Partial refund edge cases: API partial refunds, the refund preview error, the one-cent top-up, a course non-refundable deposit, and refunds that take no course money.\n\n- Rollback. A booking rolled back after its Agenda order was created should get its order refunded.\n\n- Account balance blocked for PROA:\n\n- GNC hides Apply Balance;\n\n- API 2.1 refuses it on bookings and quotes;\n\n- it is not offered in the payment lists, including on a tee time plus product order.\n\n- Scheduled payments blocked for PROA. For example with ForceScheduledPayment on, or on a group booking.\n\n- Joining an existing PROA booking is blocked.\n\n- Transfer and Resubmit blocked:\n\n- a direct call to Transfer is refused;\n\n- the Resubmit button is disabled. It only shows on a reservation with no confirmation number.\n\n- Resubmit is refused in GNC and the Management API.\n\n- Failures and logging: retries running out and Agenda 400s, a failed balance check (GET order), and a refund to account balance being logged.\n\n- Regression on G1, EZL and other facilities: refunds, account balance, Transfer, Resubmit and scheduled payments still work as before.\n\n- Refund outside the cancellation policy. This is existing behaviour for every interface.\n\nKnown gaps, not tested:\n\n- Split tenders. Gift card plus card on one order still sends a single payment.\n\n- Refund made by the course in Agenda first. GolfNow's next refund becomes a partial, which is refused while partials are off.\n\n- Course non-refundable deposit with partials off. A cancellation that keeps the deposit can't go through.\n\n- G1 /adjust. It drops \"refund to account balance\", so the refund goes to the card; a follow-up ticket covers this.\n\n- Agenda sandbox vs. Agenda's docs. After a full refund the booking stays \"paid\" and no 409 comes back; confirm in a higher environment.",
+            "bodyHtml": "<h3>Test plan: Pro Agenda refund support</h3><p>The full test plan is in gn-main at <code>plans/CORE-14942-PROA-Refund-Tests.md</code>, on the CORE-14998 branch (PR #2447). The plan of record is <code>plans/CORE-14942-proa-improved-refund-support.md</code>.  The testing plan is also attached here:  .</p><p><strong>Setup:</strong> a PROA facility in DEV with the Agenda sandbox; <code>PROA:PartialRefundsEnabled</code> off (the agreed scope); <code>TeeSheetErrorLoggingEnabled = 1</code>; the CORE-14999 DB patch applied. After each test, check the Agenda order (refunds and balance after refunds), the Agenda booking status, reservation metadata 55 and 92, <code>Reservation.TeeSheetErrorLog</code>, and GNC ReservationEdit.</p><p><strong>Unit tests (2026-12-03):</strong> Reservation service PROA suites 861 of 861 pass. GolfNow API 2.1 380 of 386 pass; the 6 failures come from the local environment. GNC 6 of 6 pass.</p><p><strong>Already passed in the sandbox:</strong></p><ul><li><p><strong>Full refund, sent to Agenda as EntireOrder, from each entry point:</strong></p><ul><li><p>GNC;</p></li><li><p>G1 <code>internal/reservation/adjust</code>;</p></li><li><p>the customer <code>reservation-details</code> PUT;</p></li><li><p>G1 <code>internal/coursecancellation</code>, including a booking the course had already cancelled.</p></li></ul></li><li><p><strong>Gift card refund.</strong> It is sent as a gift card.</p></li><li><p><strong>Course share.</strong> Only the course's share is sent.</p></li><li><p><strong>Refund without cancellation.</strong> The booking stays active at Agenda.</p></li><li><p><strong>Partial refund with the setting off.</strong> It is refused before any money moves and the error shows in GNC. A full refund of the same order afterwards succeeds.</p></li><li><p><strong>Partial refunds with the setting on:</strong></p><ul><li><p>a series of partials ends fully refunded;</p></li><li><p>a refund larger than the balance is capped at it;</p></li><li><p>a resent request is replayed by Agenda and not applied twice.</p></li></ul></li><li><p><strong>Retry.</strong> After a forced timeout the refund is retried and is not duplicated.</p></li><li><p><strong>Booking-only reservations (hot deal, due at course).</strong> Nothing is sent. Cancel Booking leaves the booking cancelled at Agenda, not deleted.</p></li><li><p><strong>Failed reservation.</strong> The booking is deleted at Agenda.</p></li><li><p><strong>Transfer button.</strong> Disabled in GNC for PROA.</p></li><li><p><strong>CORE-14999 DB patch.</strong> Apply and rollback both work.</p></li></ul><p><strong>Still to run by hand (unit tested only so far):</strong></p><ul><li><p><strong>Partial refund edge cases:</strong> API partial refunds, the refund preview error, the one-cent top-up, a course non-refundable deposit, and refunds that take no course money.</p></li><li><p><strong>Rollback.</strong> A booking rolled back after its Agenda order was created should get its order refunded.</p></li><li><p><strong>Account balance blocked for PROA:</strong></p><ul><li><p>GNC hides Apply Balance;</p></li><li><p>API 2.1 refuses it on bookings and quotes;</p></li><li><p>it is not offered in the payment lists, including on a tee time plus product order.</p></li></ul></li><li><p><strong>Scheduled payments blocked for PROA.</strong> For example with ForceScheduledPayment on, or on a group booking.</p></li><li><p><strong>Joining an existing PROA booking is blocked.</strong></p></li><li><p><strong>Transfer and Resubmit blocked:</strong></p><ul><li><p>a direct call to Transfer is refused;</p></li><li><p>the Resubmit button is disabled. It only shows on a reservation with no confirmation number.</p></li><li><p>Resubmit is refused in GNC and the Management API.</p></li></ul></li><li><p><strong>Failures and logging:</strong> retries running out and Agenda 400s, a failed balance check (GET order), and a refund to account balance being logged.</p></li><li><p><strong>Regression on G1, EZL and other facilities:</strong> refunds, account balance, Transfer, Resubmit and scheduled payments still work as before.</p></li><li><p><strong>Refund outside the cancellation policy.</strong> This is existing behaviour for every interface.</p></li></ul><p><strong>Known gaps, not tested:</strong></p><ul><li><p><strong>Split tenders.</strong> Gift card plus card on one order still sends a single payment.</p></li><li><p><strong>Refund made by the course in Agenda first.</strong> GolfNow's next refund becomes a partial, which is refused while partials are off.</p></li><li><p><strong>Course non-refundable deposit with partials off.</strong> A cancellation that keeps the deposit can't go through.</p></li><li><p><strong>G1 /adjust.</strong> It drops &quot;refund to account balance&quot;, so the refund goes to the card; a follow-up ticket covers this.</p></li><li><p><strong>Agenda sandbox vs. Agenda's docs.</strong> After a full refund the booking stays &quot;paid&quot; and no 409 comes back; confirm in a higher environment.</p></li></ul>"
+          }
+        ],
+        "lastCommentUrl": "https://golfnow.atlassian.net/browse/CORE-14942?focusedCommentId=1253477",
+        "lastCommentDisplay": "Dec 3, 2026, 7:18 AM",
+        "lastCommentAuthor": "Alex Wulff",
+        "testChecklist": null,
+        "type": "Story",
+        "isSubtask": false,
+        "status": "Pending Deployment (DEV)",
+        "priority": "P1",
+        "assignee": "Nicole Greer",
+        "assigneeAccountId": "712020:8fa0be04-9400-422d-8c63-61e7d7b54669",
+        "assigneeAvatarUrl": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/712020:8fa0be04-9400-422d-8c63-61e7d7b54669/01136d3f-e8cd-4bac-9ba8-24e390f7c07e/32",
+        "assignedDeveloper": "Alex Wulff",
+        "assignedDeveloperAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
+        "assignedDeveloperAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
+        "updated": "2026-12-07T10:49:15.390-0500",
+        "updatedDisplay": "Dec 7, 2026, 10:49 AM",
+        "created": "2026-10-30T09:07:27.917-0400",
+        "createdDisplay": "Oct 30, 2026, 9:07 AM",
+        "components": [
+          "GolfNow.Services.Reservation",
+          "GolfNow.Services.TeeSheet",
+          "GolfNowAPI",
+          "GolfNowCentral",
+          "Secrets"
+        ],
+        "fixVersions": [
+          "v3001.133.0"
+        ],
+        "sprints": [
+          {
+            "name": "2026.8"
+          }
+        ],
+        "sprintNames": [
+          "2026.8"
+        ],
+        "resolution": "",
+        "parent": {
+          "key": "CORE-14268",
+          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
+          "summary": "OpEx",
+          "description": "",
+          "type": "Epic",
+          "status": "Backlog",
+          "priority": "None"
+        }
+      },
+      {
         "key": "CORE-15080",
         "url": "https://golfnow.atlassian.net/browse/CORE-15080",
         "summary": "Add a unit test project to Commerce Proxy API",
@@ -8239,95 +8328,6 @@
           "GolfNow.Management.API",
           "GolfNow.Notification (Windows Service)",
           "GolfNowAPI"
-        ],
-        "fixVersions": [
-          "v3001.132.0"
-        ],
-        "sprints": [
-          {
-            "name": "2026.8"
-          }
-        ],
-        "sprintNames": [
-          "2026.8"
-        ],
-        "resolution": "",
-        "parent": {
-          "key": "CORE-14268",
-          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
-          "summary": "OpEx",
-          "description": "",
-          "type": "Epic",
-          "status": "Backlog",
-          "priority": "None"
-        }
-      },
-      {
-        "key": "CORE-14942",
-        "url": "https://golfnow.atlassian.net/browse/CORE-14942",
-        "summary": "Improved refund support for Pro Agenda ",
-        "description": "We need to support the callback to Pro Agenda when a refund is submitted so the Agenda Order can be updated with applicable refunded amounts. This is very similar to what we do with Vendor Service Orders, G1 and Tee Times.\n\n- Pro Agenda Doc: https://golfnow.atlassian.net/wiki/spaces/GC/pages/11767840788/Refund+Order+Process+and+Request+Body+Details\n\n- Expected:\n\n- When a refund is submitted through one of the following endpoints, we need to callback to Agenda using their ThirdParty API\n\n- G1 UI - POST {{api-base-url}}/InternalGolfNowApi.svc/internal/reservation/adjust\n\n- GN Customer Facing UI - PUT {{api-base-url}}/GolfNowAPI.svc/rest/customers/{{EmailAddress}}/reservation-details/419824627?cancellationReasonId=1\n\n- G1 UI - https://api.gnsvc.com/InternalGolfNowApi.svc/internal/coursecancellation\n\n- GNC Directly\n\n- Any scenario where a credit card refund is submitted successfully, the callback needs to happen. Whether it is inside or outside cancellation policy\n\n- If an amount is refunded to Account Balance, do not send the callback to Agenda\n\n- Testing:\n\n- Test full refunds - Happy path\n\n- Test partial refunds - This might not be supported yet from Agenda side\n\n- Confirm/validate all tests with Agenda team in #gn-agenda-interface slack channel\n\n- Match the testing cases done with VendorService refunds",
-        "descriptionHtml": "<p>We need to support the callback to Pro Agenda when a refund is submitted so the Agenda Order can be updated with applicable refunded amounts. This is very similar to what we do with Vendor Service Orders, G1 and Tee Times. </p><ul><li><p>Pro Agenda Doc: <a href=\"https://golfnow.atlassian.net/wiki/spaces/GC/pages/11767840788/Refund+Order+Process+and+Request+Body+Details\" target=\"_blank\" rel=\"noopener\">https://golfnow.atlassian.net/wiki/spaces/GC/pages/11767840788/Refund+Order+Process+and+Request+Body+Details</a></p></li><li><p>Expected:</p><ul><li><p>When a refund is submitted through one of the following endpoints, we need to callback to Agenda using their ThirdParty API</p><ul><li><p>G1 UI - POST {{api-base-url}}/InternalGolfNowApi.svc/internal/reservation/adjust</p></li><li><p>GN Customer Facing UI - PUT {{api-base-url}}/GolfNowAPI.svc/rest/customers/{{EmailAddress}}/reservation-details/419824627?cancellationReasonId=1</p></li><li><p>G1 UI - <a href=\"https://api.gnsvc.com/InternalGolfNowApi.svc/internal/coursecancellation\" target=\"_blank\" rel=\"noopener\">https://api.gnsvc.com/InternalGolfNowApi.svc/internal/coursecancellation</a></p></li><li><p>GNC Directly</p></li></ul></li><li><p>Any scenario where a credit card refund is submitted successfully, the callback needs to happen. Whether it is inside or outside cancellation policy</p></li><li><p>If an amount is refunded to Account Balance, do not send the callback to Agenda</p></li></ul></li><li><p>Testing:</p><ul><li><p>Test full refunds - Happy path</p></li><li><p>Test partial refunds - This might not be supported yet from Agenda side</p></li><li><p>Confirm/validate all tests with Agenda team in #gn-agenda-interface slack channel</p></li><li><p>Match the testing cases done with VendorService refunds </p></li></ul></li></ul>",
-        "descriptionImageCount": 0,
-        "descriptionVideoCount": 0,
-        "descriptionMediaCount": 0,
-        "commentCount": 2,
-        "comments": [
-          {
-            "id": "1250190",
-            "url": "https://golfnow.atlassian.net/browse/CORE-14942?focusedCommentId=1250190",
-            "author": "Alex Wulff",
-            "authorAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
-            "authorAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
-            "created": "2026-11-25T06:05:19.546-0500",
-            "createdDisplay": "Nov 25, 2026, 6:05 AM",
-            "updated": "2026-11-25T06:05:19.546-0500",
-            "updatedDisplay": "",
-            "hasMedia": false,
-            "mediaCount": 0,
-            "body": "Business - Followup work recommendation\n\nWhile testing my logging changes for interfaces (PROA specifically) I stumbled on a problem that extends to additional TeeSheets and some other components.  Attached is an AI plan ( ) for addressing this.\n\nSummary\nSome code builds an exception just to log it, without throwing it. An exception that was never thrown has no TargetSite and no stack trace. CRMDataAccess.LogError reads TargetSite to build the error log's PageName, so it hits a NullReferenceException internally. LogError catches that itself, so the row is still written and nothing reaches the caller. But the PageName shows \"Unknown on {host}\" instead of the class and method, there is no stack trace, and a debugger set to break on all exceptions stops on it.\n\nFound during PROA sandbox testing under CORE-14998. The PROA warning log was fixed there by throwing and catching the exception before logging it.\n\nAffected: tee sheets (all go through CRMDataAccess.LogError)\n\n- EZLinksTeeOffTeesheet.cs line 482: WARNING EZLTMinMaxFlex (min and max flex fee both $0)\n\n- EZLinksTeeOffTeesheet.cs lines 537, 561, 586: WARNING EZLTDueAtCourse ($0.00 due at course on a non-trade time)\n\n- EZLinksTeeOffTeesheet.cs line 603: Fatal\n\n- EZLinksTeeSheet.cs lines 457, 474, 496, 1946, 2210: Fatal\n\n- Each Fatal log builds a new TeeSheetException from a caught EZLinksException and doesn't keep the original as the inner exception, so the original stack trace is lost as well.\n\nAffected: other callers of CRMDataAccess.LogError\n\n- DotNet2/AutoLoad/Console.cs lines 91, 95\n\n- DotNet2/CRM/domain/Customer/Customer.cs line 819\n\n- DotNet2/CRM/Web/res_eml/eml_search.aspx.cs lines 74, 91\n\n- DotNet2/CRMAPI/API/App_Code/URLRewriter.cs line 164\n\n- TeeTimesAPI CancellationProcessor.cs lines 575, 595\n\nNeeds checking\n\n- ProcessYesmailUpdates/EmailUpdate.cs line 193 passes an exception it never threw to a LogError method that isn't defined in the repo. It may come from a referenced assembly. Find out which logger it uses.\n\n- DBL.SQLDataAccess.DataAccess.LogError reads TargetSite with no try/catch, so an exception that was never thrown would make it throw to its caller. No callers were found. Suggest removing it.\n\nNot affected\n\n- Callers that use LogServiceProxy, the Notification LogHelper or BaseLogger. These loggers don't read TargetSite, so nothing throws. The only loss is the stack trace, which is expected for an exception that was never thrown.\n\nOptions\n\n- Fix each caller: throw and catch the exception before logging it (as PROA does now), using a shared helper in GolfNow.Framework.TeeSheets. For the Fatal logs, also keep the caught EZLinksException as the inner exception.\n\n- Make CRMDataAccess.LogError null-safe when reading TargetSite, keeping the \"Unknown\" fallback. This is a one-line change and the logged rows stay the same. It covers every caller, but CRMDataAccess is shared widely and needs its own review and deployment.\n\n- Both (recommended): fix the tee sheet callers first, since they log real booking failures, then make the CRMDataAccess check a separate change.\n\nSteps\n\n- Decide on the option.\n\n- Tee sheets: add a shared helper, update the 10 EZL and EZLT calls, keep the inner exception on the Fatal logs, and unit test the helper.\n\n- Decide whether the other CRMDataAccess callers get changed or are left to option 2.\n\n- Find out which logger the Yesmail LogError uses.\n\n- Decide whether to remove DBL DataAccess.LogError.\n\n- Manual check in DEV: trigger an EZLT $0.00 due-at-course warning and an EZL booking failure, and confirm the CRM error log PageName shows the class and method instead of \"Unknown\".",
-            "bodyHtml": "<h3>Business - Followup work recommendation</h3><p>While testing my logging changes for interfaces (PROA specifically) I stumbled on a problem that extends to additional TeeSheets and some other components.  Attached is an AI plan ( ) for addressing this. </p><p>Summary<br>Some code builds an exception just to log it, without throwing it. An exception that was never thrown has no TargetSite and no stack trace. CRMDataAccess.LogError reads TargetSite to build the error log's PageName, so it hits a NullReferenceException internally. LogError catches that itself, so the row is still written and nothing reaches the caller. But the PageName shows &quot;Unknown on {host}&quot; instead of the class and method, there is no stack trace, and a debugger set to break on all exceptions stops on it.</p><p>Found during PROA sandbox testing under CORE-14998. The PROA warning log was fixed there by throwing and catching the exception before logging it.</p><p>Affected: tee sheets (all go through CRMDataAccess.LogError)</p><ul><li><p>EZLinksTeeOffTeesheet.cs line 482: WARNING EZLTMinMaxFlex (min and max flex fee both $0)</p></li><li><p>EZLinksTeeOffTeesheet.cs lines 537, 561, 586: WARNING EZLTDueAtCourse ($0.00 due at course on a non-trade time)</p></li><li><p>EZLinksTeeOffTeesheet.cs line 603: Fatal</p></li><li><p>EZLinksTeeSheet.cs lines 457, 474, 496, 1946, 2210: Fatal</p></li><li><p>Each Fatal log builds a new TeeSheetException from a caught EZLinksException and doesn't keep the original as the inner exception, so the original stack trace is lost as well.</p></li></ul><p>Affected: other callers of CRMDataAccess.LogError</p><ul><li><p>DotNet2/AutoLoad/Console.cs lines 91, 95</p></li><li><p>DotNet2/CRM/domain/Customer/Customer.cs line 819</p></li><li><p>DotNet2/CRM/Web/res_eml/eml_search.aspx.cs lines 74, 91</p></li><li><p>DotNet2/CRMAPI/API/App_Code/URLRewriter.cs line 164</p></li><li><p>TeeTimesAPI CancellationProcessor.cs lines 575, 595</p></li></ul><p>Needs checking</p><ul><li><p>ProcessYesmailUpdates/EmailUpdate.cs line 193 passes an exception it never threw to a LogError method that isn't defined in the repo. It may come from a referenced assembly. Find out which logger it uses.</p></li><li><p>DBL.SQLDataAccess.DataAccess.LogError reads TargetSite with no try/catch, so an exception that was never thrown would make it throw to its caller. No callers were found. Suggest removing it.</p></li></ul><p>Not affected</p><ul><li><p>Callers that use LogServiceProxy, the Notification LogHelper or BaseLogger. These loggers don't read TargetSite, so nothing throws. The only loss is the stack trace, which is expected for an exception that was never thrown.</p></li></ul><p>Options</p><ol><li><p>Fix each caller: throw and catch the exception before logging it (as PROA does now), using a shared helper in GolfNow.Framework.TeeSheets. For the Fatal logs, also keep the caught EZLinksException as the inner exception.</p></li><li><p>Make CRMDataAccess.LogError null-safe when reading TargetSite, keeping the &quot;Unknown&quot; fallback. This is a one-line change and the logged rows stay the same. It covers every caller, but CRMDataAccess is shared widely and needs its own review and deployment.</p></li><li><p>Both (recommended): fix the tee sheet callers first, since they log real booking failures, then make the CRMDataAccess check a separate change.</p></li></ol><p>Steps</p><ul><li><p>Decide on the option.</p></li><li><p>Tee sheets: add a shared helper, update the 10 EZL and EZLT calls, keep the inner exception on the Fatal logs, and unit test the helper.</p></li><li><p>Decide whether the other CRMDataAccess callers get changed or are left to option 2.</p></li><li><p>Find out which logger the Yesmail LogError uses.</p></li><li><p>Decide whether to remove DBL DataAccess.LogError.</p></li><li><p>Manual check in DEV: trigger an EZLT $0.00 due-at-course warning and an EZL booking failure, and confirm the CRM error log PageName shows the class and method instead of &quot;Unknown&quot;.</p></li></ul>"
-          },
-          {
-            "id": "1253477",
-            "url": "https://golfnow.atlassian.net/browse/CORE-14942?focusedCommentId=1253477",
-            "author": "Alex Wulff",
-            "authorAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
-            "authorAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
-            "created": "2026-12-03T07:18:03.389-0500",
-            "createdDisplay": "Dec 3, 2026, 7:18 AM",
-            "updated": "2026-12-03T07:23:44.249-0500",
-            "updatedDisplay": "Dec 3, 2026, 7:23 AM",
-            "hasMedia": false,
-            "mediaCount": 0,
-            "body": "Test plan: Pro Agenda refund support\n\nThe full test plan is in gn-main at plans/CORE-14942-PROA-Refund-Tests.md, on the CORE-14998 branch (PR #2447). The plan of record is plans/CORE-14942-proa-improved-refund-support.md.  The testing plan is also attached here:  .\n\nSetup: a PROA facility in DEV with the Agenda sandbox; PROA:PartialRefundsEnabled off (the agreed scope); TeeSheetErrorLoggingEnabled = 1; the CORE-14999 DB patch applied. After each test, check the Agenda order (refunds and balance after refunds), the Agenda booking status, reservation metadata 55 and 92, Reservation.TeeSheetErrorLog, and GNC ReservationEdit.\n\nUnit tests (2026-12-03): Reservation service PROA suites 861 of 861 pass. GolfNow API 2.1 380 of 386 pass; the 6 failures come from the local environment. GNC 6 of 6 pass.\n\nAlready passed in the sandbox:\n\n- Full refund, sent to Agenda as EntireOrder, from each entry point:\n\n- GNC;\n\n- G1 internal/reservation/adjust;\n\n- the customer reservation-details PUT;\n\n- G1 internal/coursecancellation, including a booking the course had already cancelled.\n\n- Gift card refund. It is sent as a gift card.\n\n- Course share. Only the course's share is sent.\n\n- Refund without cancellation. The booking stays active at Agenda.\n\n- Partial refund with the setting off. It is refused before any money moves and the error shows in GNC. A full refund of the same order afterwards succeeds.\n\n- Partial refunds with the setting on:\n\n- a series of partials ends fully refunded;\n\n- a refund larger than the balance is capped at it;\n\n- a resent request is replayed by Agenda and not applied twice.\n\n- Retry. After a forced timeout the refund is retried and is not duplicated.\n\n- Booking-only reservations (hot deal, due at course). Nothing is sent. Cancel Booking leaves the booking cancelled at Agenda, not deleted.\n\n- Failed reservation. The booking is deleted at Agenda.\n\n- Transfer button. Disabled in GNC for PROA.\n\n- CORE-14999 DB patch. Apply and rollback both work.\n\nStill to run by hand (unit tested only so far):\n\n- Partial refund edge cases: API partial refunds, the refund preview error, the one-cent top-up, a course non-refundable deposit, and refunds that take no course money.\n\n- Rollback. A booking rolled back after its Agenda order was created should get its order refunded.\n\n- Account balance blocked for PROA:\n\n- GNC hides Apply Balance;\n\n- API 2.1 refuses it on bookings and quotes;\n\n- it is not offered in the payment lists, including on a tee time plus product order.\n\n- Scheduled payments blocked for PROA. For example with ForceScheduledPayment on, or on a group booking.\n\n- Joining an existing PROA booking is blocked.\n\n- Transfer and Resubmit blocked:\n\n- a direct call to Transfer is refused;\n\n- the Resubmit button is disabled. It only shows on a reservation with no confirmation number.\n\n- Resubmit is refused in GNC and the Management API.\n\n- Failures and logging: retries running out and Agenda 400s, a failed balance check (GET order), and a refund to account balance being logged.\n\n- Regression on G1, EZL and other facilities: refunds, account balance, Transfer, Resubmit and scheduled payments still work as before.\n\n- Refund outside the cancellation policy. This is existing behaviour for every interface.\n\nKnown gaps, not tested:\n\n- Split tenders. Gift card plus card on one order still sends a single payment.\n\n- Refund made by the course in Agenda first. GolfNow's next refund becomes a partial, which is refused while partials are off.\n\n- Course non-refundable deposit with partials off. A cancellation that keeps the deposit can't go through.\n\n- G1 /adjust. It drops \"refund to account balance\", so the refund goes to the card; a follow-up ticket covers this.\n\n- Agenda sandbox vs. Agenda's docs. After a full refund the booking stays \"paid\" and no 409 comes back; confirm in a higher environment.",
-            "bodyHtml": "<h3>Test plan: Pro Agenda refund support</h3><p>The full test plan is in gn-main at <code>plans/CORE-14942-PROA-Refund-Tests.md</code>, on the CORE-14998 branch (PR #2447). The plan of record is <code>plans/CORE-14942-proa-improved-refund-support.md</code>.  The testing plan is also attached here:  .</p><p><strong>Setup:</strong> a PROA facility in DEV with the Agenda sandbox; <code>PROA:PartialRefundsEnabled</code> off (the agreed scope); <code>TeeSheetErrorLoggingEnabled = 1</code>; the CORE-14999 DB patch applied. After each test, check the Agenda order (refunds and balance after refunds), the Agenda booking status, reservation metadata 55 and 92, <code>Reservation.TeeSheetErrorLog</code>, and GNC ReservationEdit.</p><p><strong>Unit tests (2026-12-03):</strong> Reservation service PROA suites 861 of 861 pass. GolfNow API 2.1 380 of 386 pass; the 6 failures come from the local environment. GNC 6 of 6 pass.</p><p><strong>Already passed in the sandbox:</strong></p><ul><li><p><strong>Full refund, sent to Agenda as EntireOrder, from each entry point:</strong></p><ul><li><p>GNC;</p></li><li><p>G1 <code>internal/reservation/adjust</code>;</p></li><li><p>the customer <code>reservation-details</code> PUT;</p></li><li><p>G1 <code>internal/coursecancellation</code>, including a booking the course had already cancelled.</p></li></ul></li><li><p><strong>Gift card refund.</strong> It is sent as a gift card.</p></li><li><p><strong>Course share.</strong> Only the course's share is sent.</p></li><li><p><strong>Refund without cancellation.</strong> The booking stays active at Agenda.</p></li><li><p><strong>Partial refund with the setting off.</strong> It is refused before any money moves and the error shows in GNC. A full refund of the same order afterwards succeeds.</p></li><li><p><strong>Partial refunds with the setting on:</strong></p><ul><li><p>a series of partials ends fully refunded;</p></li><li><p>a refund larger than the balance is capped at it;</p></li><li><p>a resent request is replayed by Agenda and not applied twice.</p></li></ul></li><li><p><strong>Retry.</strong> After a forced timeout the refund is retried and is not duplicated.</p></li><li><p><strong>Booking-only reservations (hot deal, due at course).</strong> Nothing is sent. Cancel Booking leaves the booking cancelled at Agenda, not deleted.</p></li><li><p><strong>Failed reservation.</strong> The booking is deleted at Agenda.</p></li><li><p><strong>Transfer button.</strong> Disabled in GNC for PROA.</p></li><li><p><strong>CORE-14999 DB patch.</strong> Apply and rollback both work.</p></li></ul><p><strong>Still to run by hand (unit tested only so far):</strong></p><ul><li><p><strong>Partial refund edge cases:</strong> API partial refunds, the refund preview error, the one-cent top-up, a course non-refundable deposit, and refunds that take no course money.</p></li><li><p><strong>Rollback.</strong> A booking rolled back after its Agenda order was created should get its order refunded.</p></li><li><p><strong>Account balance blocked for PROA:</strong></p><ul><li><p>GNC hides Apply Balance;</p></li><li><p>API 2.1 refuses it on bookings and quotes;</p></li><li><p>it is not offered in the payment lists, including on a tee time plus product order.</p></li></ul></li><li><p><strong>Scheduled payments blocked for PROA.</strong> For example with ForceScheduledPayment on, or on a group booking.</p></li><li><p><strong>Joining an existing PROA booking is blocked.</strong></p></li><li><p><strong>Transfer and Resubmit blocked:</strong></p><ul><li><p>a direct call to Transfer is refused;</p></li><li><p>the Resubmit button is disabled. It only shows on a reservation with no confirmation number.</p></li><li><p>Resubmit is refused in GNC and the Management API.</p></li></ul></li><li><p><strong>Failures and logging:</strong> retries running out and Agenda 400s, a failed balance check (GET order), and a refund to account balance being logged.</p></li><li><p><strong>Regression on G1, EZL and other facilities:</strong> refunds, account balance, Transfer, Resubmit and scheduled payments still work as before.</p></li><li><p><strong>Refund outside the cancellation policy.</strong> This is existing behaviour for every interface.</p></li></ul><p><strong>Known gaps, not tested:</strong></p><ul><li><p><strong>Split tenders.</strong> Gift card plus card on one order still sends a single payment.</p></li><li><p><strong>Refund made by the course in Agenda first.</strong> GolfNow's next refund becomes a partial, which is refused while partials are off.</p></li><li><p><strong>Course non-refundable deposit with partials off.</strong> A cancellation that keeps the deposit can't go through.</p></li><li><p><strong>G1 /adjust.</strong> It drops &quot;refund to account balance&quot;, so the refund goes to the card; a follow-up ticket covers this.</p></li><li><p><strong>Agenda sandbox vs. Agenda's docs.</strong> After a full refund the booking stays &quot;paid&quot; and no 409 comes back; confirm in a higher environment.</p></li></ul>"
-          }
-        ],
-        "lastCommentUrl": "https://golfnow.atlassian.net/browse/CORE-14942?focusedCommentId=1253477",
-        "lastCommentDisplay": "Dec 3, 2026, 7:18 AM",
-        "lastCommentAuthor": "Alex Wulff",
-        "testChecklist": null,
-        "type": "Story",
-        "isSubtask": false,
-        "status": "Pending Deployment (DEV)",
-        "priority": "P1",
-        "assignee": "Alex Wulff",
-        "assigneeAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
-        "assigneeAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
-        "assignedDeveloper": "Alex Wulff",
-        "assignedDeveloperAccountId": "712020:8c566c61-4772-409f-aae0-9454ee2fa9ef",
-        "assignedDeveloperAvatarUrl": "https://secure.gravatar.com/avatar/711a4fd1f5bc5f694aeb4863d488d5ba?d=https%3A%2F%2Favatar-management--avatars.us-west-2.prod.public.atl-paas.net%2Finitials%2FAW-5.png",
-        "updated": "2026-12-07T10:07:14.213-0500",
-        "updatedDisplay": "Dec 7, 2026, 10:07 AM",
-        "created": "2026-10-30T09:07:27.917-0400",
-        "createdDisplay": "Oct 30, 2026, 9:07 AM",
-        "components": [
-          "GolfNow.Services.Reservation",
-          "GolfNow.Services.TeeSheet",
-          "GolfNowAPI",
-          "GolfNowCentral",
-          "Secrets"
         ],
         "fixVersions": [
           "v3001.132.0"
@@ -46716,13 +46716,13 @@
   "calendarMenu": {
     "schemaVersion": "hq-calendar/v1",
     "refreshSeconds": 300,
-    "pulledAt": "2026-12-07T15:46:01.668Z",
-    "pulledAtDisplay": "Dec 7, 2026, 10:46 AM",
+    "pulledAt": "2026-12-07T15:52:24.783Z",
+    "pulledAtDisplay": "Dec 7, 2026, 10:52 AM",
     "window": {
-      "start": "2026-10-23T15:46:01.668Z",
-      "end": "2027-06-05T15:46:01.668Z",
-      "startDisplay": "Oct 23, 2026, 11:46 AM",
-      "endDisplay": "Jun 5, 2027, 11:46 AM"
+      "start": "2026-10-23T15:52:24.782Z",
+      "end": "2027-06-05T15:52:24.782Z",
+      "startDisplay": "Oct 23, 2026, 11:52 AM",
+      "endDisplay": "Jun 5, 2027, 11:52 AM"
     },
     "defaultSourceId": "gn-releases",
     "duplicateSourceUrls": false,
@@ -46735,7 +46735,7 @@
         "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases",
         "description": "Default GN Releases Confluence Team Calendar.",
         "status": "loaded",
-        "pulledAt": "2026-12-07T15:46:03.649Z",
+        "pulledAt": "2026-12-07T15:52:27.270Z",
         "eventCount": 81,
         "events": [
           {
@@ -47079,40 +47079,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20260115T221727Z-1802707895@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "GN: v3001.131.0",
-            "start": "2026-11-17T00:00:00.000Z",
-            "end": "2026-11-18T00:00:00.000Z",
-            "startDate": "2026-11-17",
-            "endDate": "2026-11-18",
-            "startDisplay": "Nov 17, 2026",
-            "endDisplay": "Nov 18, 2026",
-            "allDay": true,
-            "type": "Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
-            "id": "20260217T182437Z--918076334@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "FinTech Release v7681.023.0",
-            "start": "2026-11-17T00:00:00.000Z",
-            "end": "2026-11-18T00:00:00.000Z",
-            "startDate": "2026-11-17",
-            "endDate": "2026-11-18",
-            "startDisplay": "Nov 17, 2026",
-            "endDisplay": "Nov 18, 2026",
-            "allDay": true,
-            "type": "Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20261026T193601Z-1177941235@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47142,6 +47108,40 @@
             "endDisplay": "Nov 18, 2026",
             "allDay": true,
             "type": "Pro Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260115T221727Z-1802707895@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "GN: v3001.131.0",
+            "start": "2026-11-17T00:00:00.000Z",
+            "end": "2026-11-18T00:00:00.000Z",
+            "startDate": "2026-11-17",
+            "endDate": "2026-11-18",
+            "startDisplay": "Nov 17, 2026",
+            "endDisplay": "Nov 18, 2026",
+            "allDay": true,
+            "type": "Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260217T182437Z--918076334@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "FinTech Release v7681.023.0",
+            "start": "2026-11-17T00:00:00.000Z",
+            "end": "2026-11-18T00:00:00.000Z",
+            "startDate": "2026-11-17",
+            "endDate": "2026-11-18",
+            "startDisplay": "Nov 17, 2026",
+            "endDisplay": "Nov 18, 2026",
+            "allDay": true,
+            "type": "Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47691,23 +47691,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20260824T123047Z--1465725421@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "GN: v3001.133.0",
-            "start": "2027-01-06T00:00:00.000Z",
-            "end": "2027-01-07T00:00:00.000Z",
-            "startDate": "2027-01-06",
-            "endDate": "2027-01-07",
-            "startDisplay": "Jan 6, 2027",
-            "endDisplay": "Jan 7, 2027",
-            "allDay": true,
-            "type": "Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20260827T134311Z--1073635477@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47720,6 +47703,23 @@
             "endDisplay": "Jan 7, 2027",
             "allDay": true,
             "type": "Pro Release",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260824T123047Z--1465725421@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "GN: v3001.133.0",
+            "start": "2027-01-06T00:00:00.000Z",
+            "end": "2027-01-07T00:00:00.000Z",
+            "startDate": "2027-01-06",
+            "endDate": "2027-01-07",
+            "startDisplay": "Jan 6, 2027",
+            "endDisplay": "Jan 7, 2027",
+            "allDay": true,
+            "type": "Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -47827,23 +47827,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20260827T134343Z--5677480@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "v100.66",
-            "start": "2027-02-02T00:00:00.000Z",
-            "end": "2027-02-03T00:00:00.000Z",
-            "startDate": "2027-02-02",
-            "endDate": "2027-02-03",
-            "startDisplay": "Feb 2, 2027",
-            "endDisplay": "Feb 3, 2027",
-            "allDay": true,
-            "type": "Pro Release",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20261020T201249Z-1327354608@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47856,6 +47839,23 @@
             "endDisplay": "Feb 10, 2027",
             "allDay": true,
             "type": "Scheduled Maintenance",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20260827T134343Z--5677480@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "v100.66",
+            "start": "2027-02-02T00:00:00.000Z",
+            "end": "2027-02-03T00:00:00.000Z",
+            "startDate": "2027-02-02",
+            "endDate": "2027-02-03",
+            "startDisplay": "Feb 2, 2027",
+            "endDisplay": "Feb 3, 2027",
+            "allDay": true,
+            "type": "Pro Release",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -48121,10 +48121,10 @@
     ]
   },
   "pullDiff": {
-    "previousPulledAt": "2026-12-07T15:42:53.217Z",
-    "previousPulledAtDisplay": "Dec 7, 2026, 10:42 AM",
-    "currentPulledAt": "2026-12-07T15:48:01.558Z",
-    "currentPulledAtDisplay": "Dec 7, 2026, 10:48 AM",
+    "previousPulledAt": "2026-12-07T15:48:01.558Z",
+    "previousPulledAtDisplay": "Dec 7, 2026, 10:48 AM",
+    "currentPulledAt": "2026-12-07T15:54:42.173Z",
+    "currentPulledAtDisplay": "Dec 7, 2026, 10:54 AM",
     "isBaseline": false,
     "added": [],
     "removed": [],
@@ -48132,6 +48132,17 @@
     "statusChanges": []
   },
   "pullHistory": [
+    {
+      "previousPulledAt": "2026-12-07T15:48:01.558Z",
+      "previousPulledAtDisplay": "Dec 7, 2026, 10:48 AM",
+      "currentPulledAt": "2026-12-07T15:54:42.173Z",
+      "currentPulledAtDisplay": "Dec 7, 2026, 10:54 AM",
+      "isBaseline": false,
+      "added": [],
+      "removed": [],
+      "updated": [],
+      "statusChanges": []
+    },
     {
       "previousPulledAt": "2026-12-07T15:42:53.217Z",
       "previousPulledAtDisplay": "Dec 7, 2026, 10:42 AM",
@@ -49963,17 +49974,6 @@
       "previousPulledAtDisplay": "Dec 6, 2026, 8:43 PM",
       "currentPulledAt": "2026-12-07T01:47:45.896Z",
       "currentPulledAtDisplay": "Dec 6, 2026, 8:47 PM",
-      "isBaseline": false,
-      "added": [],
-      "removed": [],
-      "updated": [],
-      "statusChanges": []
-    },
-    {
-      "previousPulledAt": "2026-12-07T01:37:54.905Z",
-      "previousPulledAtDisplay": "Dec 6, 2026, 8:37 PM",
-      "currentPulledAt": "2026-12-07T01:43:41.303Z",
-      "currentPulledAtDisplay": "Dec 6, 2026, 8:43 PM",
       "isBaseline": false,
       "added": [],
       "removed": [],
