@@ -4,8 +4,8 @@
   "dashboardVersion": "v1.11.3",
   "siteUrl": "https://golfnow.atlassian.net",
   "jql": "fixVersion = \"v3001.124.0\" ORDER BY updated DESC",
-  "pulledAt": "2026-12-07T18:04:04.068Z",
-  "pulledAtDisplay": "Dec 7, 2026, 1:04 PM",
+  "pulledAt": "2026-12-07T18:09:01.720Z",
+  "pulledAtDisplay": "Dec 7, 2026, 1:09 PM",
   "total": 24,
   "issues": [
     {
@@ -1809,10 +1809,10 @@
     "queryDescription": "Jira board \"GN Core Platform\" sprint \"2026.8\"",
     "jql": "project = \"CORE\" AND Sprint = \"2026.8\"",
     "jiraFilterUrl": "https://golfnow.atlassian.net/jira/software/c/projects/CORE/boards/75",
-    "pulledAt": "2026-12-07T18:04:04.068Z",
-    "pulledAtDisplay": "Dec 7, 2026, 1:04 PM",
-    "total": 601,
-    "mainTotal": 571,
+    "pulledAt": "2026-12-07T18:09:01.720Z",
+    "pulledAtDisplay": "Dec 7, 2026, 1:09 PM",
+    "total": 602,
+    "mainTotal": 572,
     "subtaskTotal": 30,
     "issues": [
       {
@@ -8104,6 +8104,56 @@
           "type": "Epic",
           "status": "Backlog",
           "priority": "P1"
+        }
+      },
+      {
+        "key": "CORE-15099",
+        "url": "https://golfnow.atlassian.net/browse/CORE-15099",
+        "summary": "Mass cancellation: refund transaction and NYC reservation fees on scheduled-payment (pay-later) reservations",
+        "description": "Background\n\nCORE-14954 made Mass Cancel refund the transaction fee and the NYC reservation fee when their distributions are refundable. It does that by running mass cancel in the CallCenter refund context. The standard refund workflow sizes each refund from RefundableRemaining, so it never refunds a non-refundable amount.\n\nThe scheduled-payment (pay-later) refund workflow cannot do that. BuildScheduledPaymentRefundActivity sizes each paid charge from ChargeDetail.Amount and does not use the loaded distributions to cap amounts. To avoid refunding a non-refundable transaction fee, CORE-14954 keeps mass cancel on the Typical fee-type filter in that workflow (IsMassCancellation ? Context.Typical : adjustment.ExecutionContext). As a result, a pay-later reservation that is mass canceled keeps its transaction fee and NYC reservation fee charged, and Member Care refunds them by hand.\n\nCopilot raised this on the 3001.132.0 release PR (GolfNowEng/gn-main#2462). It is a known, accepted limit of CORE-14954 (finding F9 in plans/CORE-14954-mass-cancel-transaction-fee-refund-analysis.md), not a regression.\n\nWhy this is not urgent\n\nScheduled payments are not enabled in production today, so no reservation takes this path. The work is a prerequisite for re-enabling scheduled payments.\n\nScope\n\n- In BuildScheduledPaymentRefundActivity, cap the amounts requested for each paid and scheduled charge by that charge's refundable distribution (IsRefundable), the same rule the standard workflow applies through RefundableRemaining. The distributions are already loaded into the scheduled-payment state (InitializationActivity).\n\n- Then remove the Typical fee-type override for mass cancellation in that activity, so call-center eligibility is kept and the transaction fee and NYC reservation fee are refunded where refundable.\n\n- Keep the tax side consistent: BuildScheduledPaymentTaxRefundActivity adds a tax type only when its fee is in the refund request.\n\n- Check whether SubmitRefund = false is honored on the scheduled-payment path. The CORE-14954 analysis notes it appears to be ignored there.\n\nAcceptance criteria\n\n- A pay-later mass cancel refunds the transaction fee and the NYC reservation fee, and their taxes, only up to the refundable amount of each charge.\n\n- A fee whose distribution is not refundable is never refunded on this path.\n\n- Part-paid and part-scheduled reservations are covered by unit tests with production RefundContexts values (TRNFEE and NYC_RESERVATION_FEE = 4).\n\n- A DEV end-to-end run with a real pay-later reservation, which DEV has none of today.\n\n- API 2.1 customer cancellations (Typical) are unchanged.\n\nSubtasks\n\nKey\n\nRepo\n\nCORE-15100\n\ngn-main\n\nRelated\n\n- CORE-14954: introduced the mass cancel fee refund and the Typical guard on this path.\n\n- TTSUPPORT-7476: the original support request.\n\n- GolfNowEng/gn-main#2462: the 3001.132.0 release PR where Copilot raised it.",
+        "descriptionHtml": "<h3>Background</h3><p><a href=\"https://golfnow.atlassian.net/browse/CORE-14954\" target=\"_blank\" rel=\"noopener\">CORE-14954</a> made Mass Cancel refund the transaction fee and the NYC reservation fee when their distributions are refundable. It does that by running mass cancel in the <code>CallCenter</code> refund context. The standard refund workflow sizes each refund from <code>RefundableRemaining</code>, so it never refunds a non-refundable amount.</p><p>The scheduled-payment (pay-later) refund workflow cannot do that. <code>BuildScheduledPaymentRefundActivity</code> sizes each paid charge from <code>ChargeDetail.Amount</code> and does not use the loaded distributions to cap amounts. To avoid refunding a non-refundable transaction fee, CORE-14954 keeps mass cancel on the <code>Typical</code> fee-type filter in that workflow (<code>IsMassCancellation ? Context.Typical : adjustment.ExecutionContext</code>). As a result, a pay-later reservation that is mass canceled keeps its transaction fee and NYC reservation fee charged, and Member Care refunds them by hand.</p><p>Copilot raised this on the 3001.132.0 release PR (GolfNowEng/gn-main#2462). It is a known, accepted limit of CORE-14954 (finding F9 in <code>plans/CORE-14954-mass-cancel-transaction-fee-refund-analysis.md</code>), not a regression.</p><h3>Why this is not urgent</h3><p>Scheduled payments are not enabled in production today, so no reservation takes this path. The work is a prerequisite for re-enabling scheduled payments.</p><h3>Scope</h3><ul><li><p>In <code>BuildScheduledPaymentRefundActivity</code>, cap the amounts requested for each paid and scheduled charge by that charge's refundable distribution (<code>IsRefundable</code>), the same rule the standard workflow applies through <code>RefundableRemaining</code>. The distributions are already loaded into the scheduled-payment state (<code>InitializationActivity</code>).</p></li><li><p>Then remove the <code>Typical</code> fee-type override for mass cancellation in that activity, so call-center eligibility is kept and the transaction fee and NYC reservation fee are refunded where refundable.</p></li><li><p>Keep the tax side consistent: <code>BuildScheduledPaymentTaxRefundActivity</code> adds a tax type only when its fee is in the refund request.</p></li><li><p>Check whether <code>SubmitRefund = false</code> is honored on the scheduled-payment path. The CORE-14954 analysis notes it appears to be ignored there.</p></li></ul><h3>Acceptance criteria</h3><ul><li><p>A pay-later mass cancel refunds the transaction fee and the NYC reservation fee, and their taxes, only up to the refundable amount of each charge.</p></li><li><p>A fee whose distribution is not refundable is never refunded on this path.</p></li><li><p>Part-paid and part-scheduled reservations are covered by unit tests with production <code>RefundContexts</code> values (<code>TRNFEE</code> and <code>NYC_RESERVATION_FEE</code> = 4).</p></li><li><p>A DEV end-to-end run with a real pay-later reservation, which DEV has none of today.</p></li><li><p>API 2.1 customer cancellations (<code>Typical</code>) are unchanged.</p></li></ul><h3>Subtasks</h3><div class=\"description-table-wrap\"><table><tr><th><p>Key</p></th><th><p>Repo</p></th></tr><tr><td><p><a href=\"https://golfnow.atlassian.net/browse/CORE-15100\" target=\"_blank\" rel=\"noopener\">CORE-15100</a></p></td><td><p>gn-main</p></td></tr></table></div><h3>Related</h3><ul><li><p><a href=\"https://golfnow.atlassian.net/browse/CORE-14954\" target=\"_blank\" rel=\"noopener\">CORE-14954</a>: introduced the mass cancel fee refund and the <code>Typical</code> guard on this path.</p></li><li><p><a href=\"https://golfnow.atlassian.net/browse/TTSUPPORT-7476\" target=\"_blank\" rel=\"noopener\">TTSUPPORT-7476</a>: the original support request.</p></li><li><p>GolfNowEng/gn-main#2462: the 3001.132.0 release PR where Copilot raised it.</p></li></ul>",
+        "descriptionImageCount": 0,
+        "descriptionVideoCount": 0,
+        "descriptionMediaCount": 0,
+        "commentCount": 0,
+        "comments": [],
+        "lastCommentUrl": "",
+        "lastCommentDisplay": "",
+        "lastCommentAuthor": "",
+        "testChecklist": null,
+        "type": "Story",
+        "isSubtask": false,
+        "status": "Pre Planning",
+        "priority": "None",
+        "assignee": "Unassigned",
+        "assigneeAccountId": "",
+        "assigneeAvatarUrl": "",
+        "assignedDeveloper": "Unassigned",
+        "assignedDeveloperAccountId": "",
+        "assignedDeveloperAvatarUrl": "",
+        "updated": "2026-12-07T13:04:17.359-0500",
+        "updatedDisplay": "Dec 7, 2026, 1:04 PM",
+        "created": "2026-12-07T13:03:51.407-0500",
+        "createdDisplay": "Dec 7, 2026, 1:03 PM",
+        "components": [],
+        "fixVersions": [],
+        "sprints": [
+          {
+            "name": "2026.8"
+          }
+        ],
+        "sprintNames": [
+          "2026.8"
+        ],
+        "resolution": "",
+        "parent": {
+          "key": "CORE-14268",
+          "url": "https://golfnow.atlassian.net/browse/CORE-14268",
+          "summary": "OpEx",
+          "description": "",
+          "type": "Epic",
+          "status": "Backlog",
+          "priority": "None"
         }
       },
       {
@@ -46716,13 +46766,13 @@
   "calendarMenu": {
     "schemaVersion": "hq-calendar/v1",
     "refreshSeconds": 300,
-    "pulledAt": "2026-12-07T18:01:15.357Z",
-    "pulledAtDisplay": "Dec 7, 2026, 1:01 PM",
+    "pulledAt": "2026-12-07T18:06:08.057Z",
+    "pulledAtDisplay": "Dec 7, 2026, 1:06 PM",
     "window": {
-      "start": "2026-10-23T18:01:15.356Z",
-      "end": "2027-06-05T18:01:15.356Z",
-      "startDisplay": "Oct 23, 2026, 2:01 PM",
-      "endDisplay": "Jun 5, 2027, 2:01 PM"
+      "start": "2026-10-23T18:06:08.056Z",
+      "end": "2027-06-05T18:06:08.056Z",
+      "startDisplay": "Oct 23, 2026, 2:06 PM",
+      "endDisplay": "Jun 5, 2027, 2:06 PM"
     },
     "defaultSourceId": "gn-releases",
     "duplicateSourceUrls": false,
@@ -46735,7 +46785,7 @@
         "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases",
         "description": "Default GN Releases Confluence Team Calendar.",
         "status": "loaded",
-        "pulledAt": "2026-12-07T18:01:18.186Z",
+        "pulledAt": "2026-12-07T18:06:10.819Z",
         "eventCount": 82,
         "events": [
           {
@@ -48138,10 +48188,10 @@
     ]
   },
   "pullDiff": {
-    "previousPulledAt": "2026-12-07T17:57:59.524Z",
-    "previousPulledAtDisplay": "Dec 7, 2026, 12:57 PM",
-    "currentPulledAt": "2026-12-07T18:04:04.068Z",
-    "currentPulledAtDisplay": "Dec 7, 2026, 1:04 PM",
+    "previousPulledAt": "2026-12-07T18:04:04.068Z",
+    "previousPulledAtDisplay": "Dec 7, 2026, 1:04 PM",
+    "currentPulledAt": "2026-12-07T18:09:01.720Z",
+    "currentPulledAtDisplay": "Dec 7, 2026, 1:09 PM",
     "isBaseline": false,
     "added": [],
     "removed": [],
@@ -48149,6 +48199,17 @@
     "statusChanges": []
   },
   "pullHistory": [
+    {
+      "previousPulledAt": "2026-12-07T18:04:04.068Z",
+      "previousPulledAtDisplay": "Dec 7, 2026, 1:04 PM",
+      "currentPulledAt": "2026-12-07T18:09:01.720Z",
+      "currentPulledAtDisplay": "Dec 7, 2026, 1:09 PM",
+      "isBaseline": false,
+      "added": [],
+      "removed": [],
+      "updated": [],
+      "statusChanges": []
+    },
     {
       "previousPulledAt": "2026-12-07T17:57:59.524Z",
       "previousPulledAtDisplay": "Dec 7, 2026, 12:57 PM",
@@ -49980,17 +50041,6 @@
       "previousPulledAtDisplay": "Dec 6, 2026, 10:57 PM",
       "currentPulledAt": "2026-12-07T04:02:52.018Z",
       "currentPulledAtDisplay": "Dec 6, 2026, 11:02 PM",
-      "isBaseline": false,
-      "added": [],
-      "removed": [],
-      "updated": [],
-      "statusChanges": []
-    },
-    {
-      "previousPulledAt": "2026-12-07T03:52:44.598Z",
-      "previousPulledAtDisplay": "Dec 6, 2026, 10:52 PM",
-      "currentPulledAt": "2026-12-07T03:57:44.058Z",
-      "currentPulledAtDisplay": "Dec 6, 2026, 10:57 PM",
       "isBaseline": false,
       "added": [],
       "removed": [],
