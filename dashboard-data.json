@@ -4,8 +4,8 @@
   "dashboardVersion": "v1.11.3",
   "siteUrl": "https://golfnow.atlassian.net",
   "jql": "fixVersion = \"v3001.124.0\" ORDER BY updated DESC",
-  "pulledAt": "2026-12-07T15:23:15.062Z",
-  "pulledAtDisplay": "Dec 7, 2026, 10:23 AM",
+  "pulledAt": "2026-12-07T15:29:09.294Z",
+  "pulledAtDisplay": "Dec 7, 2026, 10:29 AM",
   "total": 24,
   "issues": [
     {
@@ -1809,8 +1809,8 @@
     "queryDescription": "Jira board \"GN Core Platform\" sprint \"2026.8\"",
     "jql": "project = \"CORE\" AND Sprint = \"2026.8\"",
     "jiraFilterUrl": "https://golfnow.atlassian.net/jira/software/c/projects/CORE/boards/75",
-    "pulledAt": "2026-12-07T15:23:15.062Z",
-    "pulledAtDisplay": "Dec 7, 2026, 10:23 AM",
+    "pulledAt": "2026-12-07T15:29:09.294Z",
+    "pulledAtDisplay": "Dec 7, 2026, 10:29 AM",
     "total": 601,
     "mainTotal": 571,
     "subtaskTotal": 30,
@@ -8107,6 +8107,58 @@
         }
       },
       {
+        "key": "CORE-15080",
+        "url": "https://golfnow.atlassian.net/browse/CORE-15080",
+        "summary": "Add a unit test project to Commerce Proxy API",
+        "description": "Why\n\nCommerce Proxy has no test project, so its invoice and fulfillment logic is verified only by QA and the build. That logic decides how each tee time's money is split between GolfNow and the course and what Commerce can book. Recent fixes in this area (CORE-15072) changed it without automated coverage.\n\nScope\n\n1. Set up the test project\n\n- Add GolfNow.Services.CommerceProxy.Core.Tests (net8.0) to GolfNow.Services.CommerceProxy.sln.\n\n- Use the test framework and mocking library the team prefers. Decide at the start of the work; xUnit with Moq or NSubstitute fits a net8.0 project.\n\n- Add fakes for the dependencies the providers call: the GolfNow API client, the Redis cache service, and the item validator.\n\n- Add a small builder for GolfNow invoice responses (TeeTimeInvoice with DueOnline, DueAtCourse, and TotalDue items, and their distributions), so tests can describe an invoice in a few lines.\n\n- build-script.ps1 builds and publishes only the Web API project. Decide whether the build should run the tests, and add a dotnet test step if so.\n\n2. First tests: the logic with the most risk\n\n- Item mapping: each key InvoiceItemMapper supports maps to the right display name, tax classification, and Component or Fee type, and an unknown key isn't supported.\n\n- Invoice creation: in InvoiceProvider.CreateInvoice:\n\n- The price check, including the fractional-cent per-player case (400) and GolfNow not honoring the override (502).\n\n- The fee split between invoice now and invoice later, including a Convenience Fee collected at the course.\n\n- An unsupported invoice item returns 500.\n\n- Distribution generation: in InvoiceProvider.GenerateDistributions:\n\n- Component distributions split between GolfNow and the course.\n\n- A fee's GolfNow distribution equals its due-online amount.\n\n- Refundability carries through.\n\n- Prepare and Execute validation: in FulfillmentProvider:\n\n- Missing, unexpected, and duplicate components and fees.\n\n- A fee due online for $0 may be left out, and is validated when included.\n\n- Price and tax mismatches.\n\n- Status codes: each FailureKind maps to the documented HTTP status (ProviderResultExtensions).\n\n- Cache keys: in RedisKeyBuilder, a different input gives a different key, sensitive values are hashed, and the cart and context checks work.\n\nOut of scope\n\n- Integration tests against GolfNow, Redis, or a database.\n\n- Controller-level tests beyond the status code mapping.\n\nAcceptance criteria\n\n- The test project builds in the solution, and its tests pass locally (and in the build, if that's added).\n\n- Each area above has tests for its main behavior and its failure cases.\n\n- The README says how to run the tests.\n\nSubtasks\n\nSubtask\n\nRepo\n\nBranch\n\nCORE-15081\n\ngn-svc-commerceproxy\n\nfeature/CORE-15081\n\nRelated\n\n- CORE-15083: fix the failing pricing framework unit tests in gn-main. Separate ticket.",
+        "descriptionHtml": "<h3>Why</h3><p>Commerce Proxy has no test project, so its invoice and fulfillment logic is verified only by QA and the build. That logic decides how each tee time's money is split between GolfNow and the course and what Commerce can book. Recent fixes in this area (<a href=\"https://golfnow.atlassian.net/browse/CORE-15072\" target=\"_blank\" rel=\"noopener\">CORE-15072</a>) changed it without automated coverage.</p><h3>Scope</h3><h3>1. Set up the test project</h3><ul><li><p>Add <code>GolfNow.Services.CommerceProxy.Core.Tests</code> (net8.0) to <code>GolfNow.Services.CommerceProxy.sln</code>.</p></li><li><p>Use the test framework and mocking library the team prefers. Decide at the start of the work; xUnit with Moq or NSubstitute fits a net8.0 project.</p></li><li><p>Add fakes for the dependencies the providers call: the GolfNow API client, the Redis cache service, and the item validator.</p></li><li><p>Add a small builder for GolfNow invoice responses (<code>TeeTimeInvoice</code> with <code>DueOnline</code>, <code>DueAtCourse</code>, and <code>TotalDue</code> items, and their distributions), so tests can describe an invoice in a few lines.</p></li><li><p><code>build-script.ps1</code> builds and publishes only the Web API project. Decide whether the build should run the tests, and add a <code>dotnet test</code> step if so.</p></li></ul><h3>2. First tests: the logic with the most risk</h3><ul><li><p><strong>Item mapping:</strong> each key <code>InvoiceItemMapper</code> supports maps to the right display name, tax classification, and Component or Fee type, and an unknown key isn't supported.</p></li><li><p><strong>Invoice creation:</strong> in <code>InvoiceProvider.CreateInvoice</code>:</p><ul><li><p>The price check, including the fractional-cent per-player case (<code>400</code>) and GolfNow not honoring the override (<code>502</code>).</p></li><li><p>The fee split between invoice now and invoice later, including a Convenience Fee collected at the course.</p></li><li><p>An unsupported invoice item returns <code>500</code>.</p></li></ul></li><li><p><strong>Distribution generation:</strong> in <code>InvoiceProvider.GenerateDistributions</code>:</p><ul><li><p>Component distributions split between GolfNow and the course.</p></li><li><p>A fee's GolfNow distribution equals its due-online amount.</p></li><li><p>Refundability carries through.</p></li></ul></li><li><p><strong>Prepare and Execute validation:</strong> in <code>FulfillmentProvider</code>:</p><ul><li><p>Missing, unexpected, and duplicate components and fees.</p></li><li><p>A fee due online for $0 may be left out, and is validated when included.</p></li><li><p>Price and tax mismatches.</p></li></ul></li><li><p><strong>Status codes:</strong> each <code>FailureKind</code> maps to the documented HTTP status (<code>ProviderResultExtensions</code>).</p></li><li><p><strong>Cache keys:</strong> in <code>RedisKeyBuilder</code>, a different input gives a different key, sensitive values are hashed, and the cart and context checks work.</p></li></ul><h3>Out of scope</h3><ul><li><p>Integration tests against GolfNow, Redis, or a database.</p></li><li><p>Controller-level tests beyond the status code mapping.</p></li></ul><h3>Acceptance criteria</h3><ul><li><p>The test project builds in the solution, and its tests pass locally (and in the build, if that's added).</p></li><li><p>Each area above has tests for its main behavior and its failure cases.</p></li><li><p>The README says how to run the tests.</p></li></ul><h3>Subtasks</h3><div class=\"description-table-wrap\"><table><tr><th><p>Subtask</p></th><th><p>Repo</p></th><th><p>Branch</p></th></tr><tr><td><p><a href=\"https://golfnow.atlassian.net/browse/CORE-15081\" target=\"_blank\" rel=\"noopener\">CORE-15081</a></p></td><td><p>gn-svc-commerceproxy</p></td><td><p><code>feature/CORE-15081</code></p></td></tr></table></div><h3>Related</h3><ul><li><p><a href=\"https://golfnow.atlassian.net/browse/CORE-15083\" target=\"_blank\" rel=\"noopener\">CORE-15083</a>: fix the failing pricing framework unit tests in gn-main. Separate ticket.</p></li></ul>",
+        "descriptionImageCount": 0,
+        "descriptionVideoCount": 0,
+        "descriptionMediaCount": 0,
+        "commentCount": 0,
+        "comments": [],
+        "lastCommentUrl": "",
+        "lastCommentDisplay": "",
+        "lastCommentAuthor": "",
+        "testChecklist": null,
+        "type": "Task",
+        "isSubtask": false,
+        "status": "Development",
+        "priority": "P2",
+        "assignee": "Tyler Olechnowicz",
+        "assigneeAccountId": "5d2396c1ea26c40c2043fc92",
+        "assigneeAvatarUrl": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/5d2396c1ea26c40c2043fc92/1647fb84-acea-4c3f-b1e8-9a79aa120f8f/32",
+        "assignedDeveloper": "Tyler Olechnowicz",
+        "assignedDeveloperAccountId": "5d2396c1ea26c40c2043fc92",
+        "assignedDeveloperAvatarUrl": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/5d2396c1ea26c40c2043fc92/1647fb84-acea-4c3f-b1e8-9a79aa120f8f/32",
+        "updated": "2026-12-07T10:22:25.137-0500",
+        "updatedDisplay": "Dec 7, 2026, 10:22 AM",
+        "created": "2026-12-03T17:39:26.822-0500",
+        "createdDisplay": "Dec 3, 2026, 5:39 PM",
+        "components": [],
+        "fixVersions": [
+          "v3001.133.0"
+        ],
+        "sprints": [
+          {
+            "name": "2026.8"
+          }
+        ],
+        "sprintNames": [
+          "2026.8"
+        ],
+        "resolution": "",
+        "parent": {
+          "key": "CORE-13172",
+          "url": "https://golfnow.atlassian.net/browse/CORE-13172",
+          "summary": "Commerce Proxy API",
+          "description": "",
+          "type": "Epic",
+          "status": "Backlog",
+          "priority": "None"
+        }
+      },
+      {
         "key": "CORE-14973",
         "url": "https://golfnow.atlassian.net/browse/CORE-14973",
         "summary": "Add CancellationWindow field to GetFacility APIs",
@@ -8202,58 +8254,6 @@
           "key": "CORE-14268",
           "url": "https://golfnow.atlassian.net/browse/CORE-14268",
           "summary": "OpEx",
-          "description": "",
-          "type": "Epic",
-          "status": "Backlog",
-          "priority": "None"
-        }
-      },
-      {
-        "key": "CORE-15080",
-        "url": "https://golfnow.atlassian.net/browse/CORE-15080",
-        "summary": "Add a unit test project to Commerce Proxy API",
-        "description": "Why\n\nCommerce Proxy has no test project, so its invoice and fulfillment logic is verified only by QA and the build. That logic decides how each tee time's money is split between GolfNow and the course and what Commerce can book. Recent fixes in this area (CORE-15072) changed it without automated coverage.\n\nScope\n\n1. Set up the test project\n\n- Add GolfNow.Services.CommerceProxy.Core.Tests (net8.0) to GolfNow.Services.CommerceProxy.sln.\n\n- Use the test framework and mocking library the team prefers. Decide at the start of the work; xUnit with Moq or NSubstitute fits a net8.0 project.\n\n- Add fakes for the dependencies the providers call: the GolfNow API client, the Redis cache service, and the item validator.\n\n- Add a small builder for GolfNow invoice responses (TeeTimeInvoice with DueOnline, DueAtCourse, and TotalDue items, and their distributions), so tests can describe an invoice in a few lines.\n\n- build-script.ps1 builds and publishes only the Web API project. Decide whether the build should run the tests, and add a dotnet test step if so.\n\n2. First tests: the logic with the most risk\n\n- Item mapping: each key InvoiceItemMapper supports maps to the right display name, tax classification, and Component or Fee type, and an unknown key isn't supported.\n\n- Invoice creation: in InvoiceProvider.CreateInvoice:\n\n- The price check, including the fractional-cent per-player case (400) and GolfNow not honoring the override (502).\n\n- The fee split between invoice now and invoice later, including a Convenience Fee collected at the course.\n\n- An unsupported invoice item returns 500.\n\n- Distribution generation: in InvoiceProvider.GenerateDistributions:\n\n- Component distributions split between GolfNow and the course.\n\n- A fee's GolfNow distribution equals its due-online amount.\n\n- Refundability carries through.\n\n- Prepare and Execute validation: in FulfillmentProvider:\n\n- Missing, unexpected, and duplicate components and fees.\n\n- A fee due online for $0 may be left out, and is validated when included.\n\n- Price and tax mismatches.\n\n- Status codes: each FailureKind maps to the documented HTTP status (ProviderResultExtensions).\n\n- Cache keys: in RedisKeyBuilder, a different input gives a different key, sensitive values are hashed, and the cart and context checks work.\n\nOut of scope\n\n- Integration tests against GolfNow, Redis, or a database.\n\n- Controller-level tests beyond the status code mapping.\n\nAcceptance criteria\n\n- The test project builds in the solution, and its tests pass locally (and in the build, if that's added).\n\n- Each area above has tests for its main behavior and its failure cases.\n\n- The README says how to run the tests.\n\nSubtasks\n\nSubtask\n\nRepo\n\nBranch\n\nCORE-15081\n\ngn-svc-commerceproxy\n\nfeature/CORE-15081\n\nRelated\n\n- CORE-15083: fix the failing pricing framework unit tests in gn-main. Separate ticket.",
-        "descriptionHtml": "<h3>Why</h3><p>Commerce Proxy has no test project, so its invoice and fulfillment logic is verified only by QA and the build. That logic decides how each tee time's money is split between GolfNow and the course and what Commerce can book. Recent fixes in this area (<a href=\"https://golfnow.atlassian.net/browse/CORE-15072\" target=\"_blank\" rel=\"noopener\">CORE-15072</a>) changed it without automated coverage.</p><h3>Scope</h3><h3>1. Set up the test project</h3><ul><li><p>Add <code>GolfNow.Services.CommerceProxy.Core.Tests</code> (net8.0) to <code>GolfNow.Services.CommerceProxy.sln</code>.</p></li><li><p>Use the test framework and mocking library the team prefers. Decide at the start of the work; xUnit with Moq or NSubstitute fits a net8.0 project.</p></li><li><p>Add fakes for the dependencies the providers call: the GolfNow API client, the Redis cache service, and the item validator.</p></li><li><p>Add a small builder for GolfNow invoice responses (<code>TeeTimeInvoice</code> with <code>DueOnline</code>, <code>DueAtCourse</code>, and <code>TotalDue</code> items, and their distributions), so tests can describe an invoice in a few lines.</p></li><li><p><code>build-script.ps1</code> builds and publishes only the Web API project. Decide whether the build should run the tests, and add a <code>dotnet test</code> step if so.</p></li></ul><h3>2. First tests: the logic with the most risk</h3><ul><li><p><strong>Item mapping:</strong> each key <code>InvoiceItemMapper</code> supports maps to the right display name, tax classification, and Component or Fee type, and an unknown key isn't supported.</p></li><li><p><strong>Invoice creation:</strong> in <code>InvoiceProvider.CreateInvoice</code>:</p><ul><li><p>The price check, including the fractional-cent per-player case (<code>400</code>) and GolfNow not honoring the override (<code>502</code>).</p></li><li><p>The fee split between invoice now and invoice later, including a Convenience Fee collected at the course.</p></li><li><p>An unsupported invoice item returns <code>500</code>.</p></li></ul></li><li><p><strong>Distribution generation:</strong> in <code>InvoiceProvider.GenerateDistributions</code>:</p><ul><li><p>Component distributions split between GolfNow and the course.</p></li><li><p>A fee's GolfNow distribution equals its due-online amount.</p></li><li><p>Refundability carries through.</p></li></ul></li><li><p><strong>Prepare and Execute validation:</strong> in <code>FulfillmentProvider</code>:</p><ul><li><p>Missing, unexpected, and duplicate components and fees.</p></li><li><p>A fee due online for $0 may be left out, and is validated when included.</p></li><li><p>Price and tax mismatches.</p></li></ul></li><li><p><strong>Status codes:</strong> each <code>FailureKind</code> maps to the documented HTTP status (<code>ProviderResultExtensions</code>).</p></li><li><p><strong>Cache keys:</strong> in <code>RedisKeyBuilder</code>, a different input gives a different key, sensitive values are hashed, and the cart and context checks work.</p></li></ul><h3>Out of scope</h3><ul><li><p>Integration tests against GolfNow, Redis, or a database.</p></li><li><p>Controller-level tests beyond the status code mapping.</p></li></ul><h3>Acceptance criteria</h3><ul><li><p>The test project builds in the solution, and its tests pass locally (and in the build, if that's added).</p></li><li><p>Each area above has tests for its main behavior and its failure cases.</p></li><li><p>The README says how to run the tests.</p></li></ul><h3>Subtasks</h3><div class=\"description-table-wrap\"><table><tr><th><p>Subtask</p></th><th><p>Repo</p></th><th><p>Branch</p></th></tr><tr><td><p><a href=\"https://golfnow.atlassian.net/browse/CORE-15081\" target=\"_blank\" rel=\"noopener\">CORE-15081</a></p></td><td><p>gn-svc-commerceproxy</p></td><td><p><code>feature/CORE-15081</code></p></td></tr></table></div><h3>Related</h3><ul><li><p><a href=\"https://golfnow.atlassian.net/browse/CORE-15083\" target=\"_blank\" rel=\"noopener\">CORE-15083</a>: fix the failing pricing framework unit tests in gn-main. Separate ticket.</p></li></ul>",
-        "descriptionImageCount": 0,
-        "descriptionVideoCount": 0,
-        "descriptionMediaCount": 0,
-        "commentCount": 0,
-        "comments": [],
-        "lastCommentUrl": "",
-        "lastCommentDisplay": "",
-        "lastCommentAuthor": "",
-        "testChecklist": null,
-        "type": "Task",
-        "isSubtask": false,
-        "status": "Analysis",
-        "priority": "P2",
-        "assignee": "Tyler Olechnowicz",
-        "assigneeAccountId": "5d2396c1ea26c40c2043fc92",
-        "assigneeAvatarUrl": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/5d2396c1ea26c40c2043fc92/1647fb84-acea-4c3f-b1e8-9a79aa120f8f/32",
-        "assignedDeveloper": "Tyler Olechnowicz",
-        "assignedDeveloperAccountId": "5d2396c1ea26c40c2043fc92",
-        "assignedDeveloperAvatarUrl": "https://avatar-management--avatars.us-west-2.prod.public.atl-paas.net/5d2396c1ea26c40c2043fc92/1647fb84-acea-4c3f-b1e8-9a79aa120f8f/32",
-        "updated": "2026-12-07T10:15:00.397-0500",
-        "updatedDisplay": "Dec 7, 2026, 10:15 AM",
-        "created": "2026-12-03T17:39:26.822-0500",
-        "createdDisplay": "Dec 3, 2026, 5:39 PM",
-        "components": [],
-        "fixVersions": [
-          "v3001.133.0"
-        ],
-        "sprints": [
-          {
-            "name": "2026.8"
-          }
-        ],
-        "sprintNames": [
-          "2026.8"
-        ],
-        "resolution": "",
-        "parent": {
-          "key": "CORE-13172",
-          "url": "https://golfnow.atlassian.net/browse/CORE-13172",
-          "summary": "Commerce Proxy API",
           "description": "",
           "type": "Epic",
           "status": "Backlog",
@@ -46714,13 +46714,13 @@
   "calendarMenu": {
     "schemaVersion": "hq-calendar/v1",
     "refreshSeconds": 300,
-    "pulledAt": "2026-12-07T15:21:00.395Z",
-    "pulledAtDisplay": "Dec 7, 2026, 10:21 AM",
+    "pulledAt": "2026-12-07T15:26:06.202Z",
+    "pulledAtDisplay": "Dec 7, 2026, 10:26 AM",
     "window": {
-      "start": "2026-10-23T15:21:00.395Z",
-      "end": "2027-06-05T15:21:00.395Z",
-      "startDisplay": "Oct 23, 2026, 11:21 AM",
-      "endDisplay": "Jun 5, 2027, 11:21 AM"
+      "start": "2026-10-23T15:26:06.202Z",
+      "end": "2027-06-05T15:26:06.202Z",
+      "startDisplay": "Oct 23, 2026, 11:26 AM",
+      "endDisplay": "Jun 5, 2027, 11:26 AM"
     },
     "defaultSourceId": "gn-releases",
     "duplicateSourceUrls": false,
@@ -46733,7 +46733,7 @@
         "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases",
         "description": "Default GN Releases Confluence Team Calendar.",
         "status": "loaded",
-        "pulledAt": "2026-12-07T15:21:05.680Z",
+        "pulledAt": "2026-12-07T15:26:09.505Z",
         "eventCount": 81,
         "events": [
           {
@@ -47621,23 +47621,6 @@
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
           },
           {
-            "id": "20251222T203257Z-1019084408@golfnow.atlassian.net",
-            "calendarId": "gn-releases",
-            "calendarName": "GN Releases",
-            "title": "Christmas - UK Company Holiday",
-            "start": "2026-12-25T00:00:00.000Z",
-            "end": "2026-12-26T00:00:00.000Z",
-            "startDate": "2026-12-25",
-            "endDate": "2026-12-26",
-            "startDisplay": "Dec 25, 2026",
-            "endDisplay": "Dec 26, 2026",
-            "allDay": true,
-            "type": "Holiday (UK)",
-            "location": "",
-            "description": "",
-            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
-          },
-          {
             "id": "20251222T203128Z--1877137642@golfnow.atlassian.net",
             "calendarId": "gn-releases",
             "calendarName": "GN Releases",
@@ -47650,6 +47633,23 @@
             "endDisplay": "Dec 26, 2026",
             "allDay": true,
             "type": "Holiday (US)",
+            "location": "",
+            "description": "",
+            "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
+          },
+          {
+            "id": "20251222T203257Z-1019084408@golfnow.atlassian.net",
+            "calendarId": "gn-releases",
+            "calendarName": "GN Releases",
+            "title": "Christmas - UK Company Holiday",
+            "start": "2026-12-25T00:00:00.000Z",
+            "end": "2026-12-26T00:00:00.000Z",
+            "startDate": "2026-12-25",
+            "endDate": "2026-12-26",
+            "startDisplay": "Dec 25, 2026",
+            "endDisplay": "Dec 26, 2026",
+            "allDay": true,
+            "type": "Holiday (UK)",
             "location": "",
             "description": "",
             "url": "https://golfnow.atlassian.net/wiki/display/GQE/calendar/413a852e-d20c-454c-9808-425e167314f2?calendarName=GN%20Releases"
@@ -48119,10 +48119,10 @@
     ]
   },
   "pullDiff": {
-    "previousPulledAt": "2026-12-07T15:18:02.731Z",
-    "previousPulledAtDisplay": "Dec 7, 2026, 10:18 AM",
-    "currentPulledAt": "2026-12-07T15:23:15.062Z",
-    "currentPulledAtDisplay": "Dec 7, 2026, 10:23 AM",
+    "previousPulledAt": "2026-12-07T15:23:15.062Z",
+    "previousPulledAtDisplay": "Dec 7, 2026, 10:23 AM",
+    "currentPulledAt": "2026-12-07T15:29:09.294Z",
+    "currentPulledAtDisplay": "Dec 7, 2026, 10:29 AM",
     "isBaseline": false,
     "added": [],
     "removed": [],
@@ -48130,6 +48130,17 @@
     "statusChanges": []
   },
   "pullHistory": [
+    {
+      "previousPulledAt": "2026-12-07T15:23:15.062Z",
+      "previousPulledAtDisplay": "Dec 7, 2026, 10:23 AM",
+      "currentPulledAt": "2026-12-07T15:29:09.294Z",
+      "currentPulledAtDisplay": "Dec 7, 2026, 10:29 AM",
+      "isBaseline": false,
+      "added": [],
+      "removed": [],
+      "updated": [],
+      "statusChanges": []
+    },
     {
       "previousPulledAt": "2026-12-07T15:18:02.731Z",
       "previousPulledAtDisplay": "Dec 7, 2026, 10:18 AM",
@@ -49961,17 +49972,6 @@
       "previousPulledAtDisplay": "Dec 6, 2026, 8:18 PM",
       "currentPulledAt": "2026-12-07T01:22:45.493Z",
       "currentPulledAtDisplay": "Dec 6, 2026, 8:22 PM",
-      "isBaseline": false,
-      "added": [],
-      "removed": [],
-      "updated": [],
-      "statusChanges": []
-    },
-    {
-      "previousPulledAt": "2026-12-07T01:14:09.064Z",
-      "previousPulledAtDisplay": "Dec 6, 2026, 8:14 PM",
-      "currentPulledAt": "2026-12-07T01:18:57.123Z",
-      "currentPulledAtDisplay": "Dec 6, 2026, 8:18 PM",
       "isBaseline": false,
       "added": [],
       "removed": [],
